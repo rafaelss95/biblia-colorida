@@ -12,13 +12,13 @@ After a build, `pnpm exec wrangler deploy --dry-run` checks the configuration wi
 
 Links shared on WhatsApp, Instagram, and other apps show `public/share-image.jpg`, a 1200 by 630 capture of the hero without the header, price, and buttons. `pnpm run make:share-image` takes it from `dist`, and CI asks for a new one when the hero changes. Apps keep the old preview of a link for a while, and the [Sharing Debugger](https://developers.facebook.com/tools/debug/) of Meta reads the page again.
 
-The share tags need absolute URLs, so `astro.config.ts` picks the address at build time with `source/site-url.ts`. It is the production domain `natalcolorido.com.br` on `main` and locally, and the branch Preview address on other branches, read from `WORKERS_CI_BRANCH`. `source/site-address.ts` holds the domain and the `workers.dev` host.
+The share tags need absolute URLs, so `astro.config.ts` picks the address at build time with `source/site-url.ts`. It is the production address on `main` and locally, and the branch Preview address on other branches, read from `WORKERS_CI_BRANCH`. `source/site-address.ts` holds the production host and the `workers.dev` host. Until the domain exists, both are the `workers.dev` address of the Worker, as [Launch](launch.md#domain) explains.
 
-Every page names its production address in a canonical link, so search engines treat the Previews as copies. `wrangler.jsonc` turns off the `workers.dev` address of the production Worker, so the site answers only on its domain. It keeps `preview_urls` on, so the Previews still get their `workers.dev` addresses, which Cloudflare serves with `X-Robots-Tag: noindex`.
+Every page names its production address in a canonical link, so search engines treat the Previews as copies. `wrangler.jsonc` keeps the `workers.dev` address of the production Worker on while it is the production address. Once the domain serves the site, `workers_dev` turns off, so the site answers only on its domain. `preview_urls` stays on, so the Previews still get their `workers.dev` addresses, which Cloudflare serves with `X-Robots-Tag: noindex`.
 
 `src/pages/sitemap.xml.ts` lists the pages at the production address, and `src/pages/robots.txt.ts` points to it. The robots rules let search engines in only when the build serves the production address, so Previews stay out of search results.
 
-The home page also carries product data for search engines, built by `source/structured-data.ts`: the name, description, share image, price in reais, and the 7 day return window. During the Christmas offer the price is the offer price and it says the price holds until December 24, so a search engine drops it on its own if no deploy runs after that day.
+The home page also carries product data for search engines, built by `source/structured-data.ts`: the name, description, share image, price in reais, and the return window of the guarantee.
 
 ## Security headers
 
@@ -40,22 +40,24 @@ With the switch on, the policy allows these hosts.
 
 - `https://connect.facebook.net` for the pixel script
 - `https://www.facebook.com` for its image, its connection, its event form, and its hidden frame
-- The two in `metaPixelServerHosts`, in `source/meta-pixel.ts`, for the copy of each event that the pixel sends through a server of Meta. The first is the main one, and the second takes over when it fails
+- The hosts in `metaPixelServerHosts`, in `source/meta-pixel.ts`, for the copy of each event that the pixel sends through a server of Meta. The list starts empty, and the setup of the pixel chooses them, so a pixel that uses such a server brings its own
 
-The setup of the pixel chooses those two, so a new pixel brings its own. Open the store with the console of the browser, and an address the policy blocks shows up there.
+Open the store with the console of the browser, and an address the policy blocks shows up there.
 
 Store pages then send their events on load unless the visitor has refused the cookie notice. [Conversion](conversion.md) lists the events and what a refusal stops.
+
+`source/meta-domain-verification.ts` holds the content of the meta tag that verifies the domain in the Business Manager of Meta. While it is `null`, pages carry no such tag.
 
 The visit measurement uses no cookies and keeps running either way, and the checkout still reports the purchase. The privacy page names each tool by what it does, not by company.
 
 ## Domain
 
-Before the first deploy to `main`, the domain has to serve the Worker. In the Cloudflare dashboard, do this.
+Before the first deploy to `main` with a domain, the domain has to serve the Worker. In the Cloudflare dashboard, do this.
 
-1. Add `natalcolorido.com.br` as a zone
+1. Add the domain as a zone
 2. Open the Worker and add the domain under Domains and Routes
 3. Add a proxied DNS record for `www`, since a redirect rule only runs on a name that resolves
-4. Redirect `www.natalcolorido.com.br` to the apex with a redirect rule
+4. Redirect `www` to the apex with a redirect rule
 5. Turn on Always Use HTTPS under SSL/TLS, Edge Certificates, so a visit over plain `http` moves to `https` instead of loading the page unencrypted
 
 ## Game page
@@ -72,22 +74,16 @@ The Cloudflare Web Analytics beacon is added only when Workers Builds builds `ma
 
 ## Secret files
 
-The repository is public, so git-crypt encrypts the files that make the book: the art in `book/art` and `book/originals`, the game drawings in `src/assets/game`, the numbered bonus book in `book/delivered`, the screenshots of the game, and `source/game-key.ts`. That module holds the part of the game address that only the book prints. `.gitattributes` lists these files, and `toolkit encrypted`, part of `pnpm run check`, fails when one of them is committed without encryption.
+The repository is public, so git-crypt encrypts the files that make the book: the art in `book/art`, its sources in `book/drawing/parts` and `book/drawing/scenes`, the game drawings in `src/assets/game`, the numbered bonus book in `book/delivered`, the screenshots of the game, `toolkit.secret.json`, and `source/game-key.ts`. That module holds the part of the game address that only the book prints. `.gitattributes` lists these files, and `toolkit encrypted`, part of `pnpm run check`, fails when one of them is committed without encryption.
 
 The key lives in the secret `GIT_CRYPT_KEY`, in base64, both in GitHub and in the build variables of the Worker in Cloudflare. In CI, `toolkit unlock` installs git-crypt, unlocks the checkout, and masks the game address, which `toolkit.secret.json` lists, in the logs. Workers Builds has no git-crypt, so `pnpm run build` first runs `toolkit open`, which opens the files with the same key. Without the key, the build stops and says so.
 
 On another machine, `git-crypt unlock` with the key file opens the files.
 
-No job attaches a file it makes, since anyone can download what a run of a public repository attaches. The history from before the encryption stays in the private repository `natal-colorido-store`. `toolkit deliver` also sends it the files to deliver, which `delivery` in `toolkit.config.json` lists.
+No job attaches a file it makes, since anyone can download what a run of a public repository attaches. The private repository `biblia-colorida-store` receives the files to deliver. `toolkit deliver` sends it the files that `delivery` in `toolkit.config.json` lists.
 
 ## Watching the live site
 
-The Check the live site workflow runs after every deploy and 7 minutes past every hour, so the run of 0:07 comes right after the day the offer ends. It opens the pages and files of `liveSite` in `toolkit.config.json`, and the secret ones in `toolkit.secret.json`, then runs `pnpm run check:checkout-price`, which compares the price on the checkout page with the one the site shows on that day. `toolkit live-site` does the same on any machine.
+Watching the live site waits for the domain. Once `liveSite` in `toolkit.config.json` names the address and its pages, and `.github/workflows/live-site.yml` comes from the templates of the toolkit, the workflow runs after every deploy and once an hour. It opens the pages of `liveSite`, then runs `pnpm run check:checkout-price`, which compares the price on the checkout page with the one the site shows. `toolkit live-site` does the same on any machine.
 
-On GitHub every run first waits for the deploy of the last commit to end, so a run that starts in the middle of a deploy does not judge the old version.
-
-A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right.
-
-After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge. That one merges by itself once its checks pass, and closes by itself when the pages work again before that. [Testing](testing.md) lists what it has to meet.
-
-It never undoes a merge because of the checkout, since the price there is changed by hand. When it cannot push the branch, such as for a change to a workflow, an issue asks for the undo.
+A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right. After a merge that breaks the pages, it also opens a pull request that undoes that merge, as [the toolkit](https://github.com/rafaelss95/toolkit#live-site) explains.

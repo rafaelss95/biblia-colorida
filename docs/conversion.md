@@ -26,16 +26,18 @@ The store sends events to the ad pixel only when a build sets `META_PIXEL_ENABLE
 
 The pixel starts on load, once per page, unless the saved cookie choice is refused. The script sits in the head, so it looks up the store only when it reports on it.
 
-| Event            | When it goes out                                        |
-| ---------------- | ------------------------------------------------------- |
-| `BuyButtonClick` | A buy button is clicked                                 |
-| `OpenSample`     | A page is zoomed                                        |
-| `PageView`       | The pixel starts                                        |
-| `ViewContent`    | The page has been read                                  |
-| `ViewOffer`      | The top of the offer reaches the middle of the screen   |
-| `ViewSamples`    | The top of the samples reaches the middle of the screen |
+| Event              | When it goes out                                        |
+| ------------------ | ------------------------------------------------------- |
+| `InitiateCheckout` | A buy button is clicked                                 |
+| `OpenSample`       | A page is zoomed                                        |
+| `PageView`         | The pixel starts                                        |
+| `ViewContent`      | The store page has been read                            |
+| `ViewOffer`        | The top of the offer reaches the middle of the screen   |
+| `ViewSamples`      | The top of the samples reaches the middle of the screen |
 
-`BuyButtonClick` and `OpenSample` carry the part of the page they happened in, from the `data-checkout-location` of the nearest section, with the names in `source/checkout-location.ts`. The checkout reports `InitiateCheckout` and `Purchase` itself, so the store never sends them.
+Every event carries the product, the price of the book as `value`, and `BRL` as `currency`. `InitiateCheckout` and `OpenSample` also carry the part of the page they happened in, from the `data-checkout-location` of the nearest section, with the names in `source/checkout-location.ts`.
+
+The checkout reports `Purchase` itself, from the browser and, with the conversions API of Kiwify, from its server. [Launch](launch.md#pixel-and-conversions-api) explains how to turn that on and how to keep `InitiateCheckout` from counting twice.
 
 The cookie notice changes what the pixel does.
 
@@ -45,7 +47,7 @@ The cookie notice changes what the pixel does.
 
 ## Visits
 
-The Web Analytics site token lives in `source/web-analytics.ts`. In the Cloudflare dashboard, open Web Analytics, add the production domain `natalcolorido.com.br`, and copy the value of `token` from the snippet. The token is public, since every visitor's browser reads it. The beacon is added only when Workers Builds builds `main`, so local runs, tests, and Previews never count as visits.
+The Web Analytics site token lives in `source/web-analytics.ts`, `null` until the site has one. In the Cloudflare dashboard, open Web Analytics, add the production domain, and copy the value of `token` from the snippet. The token is public, since every visitor's browser reads it. The beacon is added only when Workers Builds builds `main`, so local runs, tests, and Previews never count as visits.
 
 Leave the automatic setup of Web Analytics off for the zone. With it on, Cloudflare injects a second beacon with its own token into every page, so each visit is counted twice, in two Web Analytics sites.
 
@@ -57,7 +59,7 @@ Web Analytics counts visits, not people, because it sets no cookie, so a person 
 
 PostHog records how visitors move through the page, with clicks, scrolling, and heatmaps, so a drop before the buy button can be watched instead of guessed. The game page has no recorder.
 
-`source/session-replay.ts` holds the project key and the API host. The recorder loads only when all of these hold.
+`source/session-replay.ts` holds the project key, `null` until the store has a PostHog project, and the API host. The recorder loads only when all of these hold.
 
 - The key is set
 - The visitor has accepted the cookie notice

@@ -20,10 +20,7 @@ const productDetails = {
 const SECTION_SEEN_MARGIN = '0px 0px -50% 0px';
 export const META_PIXEL_EVENT_HOST = 'https://www.facebook.com';
 export const META_PIXEL_SCRIPT_HOST = 'https://connect.facebook.net';
-export const metaPixelServerHosts = [
-  'https://1c-e0e78bd7d7fd408d87142c500d5b8890.ecs.us-west-1.on.aws',
-  'https://vwdb33u4tj1q.cloud.run',
-] as const;
+export const metaPixelServerHosts: ReadonlyArray<string> = [];
 
 export function isMetaPixelEnabled(flag: string | null): boolean {
   return flag === META_PIXEL_ENABLED_VALUE;

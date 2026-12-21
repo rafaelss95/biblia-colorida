@@ -3,6 +3,10 @@ import BackLink from '#components/BackLink.astro';
 import EmailLink from '#components/EmailLink.astro';
 import { copy, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
+import {
+  isMetaPixelEnabled,
+  metaPixelEnvironmentFrom,
+} from '#source/meta-pixel';
 import { sessionReplay } from '#source/session-replay';
 
 const POLICY_UPDATE_DATE = new Date('2026-12-21T12:00:00-03:00');
@@ -15,11 +19,14 @@ const sessionTopics =
           title: copy.text.privacySessionTitle,
         },
       ];
+const pixelTopics = isMetaPixelEnabled(metaPixelEnvironmentFrom(process.env).flag)
+  ? [{ text: copy.text.privacyMetaText, title: copy.text.privacyMetaTitle }]
+  : [];
 const topics = [
   [{ text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle }],
   sessionTopics,
+  pixelTopics,
   [
-  { text: copy.text.privacyMetaText, title: copy.text.privacyMetaTitle },
   {
     text: copy.text.privacyPurchaseText,
     title: copy.text.privacyPurchaseTitle,

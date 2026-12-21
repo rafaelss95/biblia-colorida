@@ -5,10 +5,10 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 ## Folders
 
 - `book` holds the book sources and the routines that draw the scenes and build the PDFs
-- `public` holds the files served as they are, such as the game preview video, the numbered PDF, and the security headers
+- `public` holds the files served as they are, such as the game preview video, the free page, and the security headers
 - `scripts` holds the commands behind `pnpm run` that the toolkit does not cover, such as the check of the checkout price and the video recording
-- `source` holds the TypeScript that the site, the book, and the tests share, such as the visitor copy, the book facts, and the worker. `source/errors` holds one error class for each failure, and `source/props` holds the enums that name the choices of the components
-- `src/assets` holds the photos, with the address of the site in a corner of each photo of children, the pages, the samples, the video poster, and the game drawings
+- `source` holds the TypeScript that the site, the book, and the tests share, such as the visitor copy, the stories, the book facts, and the worker. `source/errors` holds one error class for each failure, and `source/props` holds the enums that name the choices of the components
+- `src/assets` holds the portrait of Lili, the pages, the samples, the video poster, and the game drawings
 - `src/components` holds the pieces that more than one page or section uses
 - `src/layouts` holds the page shells
 - `src/middleware.ts` gives the scripts of each page a low priority at build time, so on a slow phone the pictures and the fonts of the first screen come before them
@@ -23,16 +23,17 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: the game shortcut, the press spring, the theme, and the tooltip backdrop.
 
 - `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
-- `StoreLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay
+- `StoreLayout.astro` adds the navigation, the buy bar, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay
 
 ## Shared components
 
 - `Button.astro` for every button, and for a link that looks like one, in a tone for each role. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
 - `BuyButton.astro` for the checkout button
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
-- `DashedCardButton.astro` for the dashed card at the end of the drawing list that offers the drawings of the other level
+- `DashedCardButton.astro` for the dashed card at the end of the story list of the game that offers the stories of the other level
 - `Dialog.astro` for the dialog shell
-- `DrawingCard.astro` for a drawing with its caption, on the store and in the game
+- `CharacterPortrait.astro` for Lili beside the label of a section heading
+- `DrawingCard.astro` for a drawing or a page with its caption, on the store and in the game, in the shape its `shape` names
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `FooterLink.astro` for a link or a button in the footer, dashed for the links that only a build outside production shows
 - `HoverIcon.astro` for the icon beside a text in a list or a link, which tilts while its row is hovered. The parent sets its color in `--hover-icon-color`
@@ -41,12 +42,13 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
 - `PreviewModeSwitch.astro` for the switch between line art and colored pages, above the drawings and in the zoom of each one. Every copy of it changes the same mode
-- `PrintedPhoto.astro` for a photo printed on white paper, with a slot for what is written under it
+- `PrintedPhoto.astro` for a story page printed on paper, with a slot for what is written under it
+- `FloatCard.astro` for the printed page taped over a sheet that floats beside the final call
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
 - `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
 - `SwatchButton.astro` for a color of the game, painted from `--swatch-color`. Its variant picks the eraser, a color to paint freely, or a numbered color, which carries its number
-- `SpeechBubble.astro` for what a character says, with the tail that comes out of the mouth. The parent places the tail in `--speech-mouth-top`, `--speech-tail-height`, and `--speech-tail-length`
+- `SpeechBubble.astro` for what Lili says, with the tail that comes out of the mouth. The parent places the tail in `--speech-mouth-top`, `--speech-tail-height`, and `--speech-tail-length`
 - `TextLink.astro` for an underlined link in a text, with an optional icon
 - `ThumbButton.astro` for a page of the book viewer that the offer shows, pressed while its page is the one on show
 
@@ -54,12 +56,11 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 `Hero.astro` holds the title and the copy. The rest lives in `src/sections/hero`:
 
-- `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
+- `DeviceFrame.astro` for the phone frame around the game still, in the `--device-frame` color of each theme
 - `HeroBuy.astro` for the price, the buttons, and the payment line
 - `HeroPrice.astro` for the price, the price per page, and the note under them
 - `PhonePicture.astro` for the book and the game in the phone copy. They load first on a phone, and a wider screen, which shows the showcase variant, does not download them
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
-- `Snowfall.astro` for the snow falling behind the hero
 
 ## Game preview parts
 
@@ -67,7 +68,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Final call to action parts
 
-`FinalCallToAction.astro` holds the dark card, the copy, the price, the buy button, and the printed photo on the fridge. The rest lives in `src/sections/final-call-to-action`:
+`FinalCallToAction.astro` holds the dark card, the copy, the price, the buy button, and the printed page. The rest lives in `src/sections/final-call-to-action`:
 
 - `FinalFlow.astro` for the steps from buying to painting
 - `FinalShare.astro` for the WhatsApp and copy link buttons, with the share script
@@ -100,7 +101,8 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 - `OfferGallery.astro` for the book pages with their thumbnails, and the gallery script
 - `OfferIncluded.astro` for what the book includes, with a tag on each item
-- `OfferPriceCard.astro` for the price, the countdown, and the buy button
+- `OfferPriceCard.astro` for the price, the order bump preview, and the buy button
+- `OrderBump.astro` for the preview of the class kit that the checkout offers next to the book
 
 ## Scripts
 
@@ -114,7 +116,7 @@ Each script in `src/scripts` handles one feature and is named after it, such as 
 
 `tooltip-backdrop.ts` gives a tooltip its dark version when the surface under it is light, such as the drawing, so it never fades into the page. Every tooltip opens below its control, centered on it, except one pinned to the edge of a dialog.
 
-`shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer.
+`shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `cookies` for the cookie notice.
 
 The mobile menu is a native popover, so the browser handles closing it with Escape or a tap outside. Its top and the backdrop follow the header height. A resize observer records that height when the script runs and whenever the header changes, so a menu that is already open moves with it.
 
