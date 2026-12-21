@@ -6,6 +6,8 @@ const BLACK_INDEX = 11;
 const DARK_BLUE_INDEX = 7;
 const blue = { blue: 214, green: 143, red: 61 } as const;
 const darkerRed = { blue: 40, green: 34, red: 222 } as const;
+const goldenYellow = { blue: 5, green: 219, red: 254 } as const;
+const lemonYellow = { blue: 18, green: 250, red: 254 } as const;
 const red = { blue: 45, green: 38, red: 227 } as const;
 const white = { blue: 255, green: 255, red: 255 } as const;
 const distinctColors = [
@@ -71,4 +73,13 @@ test('rounds a mean channel half to even when it writes the hex color', () => {
     { area: 1, color: { blue: 44.5, green: 38.5, red: 226.5 }, isBlank: false },
   ]);
   expect(palette.entries).toEqual([{ color: '#e2262c', name: ColorName.RED, number: 1 }]);
+});
+
+test('keeps one color for each name so the legend never repeats a name', () => {
+  const palette = buildPalette([
+    { area: 30, color: goldenYellow, isBlank: false },
+    { area: 60, color: lemonYellow, isBlank: false },
+  ]);
+  expect(palette.entries).toEqual([{ color: '#fefa12', name: ColorName.YELLOW, number: 1 }]);
+  expect(palette.regionNumbers).toEqual([1, 1]);
 });

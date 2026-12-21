@@ -1,4 +1,5 @@
 import type { RgbColor } from '#build/rgb-color';
+import type { ColorName } from '#source/color-name';
 import type { PaletteColor } from '#source/drawing-data';
 import { nearestColorName } from '#build/color-names';
 import { hsvColor } from '#build/hsv-color';
@@ -28,6 +29,7 @@ export function buildPalette(regions: ReadonlyArray<PaletteRegion>): Palette {
     cluster.memberIndexes.push(index);
     cluster.area += region.area;
   }
+  mergeSameNames(clusters);
   while (clusters.length > MAXIMUM_COLOR_COUNT) {
     mergeClosestClusters(clusters);
   }
@@ -48,6 +50,15 @@ function compareHues(one: ColorCluster, other: ColorCluster): number {
   const firstGroup = first.saturation > SATURATED_MINIMUM ? 0 : 1;
   const secondGroup = second.saturation > SATURATED_MINIMUM ? 0 : 1;
   return firstGroup - secondGroup || first.hue - second.hue || second.value - first.value;
+}
+
+function joinedCluster(one: ColorCluster, other: ColorCluster): ColorCluster {
+  const [kept, dropped] = one.area >= other.area ? [one, other] : [other, one];
+  return {
+    area: kept.area + dropped.area,
+    color: kept.color,
+    memberIndexes: [kept.memberIndexes, dropped.memberIndexes].flat(),
+  };
 }
 
 function mergeClosestClusters(clusters: ColorCluster[]): void {
@@ -75,6 +86,16 @@ function mergeClosestClusters(clusters: ColorCluster[]): void {
   kept.memberIndexes.push(...dropped.memberIndexes);
   kept.area += dropped.area;
   clusters.splice(droppedIndex, 1);
+}
+
+function mergeSameNames(clusters: ColorCluster[]): void {
+  const namedClusters = new Map<ColorName, ColorCluster>();
+  for (const cluster of clusters) {
+    const name = nearestColorName(cluster.color);
+    const named = namedClusters.get(name);
+    namedClusters.set(name, named == null ? cluster : joinedCluster(named, cluster));
+  }
+  clusters.splice(0, clusters.length, ...namedClusters.values());
 }
 
 type ColorCluster = { area: number; color: RgbColor; memberIndexes: number[] };
