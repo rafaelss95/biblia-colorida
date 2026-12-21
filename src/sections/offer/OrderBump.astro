@@ -55,6 +55,10 @@ import { classKitPriceText } from '#source/price-texts';
     color: var(--text-soft);
     font-size: var(--font-size-14);
     line-height: var(--line-height-relaxed);
+
+    @media (--desktop-screen) and (--very-short-screen) {
+      display: none;
+    }
   }
 
   .order-bump-title {

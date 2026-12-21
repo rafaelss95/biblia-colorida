@@ -25,13 +25,7 @@ test('the inline scripts arrive compact in the built page', async ({ request }) 
   const inlineCodes = [...pageMarkup.matchAll(/<script>(?<code>[^<]*)<\/script>/gu)].map(
     (match) => match.groups?.code ?? '',
   );
-  const scriptMarkers = [
-    'cookie-banner',
-    'dataset.enhanced',
-    'biblia-colorida:theme',
-    'America/Sao_Paulo',
-    'data-phase-text',
-  ];
+  const scriptMarkers = ['cookie-banner', 'dataset.enhanced', 'biblia-colorida:theme'];
   const compactedScripts = inlineCodes.filter((code) =>
     scriptMarkers.some((marker) => code.includes(marker)),
   );

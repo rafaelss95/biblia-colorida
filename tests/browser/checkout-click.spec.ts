@@ -44,6 +44,8 @@ const earlyClickPropertyNames = [
 
 test.use({ userAgent: visitorUserAgent });
 
+test.skip(sessionReplay.projectKey == null, 'PostHog stays off until the store has a project key');
+
 test('with consent, a buy click sends checkout_clicked once with the campaign and the ad', async ({
   page,
 }) => {
@@ -51,8 +53,8 @@ test('with consent, a buy click sends checkout_clicked once with the campaign an
   const properties = await clickThroughToCheckout(page, visit);
   expect(properties).toMatchObject({
     checkout_location: CheckoutLocation.HERO,
-    utm_campaign: 'natal',
-    utm_content: 'video-ceia',
+    utm_campaign: 'biblia',
+    utm_content: 'video-arca',
   });
   expect(
     Object.keys(properties ?? {}).filter((name) => PRIVATE_PROPERTY_PATTERN.test(name)),
@@ -78,8 +80,8 @@ test('a click before PostHog starts still sends checkout_clicked once, with the 
     checkout_location: CheckoutLocation.HERO,
     distinct_id: expect.any(String),
     token: sessionReplay.projectKey,
-    utm_campaign: 'natal',
-    utm_content: 'video-ceia',
+    utm_campaign: 'biblia',
+    utm_content: 'video-arca',
   });
   expect(visit.postHogRequests).toHaveLength(1);
 });
@@ -114,7 +116,7 @@ for (const choice of [null, CookieChoice.REFUSED] as const) {
     const visit = await openStore(page, choice);
     await heroBuyLink(page).click();
     await page.waitForURL((url) => url.hostname === checkoutHost);
-    expect(new URL(page.url()).searchParams.get('utm_content')).toBe('video-ceia');
+    expect(new URL(page.url()).searchParams.get('utm_content')).toBe('video-arca');
     expect(visit.postHogRequests).toEqual([]);
   });
 }

@@ -89,14 +89,14 @@ test('reopening the cookie notice after scrolling keeps the buy bar over the pag
   expect(await scroller.boundingBox(), 'the bar stays over the page').toEqual(settledScrollerBox);
 });
 
-test('on a short phone the buy bar stays from the first screen on', async ({ page }) => {
+test('on a short phone the buy bar waits until the visitor scrolls past the hero', async ({
+  page,
+}) => {
   await page.setViewportSize({ height: 664, width: 390 });
   const bar = await openWithoutCookies(page);
   const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
-  await expect(bar).toBeInViewport({ ratio: 1 });
-  await heroButton.scrollIntoViewIfNeeded();
   await expect(heroButton).toBeInViewport({ ratio: 1 });
-  await expect(bar).toBeInViewport({ ratio: 1 });
+  await expect(bar).toBeHidden();
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
   await expect(bar).toBeInViewport({ ratio: 1 });
 });

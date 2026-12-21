@@ -13,7 +13,6 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   output: 'static',
-  redirects: { '/natal': '/', '/natal/ebook': '/#oferta' },
   scopedStyleStrategy: 'where',
   security: {
     csp: {

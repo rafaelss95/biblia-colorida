@@ -21,7 +21,7 @@ The tests run in these projects.
 - `phone` at 390 by 844
 - `tablet` at 820 by 1180
 
-The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer. They also check the console.
+The tests click through the theme, the questions, the book, the color mode, and the offer. They also check the console.
 
 `tests/browser/boxes.ts` reads the box of an element and fails with `MissingPartError` when the element has none, so a test never measures a missing part as zero.
 
@@ -29,12 +29,11 @@ The tests click through the theme, the questions, the book, the color mode, the 
 
 - `accessibility.spec.ts` runs axe on both themes
 - `card-heights.spec.ts` checks at every width from phone to desktop that cards side by side line up. A card is any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element. A heading beside a card counts as the top of the column it opens
-- `contrast.spec.ts` checks on the phone, the tablet, and the desktop, in both themes, that the prices and the labels of the buy buttons stand out from the painted background, because axe does not judge text over a gradient. It scrolls until the fixed bar shows, so the old price and the deadline of the bar are measured too
+- `contrast.spec.ts` checks on the phone, the tablet, and the desktop, in both themes, that the prices and the labels of the buy buttons stand out from the painted background, because axe does not judge text over a gradient. It scrolls until the fixed bar shows, so the price of the bar is measured too
 - `enlarged-text.spec.ts` checks that every text of the store, the privacy page, and the game stays in its box at 320, 360, and 390 wide, also with letters 30% larger. With letters twice as large the open menu and its backdrop follow the header as it grows, and the price still fits the screen
-- `family-fit.spec.ts` and `offer-fit.spec.ts` check that the family photo and the whole book offer fit each screen in `laptop-screens.ts`
+- `family-fit.spec.ts` and `offer-fit.spec.ts` check that the story page beside the families and the whole book offer fit each screen in `laptop-screens.ts`
 - `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons
 - `night-stars.spec.ts` checks from phone to desktop that no star of the dark hero touches its text or buttons
-- `section-lights.spec.ts` checks that the lights of each section hang inside the box that cuts them, because an iPhone cut that box from top to bottom too
 - `text-with-icon.spec.ts` checks that the drawing of each icon in `TextWithIcon` ends on the line of the text beside it
 
 Other tests check that the price and the buy button show before scrolling and lead to the checkout.
@@ -65,8 +64,7 @@ The store pixel is tested on a production build. Playwright builds the site into
 - A refusal that stops later events and blocks the next load
 - A reload
 - A returning visitor who accepted
-- Every buy button with the visit tags
-- The price after the offer
+- Every buy button with the visit tags, each sending `InitiateCheckout` with the price in reais
 - The sample zoom
 - The sections seen
 
@@ -85,4 +83,4 @@ The workflows in `.github/workflows` are copies of the templates of the toolkit,
 - `ci.yml` makes the generated files again, checks the site, runs the Playwright projects above, installs `ffmpeg` and `librsvg2-bin` for the book, and passes `GIT_CRYPT_KEY` so the run opens the encrypted files
 - `update-branch.yml` installs the same packages, so the update can make the book and the video again
 
-The token of the workflows is the `TOOLKIT_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository and of `natal-colorido-store`, where the delivery lands.
+The token of the workflows is the `TOOLKIT_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository and of `biblia-colorida-store`, where the delivery lands.

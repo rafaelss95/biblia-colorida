@@ -9,5 +9,5 @@ test('the last word is split from the text before it, which keeps its trailing s
 });
 
 test('a single word has no text before it', () => {
-  expect(splitLastWord('Natal')).toEqual({ lastWord: 'Natal', leadingText: '' });
+  expect(splitLastWord('Bíblia')).toEqual({ lastWord: 'Bíblia', leadingText: '' });
 });

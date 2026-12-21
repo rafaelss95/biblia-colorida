@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CookieChoice } from '#source/cookie-consent';
+import { sessionReplay } from '#source/session-replay';
 import {
   checkoutClickCount,
   checkoutHost,
@@ -9,6 +10,8 @@ import {
 } from '#tests/browser/checkout-click-steps';
 
 test.use({ userAgent: visitorUserAgent });
+
+test.skip(sessionReplay.projectKey == null, 'PostHog stays off until the store has a project key');
 
 const NEW_TAB_CLICK_COUNT = 2;
 

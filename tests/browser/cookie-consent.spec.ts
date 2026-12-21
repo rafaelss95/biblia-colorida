@@ -2,21 +2,26 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 
-const routes = ['/', '/privacidade/', GAME_PATH, `${GAME_PATH}#lost-sheep`] as const;
+const routes = [
+  { name: 'the store', path: '/' },
+  { name: 'the privacy page', path: '/privacidade/' },
+  { name: 'the game', path: GAME_PATH },
+  { name: 'a drawing', path: `${GAME_PATH}#lost-sheep` },
+] as const;
 
-for (const route of routes) {
+for (const { name, path } of routes) {
   for (const [choice, label] of [
     ['accept', copy.text.cookieAcceptLabel],
     ['refuse', copy.text.cookieRefuseLabel],
   ] as const) {
-    test(`${choice} on ${route} dismisses the banner across all routes`, async ({ page }) => {
-      await page.goto(route);
+    test(`${choice} on ${name} dismisses the banner across all routes`, async ({ page }) => {
+      await page.goto(path);
       const banner = page.getByRole('region', { name: copy.text.cookieBannerTitle });
       await expect(banner).toBeInViewport();
       await banner.getByRole('button', { name: label }).click();
       await expect(banner).toBeHidden();
       for (const destination of routes) {
-        await page.goto(destination);
+        await page.goto(destination.path);
         await expect(page.locator('[data-part="cookie-banner"]')).toBeHidden();
       }
     });

@@ -17,7 +17,7 @@ const GZIP_FIRST_BYTE_VALUE = 31;
 const GZIP_SECOND_BYTE_VALUE = 139;
 const PAGEVIEW_EVENT_NAME = '$pageview';
 export const visitorUserAgent = devices['Desktop Chrome'].userAgent;
-const CAMPAIGN_SEARCH = '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
+const CAMPAIGN_SEARCH = '?utm_campaign=biblia&utm_content=video-arca&utm_source=meta&fbclid=abc';
 export const checkoutHost = new URL(CHECKOUT_URL).hostname;
 const HELD_IMAGE_PATTERN = /\.(?:avif|jpe?g|png|webp)$/u;
 export const iphoneContext = {
