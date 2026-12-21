@@ -1,17 +1,19 @@
 # Artwork
 
-The repository holds the whole book: the code that draws the scenes, the routine that builds the PDFs, the class kit, the game files, and the site images.
+The repository holds the whole book: the hand-made pages of the stories, the routine that imports them, the code that draws the bonus pages, and the routine that builds the PDFs, the class kit, the game files, and the site images.
 
 ## Sources
 
+- `book/art` holds every page as line art and as a colored version, in SVG, as the import step and the drawing step write them
+- `book/drawing/import` traces a hand-made page into the line art and the colored version
 - `book/drawing/kit` holds the drawing primitives: the paths, the shapes, the colors, and the writer that renders a drawing twice, as line art and as a colored version
-- `book/drawing/parts` holds the parts the scenes share: Lili and the other sheep, the people in robes, the animals, water, sky, buildings, boats, plants, and objects
-- `book/drawing/scenes` holds one file for each scene, the bonus pages, and the portrait of Lili
-- `book/drawing/pages.ts` lists the scenes the drawing step writes
-- `book/art` holds every page as line art and as a colored version, in SVG, as the drawing step writes them
+- `book/drawing/pages.ts` lists the pages the drawing step writes: the bonus pages and the portrait of Lili
+- `book/drawing/parts` holds the parts those pages share, such as Lili, the dove, and the stars
+- `book/drawing/scenes` holds one file for each of those pages
+- `book/originals/pages` holds the hand-made page of each story, as the A4 PNG it came in, named after the story
 - `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
 
-`book/art`, `book/delivered`, `book/drawing/parts`, and `book/drawing/scenes` are encrypted, like the game drawings in `src/assets/game`, so they open only after `git-crypt unlock`. [Deploy](deploy.md#secret-files) explains the key.
+`book/art`, `book/delivered`, `book/drawing/parts`, `book/drawing/scenes`, and `book/originals` are encrypted, like the game drawings in `src/assets/game`, so they open only after `git-crypt unlock`. [Deploy](deploy.md#secret-files) explains the key.
 
 ## Stories
 
@@ -25,27 +27,28 @@ The questions are open, so they start a conversation instead of a quiz.
 
 ## Lili
 
-Lili is a little sheep with a pink bow, drawn by `book/drawing/parts/lili.ts` with thick closed outlines, so a child of 2 can paint her. Every scene has her somewhere, and the foot of every page shows her beside the question.
-
-The other sheep come from the same part without the bow, so Lili is always the one to find.
+Lili is a little sheep with a pink bow, drawn by `book/drawing/parts/lili.ts` with thick closed outlines, so a child of 2 can paint her. The foot of every story page shows her beside the question, and she opens the book and signs the certificate.
 
 ## Scenes
 
-A scene is a drawing of 720 by 900 that places parts and a few shapes of its own. Each shape is closed, so the game can split the drawing into regions to paint by number, and the shapes stay large enough for small hands. The colored version adds a darker shade inside some shapes, which the game maps back to the color of the shape.
+Each story comes from a hand-made A4 page in `book/originals/pages`. `pnpm run book:import` finds the drawing between the title and the verse of the page, traces its lines with potrace, and fits it in a drawing of 720 by 900 inside a frame. The frame closes the lines that reach the edge, so the sky and the ground become regions of their own.
 
-`pnpm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel, so a change to a part shows every scene it moves.
+The import writes a colored version too. Until the colored pages come, its colors are provisional: the sky and the ground take their colors, a region with two eyes side by side takes the color of skin, and the other regions take colors in turn. The game numbers each color, and a white region stays out of the numbers.
+
+`pnpm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel, so a change to the import shows every page it moves.
 
 ## Commands
 
 - `pnpm run book` runs the drawing step, the free sheet, the build step, and the class kit step in order
-- `pnpm run book:draw` writes the scenes into `book/art` in a few seconds
+- `pnpm run book:draw` writes the bonus pages and the portrait of Lili into `book/art` in a few seconds
+- `pnpm run book:import` imports the hand-made pages into `book/art` in under a minute, and needs `potrace`
 - `pnpm run book:build` writes the PDFs, the game files, and the site images to `book/out` in about a minute
 - `pnpm run book:free-sample` prints the free sheet of Noah's ark, as [Free sheet](#free-sheet) explains
 - `pnpm run book:kit` prints the class kit, as [Class kit](#class-kit) explains
 - `pnpm run make:share-image` takes the image that a shared link shows, as [Deploy](deploy.md) explains
 - `pnpm run make:video` films the game for the site, as [Game video](#game-video) explains
 
-The drawing step needs `rsvg-convert` for its previews, and the build step needs Playwright's Chromium and the DejaVu Sans font for the sample mark.
+The drawing step needs `rsvg-convert` for its previews, the import step needs `potrace`, and the build step needs Playwright's Chromium and the DejaVu Sans font for the sample mark.
 
 ## Book
 

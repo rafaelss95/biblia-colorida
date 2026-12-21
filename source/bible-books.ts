@@ -21,7 +21,6 @@ export enum BibleBook {
 }
 
 const FIRST_BOOK_NUMBER = 1;
-const SECOND_BOOK_NUMBER = 2;
 export const bibleBooks = {
   [BibleBook.ACTS]: { name: storyCopy.text.bookActs, ordinal: null },
   [BibleBook.DANIEL]: { name: storyCopy.text.bookDaniel, ordinal: null },
@@ -39,7 +38,7 @@ export const bibleBooks = {
   [BibleBook.MATTHEW]: { name: storyCopy.text.bookMatthew, ordinal: null },
   [BibleBook.REVELATION]: { name: storyCopy.text.bookRevelation, ordinal: null },
   [BibleBook.RUTH]: { name: storyCopy.text.bookRuth, ordinal: null },
-  [BibleBook.SECOND_KINGS]: { name: storyCopy.text.bookKings, ordinal: SECOND_BOOK_NUMBER },
+  [BibleBook.SECOND_KINGS]: { name: storyCopy.text.bookKings, ordinal: 2 },
 } as const satisfies Record<BibleBook, BookName>;
 
 export type BookName = { name: string; ordinal: number | null };

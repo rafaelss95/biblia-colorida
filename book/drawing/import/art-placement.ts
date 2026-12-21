@@ -1,29 +1,29 @@
 import type { DrawingBox } from '#drawing/import/drawing-box';
 
-const ART_HEIGHT = 900;
-const ART_MARGIN = 18;
-const ART_WIDTH = 720;
+const ART_HEIGHT_IN_PIXELS = 900;
+const ART_MARGIN_IN_PIXELS = 18;
+const ART_WIDTH_IN_PIXELS = 720;
 const SIDE_COUNT = 2;
 
 export function artPlacement(box: DrawingBox): ArtPlacement {
   const scale = Math.min(
-    (ART_WIDTH - SIDE_COUNT * ART_MARGIN) / box.width,
-    (ART_HEIGHT - SIDE_COUNT * ART_MARGIN) / box.height,
+    (ART_WIDTH_IN_PIXELS - SIDE_COUNT * ART_MARGIN_IN_PIXELS) / box.width,
+    (ART_HEIGHT_IN_PIXELS - SIDE_COUNT * ART_MARGIN_IN_PIXELS) / box.height,
   );
   const width = box.width * scale;
   const height = box.height * scale;
   return {
     height,
-    left: (ART_WIDTH - width) / SIDE_COUNT,
+    left: (ART_WIDTH_IN_PIXELS - width) / SIDE_COUNT,
     scale,
     sourceHeight: box.height,
-    top: (ART_HEIGHT - height) / SIDE_COUNT,
+    top: (ART_HEIGHT_IN_PIXELS - height) / SIDE_COUNT,
     width,
   };
 }
 
 export function artSize(): ArtSize {
-  return { height: ART_HEIGHT, width: ART_WIDTH };
+  return { height: ART_HEIGHT_IN_PIXELS, width: ART_WIDTH_IN_PIXELS };
 }
 
 export type ArtPlacement = {

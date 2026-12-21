@@ -6,7 +6,7 @@ export function labelComponents(
   return new ComponentLabeler(foreground, { height, width }).labeling();
 }
 
-function neighborPixels(
+export function neighborPixels(
   pixel: number,
   column: number,
   row: number,
