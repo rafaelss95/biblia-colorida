@@ -45,23 +45,23 @@
   }
 }
 
-.section-blue {
+.section-paper {
   --section-accent: var(--paint-blue);
-  --section-background: var(--section-blue);
+  --section-background: var(--section-paper);
   --section-label-background: var(--paint-light-blue);
   background-color: var(--section-background);
 }
 
-.section-green {
+.section-sage {
   --section-accent: var(--paint-green);
-  --section-background: var(--section-green);
+  --section-background: var(--section-sage);
   --section-label-background: var(--paint-light-green);
   background-color: var(--section-background);
 }
 
-.section-pink {
+.section-rose {
   --section-accent: var(--paint-red);
-  --section-background: var(--section-pink);
+  --section-background: var(--section-rose);
   --section-label-background: var(--paint-pink);
   background-color: var(--section-background);
 }
@@ -77,9 +77,9 @@
   gap: var(--space-32);
 }
 
-.section-yellow {
+.section-sand {
   --section-accent: var(--paint-orange);
-  --section-background: var(--section-yellow);
+  --section-background: var(--section-sand);
   --section-label-background: var(--paint-yellow);
   background-color: var(--section-background);
 }

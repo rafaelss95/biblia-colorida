@@ -53,7 +53,7 @@ const shapeClasses = {
         )}
       />
     ))}
-    <path class="ebook-cover-snow" d="M0 330 Q150 300 300 330 V400 H0 Z" />
+    <path class="ebook-cover-hill" d="M0 330 Q150 300 300 330 V400 H0 Z" />
   </svg>
   <div class="ebook-cover-top">
     <div class="ebook-cover-top-row">
@@ -88,7 +88,7 @@ const shapeClasses = {
   .ebook-cover {
     aspect-ratio: 3 / 4;
     background-image: linear-gradient(var(--pine) 85%, var(--cover-ground) 85%);
-    color: var(--snow);
+    color: var(--paper);
     container-type: inline-size;
     overflow: hidden;
     position: relative;
@@ -136,7 +136,7 @@ const shapeClasses = {
   }
 
   .ebook-cover-kicker {
-    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
+    color: color-mix(in oklab, var(--gold) 42%, var(--paper));
     font-size: max(0.3125rem, 3.8cqw);
     font-weight: 600;
     letter-spacing: var(--letter-spacing-widest);
@@ -144,7 +144,7 @@ const shapeClasses = {
   }
 
   .ebook-cover-lead {
-    color: color-mix(in oklab, var(--snow) 82%, transparent);
+    color: color-mix(in oklab, var(--paper) 82%, transparent);
     font-size: max(0.3125rem, 4.4cqw);
     font-weight: 500;
     line-height: var(--line-height-snug);
@@ -161,7 +161,7 @@ const shapeClasses = {
       0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
   }
 
-  .ebook-cover-snow {
+  .ebook-cover-hill {
     fill: var(--cover-ground);
   }
 

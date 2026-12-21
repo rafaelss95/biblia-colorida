@@ -1,5 +1,4 @@
 ---
-import LightString from '#components/LightString.astro';
 import { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
@@ -14,42 +13,23 @@ const slopeClasses = {
   aria-hidden="true"
   class:list={['section-edge', slopeClasses[slope]]}
   data-part="section-edge"
->
-  <div class="section-edge-lights">
-    <LightString />
-  </div>
-</div>
+/>
 <style>
   .section-edge {
-    --lights-room: 2rem;
-    bottom: calc(100% - var(--lights-room));
+    --edge-room: 2rem;
+    bottom: calc(100% - var(--edge-room));
     container-type: inline-size;
-    height: calc(var(--section-edge-rise) + var(--lights-room) * 2);
+    height: calc(var(--section-edge-rise) + var(--edge-room) * 2);
     left: 0;
     overflow: clip;
     pointer-events: none;
     position: absolute;
     right: 0;
-    z-index: var(--layer-light-string);
-  }
-
-  .section-edge-downhill .section-edge-lights {
-    rotate: atan2(var(--section-edge-rise), 100cqw);
+    z-index: var(--layer-section-edge);
   }
 
   .section-edge-downhill::before {
     clip-path: polygon(0 0, 100% 100%, 0 100%);
-  }
-
-  .section-edge-lights {
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 50%;
-  }
-
-  .section-edge-uphill .section-edge-lights {
-    rotate: calc(atan2(var(--section-edge-rise), 100cqw) * -1);
   }
 
   .section-edge-uphill::before {
@@ -59,7 +39,7 @@ const slopeClasses = {
   .section-edge::before {
     background-color: var(--section-background);
     content: '';
-    inset: var(--lights-room) 0;
+    inset: var(--edge-room) 0;
     position: absolute;
   }
 </style>

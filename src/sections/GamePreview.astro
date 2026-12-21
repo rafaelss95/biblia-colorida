@@ -44,12 +44,12 @@ const notes = [
   },
 ] as const;
 ---
-<section class="section section-green" data-part="game-preview" id="bonus">
+<section class="section section-sage" data-part="game-preview" id="bonus">
   <SectionEdge slope={slope} />
   <div class="container game-preview-grid">
     <div class="game-preview-heading">
       <SectionHeading
-        character={StoryCharacter.MEL}
+        character={StoryCharacter.LILI}
         eyebrow={copy.text.navigationBonus}
         shouldReveal
         slope={slope}
@@ -222,7 +222,7 @@ const notes = [
     background-image: repeating-linear-gradient(
       172deg,
       transparent 0 2.5rem,
-      color-mix(in oklab, var(--snow) 6%, transparent) 2.5rem 2.625rem
+      color-mix(in oklab, var(--paper) 6%, transparent) 2.5rem 2.625rem
     );
     border-radius: var(--radius-24);
     display: grid;

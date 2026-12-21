@@ -5,14 +5,15 @@ import SectionHeading from '#components/SectionHeading.astro';
 import ForWhomList from '#sections/for-whom/ForWhomList.astro';
 import ForWhomTape from '#sections/for-whom/ForWhomTape.astro';
 import { StoryCharacter } from '#source/story-character';
-import tablePhoto from '#assets/photos/table-coloring.webp';
+import { storyPictures } from '#assets/page-images';
 import { copy } from '#source/copy';
+import { StoryPicture } from '#source/ebook';
 import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
 const { slope } = Astro.props;
-const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
+const PHOTO_LARGE_WIDTH_IN_PIXELS = 960;
 const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
 const PHOTO_SMALL_WIDTH_IN_PIXELS = 400;
 const PHOTO_MIDDLE_WIDTH_IN_PIXELS = 640;
@@ -23,11 +24,11 @@ const photoWidthsInPixels = [
   PHOTO_LARGE_WIDTH_IN_PIXELS,
 ] as const;
 ---
-<section class="section section-yellow" data-part="for-whom">
+<section class="section section-sand" data-part="for-whom">
   <SectionEdge slope={slope} />
   <div class="container section-stack">
     <SectionHeading
-      character={StoryCharacter.ALGODAO}
+      character={StoryCharacter.LILI}
       eyebrow={copy.text.forWhomEyebrow}
       shouldReveal
       slope={slope}
@@ -36,8 +37,8 @@ const photoWidthsInPixels = [
     <div class="for-whom-body">
       <div class="for-whom-scene hover-lift">
         <PrintedPhoto
-          alt={copy.text.familyPhotoLabel}
-          image={tablePhoto}
+          alt={copy.text.storyPageImageLabel}
+          image={storyPictures[StoryPicture.LOST_SHEEP]}
           sizes="min(24.5rem, calc(100vw - 3.5rem))"
           widths={photoWidthsInPixels}
         />

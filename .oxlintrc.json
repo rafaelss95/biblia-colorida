@@ -1,5 +1,7 @@
 {
-  "extends": ["./node_modules/@rafaelss95/toolkit/.oxlintrc.json"],
+  "extends": [
+    "./node_modules/@rafaelss95/toolkit/.oxlintrc.json"
+  ],
   "ignorePatterns": [
     "**/.astro/**",
     "**/coverage/**",
@@ -11,11 +13,19 @@
     {
       "files": [
         "book/drawing/parts/**",
-        "book/drawing/scenes/**",
-        "book/drawing/sprites/sheet-poses.ts"
+        "book/drawing/scenes/**"
       ],
-      "rules": { "no-magic-numbers": "off" }
+      "rules": {
+        "no-magic-numbers": "off"
+      }
     },
-    { "files": ["source/copy.ts"], "rules": { "max-lines": "off" } }
+    {
+      "files": [
+        "source/copy.ts"
+      ],
+      "rules": {
+        "max-lines": "off"
+      }
+    }
   ]
 }

@@ -12,6 +12,8 @@ import { PageImage } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;
 const GALLERY_MARGIN_IN_PIXELS = 51;
+const PICTURE_PIXEL_RATIO = 2;
+const PICTURE_WIDTH_IN_PIXELS = 960;
 const RGB_CHANNEL_COUNT = 3;
 const CHARACTER_DENSITY = 300;
 const CHARACTER_HEIGHT_IN_PIXELS = 320;
@@ -72,6 +74,29 @@ export async function writeSamplePageImages(
       .composite([{ input: watermark }])
       .webp({ quality: SITE_WEBP_QUALITY })
       .toFile(join(samplesFolder, `${name}.webp`));
+  }
+}
+
+export async function writeStoryPictures(
+  pages: ReadonlyArray<SamplePageDocument>,
+  pagesFolder: string,
+  workFolder: string,
+): Promise<void> {
+  await captureImages(
+    pages.map(({ html, name }) => ({
+      html,
+      name: `picture-${name}`,
+      pixelRatio: PICTURE_PIXEL_RATIO,
+      pngPath: join(workFolder, `picture-${name}.png`),
+      viewport: a4Viewport,
+    })),
+    workFolder,
+  );
+  for (const { name } of pages) {
+    await sharp(join(workFolder, `picture-${name}.png`))
+      .resize({ width: PICTURE_WIDTH_IN_PIXELS })
+      .webp({ quality: SITE_WEBP_QUALITY })
+      .toFile(join(pagesFolder, `${name}-page.webp`));
   }
 }
 

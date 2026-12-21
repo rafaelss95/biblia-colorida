@@ -137,8 +137,8 @@ export const copy = {
     gamePreviewTapText: 'A cor do número aparece.',
     gamePreviewTapTitle: 'Toque na área',
     gamePreviewTitle: 'Pinte por número na tela',
-    gamePreviewVideoCaption: 'Sem som. A arca de Noé vai sendo pintada por número no celular, uma parte de cada vez.',
-    gamePreviewVideoLabel: 'Vídeo da arca de Noé sendo pintada por número no celular',
+    gamePreviewVideoCaption: 'Sem som. A ovelha perdida vai sendo pintada por número na tela, uma parte de cada vez.',
+    gamePreviewVideoLabel: 'Vídeo da ovelha perdida sendo pintada por número na tela',
     gamePreviewZoomText: 'Para pintar as partes pequenas.',
     gamePreviewZoomTitle: 'Chegue mais perto',
     gameProgressLabel: 'Progresso',
@@ -158,7 +158,7 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     heroBookImageLabel: 'Capa do livro Bíblia Colorida, com a ovelhinha Lili e páginas das histórias',
-    heroGameImageLabel: 'Celular com o jogo de pintar aberto na arca de Noé pintada',
+    heroGameImageLabel: 'Celular com o jogo de pintar, com a ovelha perdida toda pintada',
     heroGameLabel: 'Jogo de pintar no celular',
     heroLead: 'Histórias bíblicas para a criança pintar enquanto vocês conversam. O PDF chega por e-mail.',
     heroSeeDrawings: 'Ver uma página',
@@ -171,9 +171,8 @@ export const copy = {
     includedColorIdeasPurpose: 'As páginas já pintadas, para quando faltar ideia.',
     includedGame: 'Pinte por número no papel e no jogo',
     includedGamePurpose: 'E ainda tem a pintura livre, no celular, sem app.',
-    includedPagesPurpose: 'Uma por folha A4, com versículo e pergunta para conversar.',
     includedTalk: 'Para conversar pintando',
-    includedTalkPurpose: 'Uma pergunta aberta em cada página, com a Lili.',
+    includedTalkPurpose: 'Um versículo curto e uma pergunta aberta em cada página, com a Lili.',
     includedTitle: 'O que vem no livro',
     llmsHomeLink: 'Loja do livro',
     llmsPagesTitle: 'Páginas',
@@ -222,6 +221,7 @@ export const copy = {
     shareWhatsAppLabel: 'Compartilhar no WhatsApp',
     shareWhatsAppTooltip: 'WhatsApp',
     skipLink: 'Pular para o conteúdo',
+    storyPageImageLabel: 'Página colorida da ovelha perdida, com o versículo e a pergunta da Lili para conversar',
     slideCover: 'Capa',
     themeDarkLabel: 'Usar tema escuro',
     themeDarkTitle: 'Tema escuro',
@@ -459,8 +459,6 @@ export const bookCopy = {
     classKitAttendanceTitle: 'Quem veio hoje?',
     classKitCardsIntro: 'Recorte os cartões e entregue um por aluno no fim da aula. Atrás, a criança pode desenhar a história.',
     classKitCardsTitle: 'Cartões do versículo',
-    classKitCertificateReason: 'que participou das aulas com as histórias da Bíblia Colorida.',
-    classKitCertificateTitle: 'Certificado da turma',
     classKitCoverLead: 'Licença para a sala de aula, a escola dominical e a catequese, com atividades extras',
     classKitCoverTitleFirstLine: 'Kit Turma',
     classKitCoverTitleSecondLine: 'EBD & Catequese',
@@ -532,7 +530,7 @@ export function classKitCardsCount(cardCount: number): string {
 }
 
 export function classKitContents(storyCount: number): string {
-  return `${countedText(storyCount, 'história', 'histórias')} para imprimir para toda a turma, um roteiro de aula, cartões do versículo, chamada e certificado da turma.`;
+  return `Licença para imprimir ${countedText(storyCount, 'história', 'histórias')} para toda a turma, um roteiro de aula, cartões do versículo, uma folha de chamada e o certificado.`;
 }
 
 export function coverLead(storyCount: number): string {

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import crispimWithGift from '#assets/characters/crispim-with-gift.webp';
+import liliImage from '#assets/characters/lili.webp';
 import Button from '#components/Button.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import SpeechBubble from '#components/SpeechBubble.astro';
@@ -12,11 +12,11 @@ import { freeSample } from '#source/free-sample';
   <div class="free-sample-invite">
     <Image
       alt=""
-      class="free-sample-crispim"
+      class="free-sample-lili"
       loading="lazy"
       sizes="(min-width: 40rem) 7.5rem, 4.5rem"
-      src={crispimWithGift}
-      widths={[120, 240, crispimWithGift.width]}
+      src={liliImage}
+      widths={[120, 240, liliImage.width]}
     />
     <SpeechBubble>
       <div class="free-sample-copy">
@@ -54,15 +54,15 @@ import { freeSample } from '#source/free-sample';
     }
 
     @media (--phone-screen) {
-      --crispim-gap: var(--space-8);
-      --crispim-width: 4.5rem;
+      --host-gap: var(--space-8);
+      --host-width: 4.5rem;
       --speech-tail-height: 1.125rem;
       padding: var(--space-20) var(--space-12);
     }
 
     @media (--tablet-screen) {
-      --crispim-gap: var(--space-16);
-      --crispim-width: 7.5rem;
+      --host-gap: var(--space-16);
+      --host-width: 7.5rem;
       --speech-tail-height: 1.5rem;
       padding: var(--space-24);
     }
@@ -73,7 +73,7 @@ import { freeSample } from '#source/free-sample';
     flex-shrink: 0;
 
     @media (--below-laptop-screen) {
-      padding-left: calc(var(--crispim-width) + var(--crispim-gap));
+      padding-left: calc(var(--host-width) + var(--host-gap));
     }
   }
 
@@ -82,17 +82,17 @@ import { freeSample } from '#source/free-sample';
     gap: var(--space-8);
   }
 
-  .free-sample-crispim {
+  .free-sample-lili {
     height: auto;
-    width: var(--crispim-width);
+    width: var(--host-width);
   }
 
   .free-sample-invite {
-    --speech-mouth-top: calc(var(--crispim-width) * 0.5);
-    --speech-tail-length: calc(var(--crispim-gap) + var(--crispim-width) * 0.2);
+    --speech-mouth-top: calc(var(--host-width) * 0.5);
+    --speech-tail-length: calc(var(--host-gap) + var(--host-width) * 0.2);
     align-items: start;
     display: grid;
-    gap: var(--crispim-gap);
+    gap: var(--host-gap);
     grid-template-columns: auto minmax(0, 1fr);
   }
 

@@ -123,19 +123,19 @@ const variantClasses = {
   }
 
   .icon-button-on-dark {
-    --tooltip-background: var(--snow);
+    --tooltip-background: var(--paper);
     --tooltip-text: var(--pine-dark);
     border-radius: var(--radius-12);
     box-shadow: 0 0 0 0.0625rem
-      color-mix(in oklab, var(--snow) 30%, transparent);
-    color: var(--snow);
+      color-mix(in oklab, var(--paper) 30%, transparent);
+    color: var(--paper);
     height: 2.75rem;
     width: 2.75rem;
   }
 
   .icon-button-on-dark:hover:not(:active) {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, var(--snow) 12%, transparent);
+      background-color: color-mix(in oklab, var(--paper) 12%, transparent);
     }
   }
 
@@ -207,7 +207,7 @@ const variantClasses = {
 
   .icon-button-plain-pine[aria-pressed='true'] {
     background-color: var(--pine);
-    color: var(--snow);
+    color: var(--paper);
   }
 
   .icon-button-plain-text:disabled {

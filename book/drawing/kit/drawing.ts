@@ -121,10 +121,10 @@ export type DrawingItem =
 type GroupEndItem = { kind: DrawingItemKind.GROUP_END };
 
 export type GroupPlacement = {
-  isFlipped?: boolean;
+  isFlipped?: boolean | undefined;
   left: number;
-  rotation?: number;
-  scale?: number;
+  rotation?: number | undefined;
+  scale?: number | undefined;
   top: number;
 };
 

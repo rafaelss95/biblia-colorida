@@ -2,11 +2,11 @@
 import HoverIcon from '#components/HoverIcon.astro';
 import AwardIcon from '#components/icons/AwardIcon.astro';
 import BookOpenIcon from '#components/icons/BookOpenIcon.astro';
-import CalendarIcon from '#components/icons/CalendarIcon.astro';
+import MessageCircleIcon from '#components/icons/MessageCircleIcon.astro';
 import PaintBucketIcon from '#components/icons/PaintBucketIcon.astro';
 import PaletteIcon from '#components/icons/PaletteIcon.astro';
-import { copy, includedPages } from '#source/copy';
-import { gameDrawings } from '#source/game-drawings';
+import { copy, includedPages, includedTestaments } from '#source/copy';
+import { stories, Testament, testamentStoryCount } from '#source/stories';
 import { IconSize } from '#source/props/icons';
 import type { IncludedItem } from '#source/props/included-tag';
 import { IncludedTag } from '#source/props/included-tag';
@@ -14,14 +14,17 @@ import { IncludedTag } from '#source/props/included-tag';
 const includedItems = [
   {
     icon: BookOpenIcon,
-    label: includedPages(gameDrawings.length),
-    purpose: copy.text.includedPagesPurpose,
+    label: includedPages(stories.length),
+    purpose: includedTestaments(
+      testamentStoryCount(Testament.OLD),
+      testamentStoryCount(Testament.NEW),
+    ),
     tag: IncludedTag.INCLUDED,
   },
   {
-    icon: CalendarIcon,
-    label: copy.text.includedAdvent,
-    purpose: copy.text.includedAdventPurpose,
+    icon: MessageCircleIcon,
+    label: copy.text.includedTalk,
+    purpose: copy.text.includedTalkPurpose,
     tag: IncludedTag.INCLUDED,
   },
   {

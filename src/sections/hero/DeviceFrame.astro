@@ -20,16 +20,29 @@ const { alt, image } = Astro.props;
 <style>
   .device-frame {
     background-color: var(--device-frame);
-    border-radius: var(--radius-20);
+    border-radius: var(--radius-24);
     box-shadow:
       0 0 0 0.0625rem rgb(0 0 0 / 10%),
       0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 25%);
     display: block;
-    padding: var(--space-10) var(--space-6);
+    padding: var(--space-16) var(--space-6);
+    position: relative;
+  }
+
+  .device-frame::before {
+    background-color: color-mix(in oklab, var(--paper) 35%, transparent);
+    border-radius: var(--radius-pill);
+    content: '';
+    height: 0.3125rem;
+    left: 50%;
+    position: absolute;
+    top: var(--space-6);
+    translate: -50% 0;
+    width: 28%;
   }
 
   .device-frame-image {
-    border-radius: calc(var(--radius-20) - var(--space-6));
+    border-radius: calc(var(--radius-24) - var(--space-12));
     display: block;
     height: auto;
     width: 100%;

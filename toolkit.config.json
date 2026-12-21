@@ -1,38 +1,29 @@
 {
-  "copyObjects": ["bookCopy", "copy"],
+  "copyObjects": ["bookCopy", "copy", "storyCopy"],
   "delivery": {
     "files": [
-      "book/out/correio-do-crispim-cartao.png",
-      "book/out/correio-do-crispim.pdf",
-      "book/out/natal-colorido.pdf",
+      "book/out/biblia-colorida.pdf",
+      "book/out/kit-turma-ebd-catequese.pdf",
       "book/out/pinte-por-numero.pdf"
     ],
-    "repository": "rafaelss95/natal-colorido-store"
+    "repository": "rafaelss95/biblia-colorida-store"
   },
   "generatedFiles": [
     {
       "entries": [],
       "files": ["book/art/"],
-      "inputs": ["book/drawing/", "book/originals/"],
+      "inputs": ["book/drawing/"],
       "script": "book:draw"
     },
     {
-      "entries": ["book/build/build-portraits.ts"],
-      "files": ["src/assets/characters/"],
-      "inputs": [
-        "book/art/crispim-color.svg",
-        "book/art/penguin-color.svg",
-        "book/art/rubi-color.svg",
-        "book/art/snowman-color.svg",
-        "book/art/teddy-color.svg",
-        "book/originals/sheet/crispim/kneeling-with-gift.svg"
-      ],
-      "script": "book:portraits"
-    },
-    {
       "entries": ["book/build/build-free-sample.ts"],
-      "files": ["public/crispim.pdf"],
-      "inputs": ["book/art/crispim.svg", "book/build/book.css", "book/build/site-invite.css"],
+      "files": ["public/arca-de-noe.pdf"],
+      "inputs": [
+        "book/art/lili.svg",
+        "book/art/noahs-ark.svg",
+        "book/build/book.css",
+        "book/build/site-invite.css"
+      ],
       "script": "book:free-sample"
     },
     {
@@ -40,6 +31,7 @@
       "files": [
         "book/delivered-files.json",
         "book/delivered/pinte-por-numero.pdf",
+        "src/assets/characters/",
         "src/assets/game/",
         "src/assets/pages/",
         "src/assets/samples/"
@@ -51,7 +43,6 @@
         "book/build/logo-mark.svg",
         "book/build/numbered-book.css",
         "book/build/site-invite.css",
-        "book/originals/",
         "src/assets/videos/game-preview-poster.jpg"
       ],
       "script": "book:build"
@@ -69,23 +60,20 @@
         "src/assets/videos/game-preview-poster.jpg"
       ],
       "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
-      "inputs": ["src/assets/game/teddy/", "src/styles/"],
+      "inputs": ["src/assets/game/lost-sheep/", "src/styles/"],
       "script": "make:video"
     },
     {
-      "entries": ["book/build/build-crispim-mail.ts"],
+      "entries": ["book/build/build-class-kit.ts"],
       "files": ["book/delivered-files.json"],
       "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
       "inputs": [
         "book/art/",
         "book/build/book.css",
-        "book/build/crispim-mail.css",
-        "book/build/logo-mark.svg",
-        "book/drawing/sprites/",
-        "book/originals/",
-        "src/assets/videos/game-preview-poster.jpg"
+        "book/build/class-kit.css",
+        "book/build/logo-mark.svg"
       ],
-      "script": "book:gift"
+      "script": "book:kit"
     },
     {
       "entries": [
@@ -100,17 +88,7 @@
     }
   ],
   "hexColorIgnoredFolders": ["src/assets/game"],
-  "liveSite": {
-    "address": "https://natalcolorido.com.br",
-    "deployCheck": "Workers Builds",
-    "pages": [
-      { "path": "/", "texts": ["data-part=\"buy-button\"", "https://pay.kiwify.com.br/ibYDVS3"] },
-      { "path": "/crispim.pdf" },
-      { "path": "/privacidade/", "texts": ["mailto:"] },
-      { "path": "/share-image.jpg" }
-    ],
-    "script": "check:checkout-price"
-  },
+  "liveSite": null,
   "pages": [
     {
       "kilobyteBudgets": {

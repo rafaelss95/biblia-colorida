@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { copy } from '#source/copy';
+import { ageRangesInYears } from '#source/age-ranges';
+import { copy, metaDescription } from '#source/copy';
 import { llmsText } from '#source/search-files';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
@@ -9,7 +10,11 @@ export const GET: APIRoute = () =>
     llmsText(productionUrl(siteAddress), {
       details: copy.text.footerText,
       pages: [
-        { description: copy.text.metaDescription, path: '/', title: copy.text.llmsHomeLink },
+        {
+          description: metaDescription(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
+          path: '/',
+          title: copy.text.llmsHomeLink,
+        },
         {
           description: copy.text.privacyDescription,
           path: '/privacidade/',

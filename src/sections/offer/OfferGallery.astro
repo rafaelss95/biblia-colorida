@@ -6,7 +6,7 @@ import ThumbButton from '#components/ThumbButton.astro';
 import { ART_IMAGE_QUALITY_PERCENT, bookPageSizing } from '#source/art-image';
 import { copy, includedPages, viewSlide } from '#source/copy';
 import { BookPage } from '#source/ebook';
-import { gameDrawings } from '#source/game-drawings';
+import { stories } from '#source/stories';
 import { PageShape } from '#source/props/page-shape';
 import { PaperCardSurface } from '#source/props/paper-card-surface';
 import { Image } from 'astro:assets';
@@ -19,13 +19,8 @@ const slides = [
   },
   {
     image: bookPageImages[BookPage.DRAWING],
-    label: includedPages(gameDrawings.length),
+    label: includedPages(stories.length),
     name: 'drawing',
-  },
-  {
-    image: bookPageImages[BookPage.ADVENT],
-    label: copy.text.includedAdvent,
-    name: BookPage.ADVENT,
   },
   {
     image: bookPageImages[BookPage.CERTIFICATE],

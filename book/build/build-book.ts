@@ -23,10 +23,11 @@ import {
   writeCharacterImage,
   writeSamplePageImages,
   writeSiteImages,
+  writeStoryPictures,
 } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
 import { DeliveredProduct, saveDeliveredDigests } from '#source/delivered-files';
-import { BookPage, samplePages } from '#source/ebook';
+import { BookPage, samplePages, StoryPicture } from '#source/ebook';
 import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { NUMBERED_BOOK_FILE, gameDrawings } from '#source/game-drawings';
 import { stories } from '#source/stories';
@@ -85,6 +86,7 @@ async function buildBook(): Promise<void> {
     await writeSiteImages(artFolder, pagesFolder);
     await writeCharacterImage(join(artFolder, 'lili-color.svg'), join(charactersFolder, 'lili.webp'));
     await writeSamplePageImages(samplePageDocuments(), samplesFolder, workFolder);
+    await writeStoryPictures(storyPictureDocuments(), pagesFolder, workFolder);
     await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
@@ -162,21 +164,29 @@ async function printBooks(
 }
 
 function samplePageDocuments(): ReadonlyArray<SamplePageDocument> {
-  const documents: SamplePageDocument[] = [];
-  for (const { image } of samplePages) {
-    const index = stories.findIndex(({ id }) => id === image);
-    const story = stories[index];
-    if (story == null) {
-      throw new MissingDrawingError(image);
-    }
-    for (const variant of [image, colorVariant(image)]) {
-      const html = bookPageDocument(
-        `<section class="sheet story-page">${storyPageHtml({ artFolder }, { number: index + 1, story, variant })}</section>`,
-      );
-      documents.push({ html, name: variant });
-    }
+  return samplePages.flatMap(({ image }) =>
+    [image, colorVariant(image)].map((variant) => ({
+      html: storyPageDocument(image, variant),
+      name: variant,
+    })),
+  );
+}
+
+function storyPageDocument(storyId: string, variant: string): string {
+  const index = stories.findIndex(({ id }) => id === storyId);
+  const story = stories[index];
+  if (story == null) {
+    throw new MissingDrawingError(storyId);
   }
-  return documents;
+  const page = storyPageHtml({ artFolder }, { number: index + 1, story, variant });
+  return bookPageDocument(`<section class="sheet story-page">${page}</section>`);
+}
+
+function storyPictureDocuments(): ReadonlyArray<SamplePageDocument> {
+  return Object.values(StoryPicture).map((storyId) => ({
+    html: storyPageDocument(storyId, colorVariant(storyId)),
+    name: storyId,
+  }));
 }
 
 await buildBook();

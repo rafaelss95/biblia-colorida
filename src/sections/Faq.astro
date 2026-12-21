@@ -1,37 +1,29 @@
 ---
 import EmailLink from '#components/EmailLink.astro';
 import FaqItem from '#components/FaqItem.astro';
-import PhaseContent from '#components/PhaseContent.astro';
 import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { StoryCharacter } from '#source/story-character';
 import {
   copy,
   faqAgeAnswer,
-  faqContentsAnswer,
   faqGuaranteeAnswer,
-  faqPayment,
-  faqPriceUntil,
   faqPrintAnswer,
 } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
-import { offerPriceText, regularPriceText } from '#source/price-texts';
 import { ageRangesInYears } from '#source/age-ranges';
-import { gameDrawings } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
 import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
 const { slope } = Astro.props;
-const contentsAnswer = faqContentsAnswer(gameDrawings.length);
 ---
 <section class="section section-plain" data-part="faq" id="duvidas">
   <SectionEdge slope={slope} />
   <div class="container faq-layout">
     <SectionHeading
-      character={StoryCharacter.PICOLE}
+      character={StoryCharacter.LILI}
       eyebrow={copy.text.navigationQuestions}
       shouldReveal
       slope={slope}
@@ -43,26 +35,11 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
       <FaqItem isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}
       </FaqItem>
-      <FaqItem question={copy.text.faqPriceQuestion}>
-        <PhaseContent phases={offerPhases}>
-          <span class="faq-nowrap">{offerPriceText}</span>{' '}
-          {faqPriceUntil(OFFER_LAST_DAY_NUMBER)}{' '}
-        </PhaseContent>
-        <span class="faq-nowrap">{regularPriceText}</span>
-        {faqPayment(ebook.paymentMethods)}
-        {copy.text.faqPaymentTiming}
-      </FaqItem>
       <FaqItem question={copy.text.faqPrintQuestion}>
         {faqPrintAnswer(paperWeightsInGrams.paint)}
       </FaqItem>
-      <FaqItem question={copy.text.faqScreenQuestion}>
-        {copy.text.faqScreenAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqBonusQuestion}>
-        {copy.text.faqBonusAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqContentsQuestion}>
-        {contentsAnswer}
+      <FaqItem question={copy.text.faqChurchQuestion}>
+        {copy.text.faqChurchAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqAgeQuestion}>
         {faqAgeAnswer(
@@ -70,8 +47,8 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
           ageRangesInYears.book.maximum,
         )}
       </FaqItem>
-      <FaqItem question={copy.text.faqGiftQuestion}>
-        {copy.text.faqGiftAnswer}
+      <FaqItem question={copy.text.faqGameQuestion}>
+        {copy.text.faqGameAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqGuaranteeQuestion}>
         {faqGuaranteeAnswer(ebook.guaranteeInDays)}{' '}
@@ -102,9 +79,5 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
     background-color: var(--card-background);
     border-radius: var(--radius-16);
     overflow: hidden;
-  }
-
-  .faq-nowrap {
-    white-space: nowrap;
   }
 </style>

@@ -21,6 +21,11 @@ export enum PageImage {
   WOLF_AND_LAMB = 'wolf-and-lamb',
 }
 
+export enum StoryPicture {
+  JESUS_CHILDREN = 'jesus-children',
+  LOST_SHEEP = 'lost-sheep',
+}
+
 export const OFFER_DRAWING = 'lost-sheep';
 export const coverPages = {
   center: PageImage.NOAHS_ARK_COLOR,
