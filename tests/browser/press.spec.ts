@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 
+const TABLET_WIDTH_IN_PIXELS = 640;
+
 test.use({ reducedMotion: 'no-preference' });
 
 async function pressCountWhileHeld(page: Page, target: Locator): Promise<number> {
@@ -27,7 +29,11 @@ test('a button gives way when it is pressed', async ({ page }) => {
   expect(await pressCountWhileHeld(page, themeButton)).toBeGreaterThan(0);
 });
 
-test('a raised button keeps its own press', async ({ page }) => {
+test('a raised button keeps its own press', async ({ page, viewport }) => {
+  test.skip(
+    (viewport?.width ?? TABLET_WIDTH_IN_PIXELS) < TABLET_WIDTH_IN_PIXELS,
+    'the hero shows its second button only from the tablet on',
+  );
   await page.goto('/');
   const ghostLink = page.getByRole('link', { name: copy.text.heroSeeDrawings });
   expect(await pressCountWhileHeld(page, ghostLink)).toBe(0);
