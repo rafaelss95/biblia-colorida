@@ -2,6 +2,8 @@ import { assert, expect, test } from 'vitest';
 import { labelComponents } from '#build/connected-components';
 import { placeLabel } from '#build/label-placement';
 
+const EDGE_REGION_HEIGHT_COUNT = 21;
+const EDGE_REGION_WIDTH_COUNT = 40;
 const LARGE_SQUARE_SIDE_LENGTH = 61;
 const MEDIUM_SQUARE_SIDE_LENGTH = 21;
 const SMALL_SQUARE_SIDE_LENGTH = 13;
@@ -58,6 +60,9 @@ test('leaves a thin region without a label', () => {
 });
 
 test('keeps the label away from the edge of the image', () => {
-  const rows = Array.from({ length: 21 }, () => `${'#'.repeat(40)}.`);
+  const rows = Array.from(
+    { length: EDGE_REGION_HEIGHT_COUNT },
+    () => `${'#'.repeat(EDGE_REGION_WIDTH_COUNT)}.`,
+  );
   expect(placedLabel(rows)).toMatchObject({ column: 10, row: 10 });
 });
