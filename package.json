@@ -57,6 +57,7 @@
     "book:compare": "tsx book/drawing/compare-art.ts",
     "book:draw": "tsx book/drawing/draw-book.ts",
     "book:free-sample": "tsx book/build/build-free-sample.ts",
+    "book:import": "tsx book/drawing/import-pages.ts",
     "book:kit": "tsx book/build/build-class-kit.ts",
     "build": "toolkit open && astro build",
     "check": "pnpm run test && toolkit check",
