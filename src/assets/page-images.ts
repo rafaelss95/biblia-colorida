@@ -2,7 +2,6 @@ import type { ImageMetadata } from 'astro';
 import creationColor from '#assets/pages/creation-color.webp';
 import jesusChildrenPage from '#assets/pages/jesus-children-page.webp';
 import jonahFishLine from '#assets/pages/jonah-fish.webp';
-import lostSheepColor from '#assets/pages/lost-sheep-color.webp';
 import lostSheepPage from '#assets/pages/lost-sheep-page.webp';
 import noahsArkColor from '#assets/pages/noahs-ark-color.webp';
 import certificateSample from '#assets/samples/certificate.webp';
@@ -28,7 +27,6 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
   [PageImage.CREATION_COLOR]: creationColor,
   [PageImage.JONAH_FISH]: jonahFishLine,
-  [PageImage.LOST_SHEEP_COLOR]: lostSheepColor,
   [PageImage.NOAHS_ARK_COLOR]: noahsArkColor,
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {

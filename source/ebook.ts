@@ -17,7 +17,6 @@ export enum BookPage {
 export enum PageImage {
   CREATION_COLOR = 'creation-color',
   JONAH_FISH = 'jonah-fish',
-  LOST_SHEEP_COLOR = 'lost-sheep-color',
   NOAHS_ARK_COLOR = 'noahs-ark-color',
 }
 
