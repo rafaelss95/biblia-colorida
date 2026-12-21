@@ -40,7 +40,7 @@ The update of the branch makes the PDFs again when `source/site-address.ts` chan
 
 ## Visits and recordings
 
-`webAnalyticsToken` in `source/web-analytics.ts` and `projectKey` in `source/session-replay.ts` stay `null` until the site has a Cloudflare Web Analytics site and a PostHog project. [Conversion](conversion.md) says where each value comes from. While a value is `null`, nothing loads for it, and the privacy page leaves out the recording topic.
+`webAnalyticsToken` in `source/web-analytics.ts` and `projectKey` in `source/session-replay.ts` stay `null` until the site has a Cloudflare Web Analytics site and a PostHog project. [Conversion](conversion.md) says where each value comes from. While a value is `null`, nothing loads for it, and the privacy page leaves out the recording topic. The browser tests of the PostHog checkout click skip until `projectKey` has a value.
 
 ## Support address
 
