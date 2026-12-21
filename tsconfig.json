@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "#assets/*": ["./src/assets/*"],
+      "#build/*": ["./book/build/*"],
+      "#components/*": ["./src/components/*"],
+      "#drawing/*": ["./book/drawing/*"],
+      "#layouts/*": ["./src/layouts/*"],
+      "#scripts/*": ["./src/scripts/*"],
+      "#sections/*": ["./src/sections/*"],
+      "#source/*": ["./source/*"],
+      "#styles/*": ["./src/styles/*"],
+      "#tests/*": ["./tests/*"]
+    }
+  },
+  "exclude": ["dist", "dist-pixel", "node_modules"],
+  "extends": ["astro/tsconfigs/strict", "@rafaelss95/toolkit/tsconfig.json"],
+  "include": [
+    ".astro/types.d.ts",
+    "astro.config.ts",
+    "book/**/*.ts",
+    "playwright.config.ts",
+    "scripts/**/*.ts",
+    "source/**/*.ts",
+    "src/**/*.astro",
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts"
+  ]
+}

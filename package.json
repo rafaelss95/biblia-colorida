@@ -1,0 +1,75 @@
+{
+  "dependencies": {
+    "@posthog/core": "1.73.1",
+    "posthog-js": "1.458.9"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@csstools/postcss-global-data": "4.0.0",
+    "@fontsource-variable/fraunces": "5.3.1",
+    "@fontsource-variable/geist": "5.3.1",
+    "@playwright/test": "1.66.0",
+    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#c78ac1da2f7fe19aa5872c12c5a42e14f2c0570f",
+    "@types/node": "22.20.7",
+    "@types/qrcode": "1.5.6",
+    "@vitest/coverage-v8": "5.1.2",
+    "astro": "7.5.0",
+    "esbuild": "0.28.2",
+    "lighthouse": "13.8.0",
+    "postcss": "8.5.34",
+    "postcss-custom-media": "12.0.4",
+    "postcss-nesting": "14.0.3",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
+  },
+  "engines": {
+    "node": ">=22.23.5 <23"
+  },
+  "imports": {
+    "#assets/*": "./src/assets/*",
+    "#build/*": "./book/build/*",
+    "#components/*": "./src/components/*",
+    "#drawing/*": "./book/drawing/*",
+    "#layouts/*": "./src/layouts/*",
+    "#scripts/*": "./src/scripts/*",
+    "#sections/*": "./src/sections/*",
+    "#source/*": "./source/*",
+    "#styles/*": "./src/styles/*",
+    "#tests/*": "./tests/*"
+  },
+  "name": "biblia-colorida",
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  },
+  "private": true,
+  "scripts": {
+    "book": "pnpm run book:draw && pnpm run book:free-sample && pnpm run book:build && pnpm run book:kit",
+    "book:build": "tsx book/build/build-book.ts",
+    "book:compare": "tsx book/drawing/compare-art.ts",
+    "book:draw": "tsx book/drawing/draw-book.ts",
+    "book:free-sample": "tsx book/build/build-free-sample.ts",
+    "book:kit": "tsx book/build/build-class-kit.ts",
+    "build": "toolkit open && astro build",
+    "check": "pnpm run test && toolkit check",
+    "check:checkout-price": "tsx scripts/check-checkout-price.ts",
+    "dev": "astro dev",
+    "format": "toolkit format",
+    "make:share-image": "pnpm run build && tsx scripts/capture-share-image.ts",
+    "make:video": "WORKERS_CI_BRANCH=main pnpm run build && tsx scripts/record-game-video.ts && pnpm run build",
+    "prepare": "toolkit hooks",
+    "preview": "astro preview",
+    "test": "vitest run --coverage",
+    "test:browser": "playwright test"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
