@@ -35,6 +35,6 @@ jobs:
       has-generated-files: true
       has-site: true
       playwright-projects: '["desktop", "iphone", "phone", "tablet"]'
-      system-packages: ffmpeg librsvg2-bin
+      system-packages: ffmpeg librsvg2-bin potrace
     secrets:
       git-crypt-key: ${{ secrets.GIT_CRYPT_KEY }}

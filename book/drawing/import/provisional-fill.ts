@@ -1,10 +1,11 @@
 import sharp from 'sharp';
-import type { ComponentStatistics } from '#build/connected-components';
+import type { ComponentStatistics, GridSize } from '#build/connected-components';
 import type { RgbColor } from '#build/rgb-color';
 import type { ArtPlacement } from '#drawing/import/art-placement';
 import { labelComponents } from '#build/connected-components';
 import { parseHexColor } from '#build/rgb-color';
 import { artSize } from '#drawing/import/art-placement';
+import { isFaceRegion } from '#drawing/import/face-regions';
 
 const ALPHA_CHANNEL_INDEX = 3;
 const BLUE_CHANNEL_INDEX = 2;
@@ -19,21 +20,23 @@ const RGBA_CHANNEL_COUNT = 4;
 const SIDE_COUNT = 2;
 const SMALL_SHARE = 0.0004;
 const SVG_DENSITY = 144;
+const FACE_LARGEST_SHARE = 0.06;
+const FACE_SMALLEST_SHARE = 0.002;
+const faceColor = parseHexColor('#f6cfaa');
 const groundColor = parseHexColor('#5cc05a');
 const skyColor = parseHexColor('#a9d3ee');
 const shapeColors = [
-  '#f7c42a',
   '#3d8fd6',
-  '#f6cfaa',
-  '#e3262d',
-  '#8e5cc9',
-  '#b67a43',
-  '#f6891f',
-  '#2bb3a3',
-  '#f59aaa',
-  '#36a13c',
   '#e8c497',
   '#d4b3ff',
+  '#fde27a',
+  '#b67a43',
+  '#f59aaa',
+  '#2bb3a3',
+  '#f6e2c2',
+  '#e3262d',
+  '#7be0b8',
+  '#8e5cc9',
 ].map((hex) => parseHexColor(hex));
 
 export async function provisionalFill(lineArt: string, placement: ArtPlacement): Promise<Buffer> {
@@ -49,8 +52,9 @@ export async function provisionalFill(lineArt: string, placement: ArtPlacement):
   const { components, labels } = labelComponents(open, width, height);
   const frame = fillFrame(placement);
   const colors = new Map<number, RgbColor>();
+  const grid = { height, width };
   for (const [index, component] of components.entries()) {
-    const color = regionColor(component, frame, index);
+    const color = regionColor({ component, frame, grid, index, labels });
     if (color == null) {
       continue;
     }
@@ -82,21 +86,23 @@ function fillFrame({ height, left, top, width }: ArtPlacement): FillFrame {
   };
 }
 
-function regionColor(
-  component: ComponentStatistics,
-  frame: FillFrame,
-  index: number,
-): RgbColor | null {
+function regionColor({ component, frame, grid, index, labels }: RegionContext): RgbColor | null {
   const frameArea = (frame.right - frame.left) * (frame.bottom - frame.top);
   const isOutside = component.leftColumn < frame.left || component.rightColumn > frame.right;
   if (isOutside || component.area < frameArea * SMALL_SHARE) {
     return null;
   }
-  return (
-    backgroundColor(component, frame, frameArea) ??
-    shapeColors[(index * COLOR_STRIDE) % shapeColors.length] ??
-    null
-  );
+  const background = backgroundColor(component, frame, frameArea);
+  if (background != null) {
+    return background;
+  }
+  const isFaceSized =
+    component.area > frameArea * FACE_SMALLEST_SHARE &&
+    component.area < frameArea * FACE_LARGEST_SHARE;
+  if (isFaceSized && isFaceRegion(labels, grid, component)) {
+    return faceColor;
+  }
+  return shapeColors[(index * COLOR_STRIDE) % shapeColors.length] ?? null;
 }
 
 function backgroundColor(
@@ -119,3 +125,11 @@ function backgroundColor(
 }
 
 type FillFrame = { bottom: number; left: number; right: number; top: number };
+
+type RegionContext = {
+  component: ComponentStatistics;
+  frame: FillFrame;
+  grid: GridSize;
+  index: number;
+  labels: Int32Array;
+};

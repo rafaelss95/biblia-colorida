@@ -11,6 +11,12 @@
   "generatedFiles": [
     { "entries": [], "files": ["book/art/"], "inputs": ["book/drawing/"], "script": "book:draw" },
     {
+      "entries": ["book/drawing/import-pages.ts"],
+      "files": ["book/art/"],
+      "inputs": ["book/originals/"],
+      "script": "book:import"
+    },
+    {
       "entries": ["book/build/build-free-sample.ts"],
       "files": ["public/noahs-ark.pdf"],
       "inputs": [
