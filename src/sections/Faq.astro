@@ -1,0 +1,83 @@
+---
+import EmailLink from '#components/EmailLink.astro';
+import FaqItem from '#components/FaqItem.astro';
+import SectionEdge from '#components/SectionEdge.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { StoryCharacter } from '#source/story-character';
+import {
+  copy,
+  faqAgeAnswer,
+  faqGuaranteeAnswer,
+  faqPrintAnswer,
+} from '#source/copy';
+import { ebook } from '#source/ebook';
+import { ageRangesInYears } from '#source/age-ranges';
+import { paperWeightsInGrams } from '#source/paper-weights';
+import type { EdgeSlope } from '#source/props/edge-slope';
+
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
+---
+<section class="section section-plain" data-part="faq" id="duvidas">
+  <SectionEdge slope={slope} />
+  <div class="container faq-layout">
+    <SectionHeading
+      character={StoryCharacter.LILI}
+      eyebrow={copy.text.navigationQuestions}
+      shouldReveal
+      slope={slope}
+      title={copy.text.faqTitle}
+    >
+      {copy.text.faqText}
+    </SectionHeading>
+    <div class="faq-list hover-lift" data-reveal>
+      <FaqItem isOpen question={copy.text.faqFormatQuestion}>
+        {copy.text.faqFormatAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqPrintQuestion}>
+        {faqPrintAnswer(paperWeightsInGrams.paint)}
+      </FaqItem>
+      <FaqItem question={copy.text.faqChurchQuestion}>
+        {copy.text.faqChurchAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqAgeQuestion}>
+        {faqAgeAnswer(
+          ageRangesInYears.book.minimum,
+          ageRangesInYears.book.maximum,
+        )}
+      </FaqItem>
+      <FaqItem question={copy.text.faqGameQuestion}>
+        {copy.text.faqGameAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqGuaranteeQuestion}>
+        {faqGuaranteeAnswer(ebook.guaranteeInDays)}{' '}
+        <EmailLink address={ebook.supportEmail} />
+      </FaqItem>
+    </div>
+  </div>
+</section>
+<script>
+  import '#scripts/faq';
+</script>
+<style>
+  .faq-layout {
+    display: grid;
+
+    @media (--below-desktop-screen) {
+      gap: var(--space-32);
+    }
+
+    @media (--desktop-screen) {
+      gap: var(--space-56);
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+
+  .faq-list {
+    --card-shadow: 0 0 0 0.0625rem var(--line);
+    background-color: var(--card-background);
+    border-radius: var(--radius-16);
+    overflow: hidden;
+  }
+</style>

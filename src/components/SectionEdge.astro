@@ -1,0 +1,45 @@
+---
+import { EdgeSlope } from '#source/props/edge-slope';
+
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
+const slopeClasses = {
+  [EdgeSlope.DOWNHILL]: 'section-edge-downhill',
+  [EdgeSlope.UPHILL]: 'section-edge-uphill',
+} satisfies Record<EdgeSlope, string>;
+---
+<div
+  aria-hidden="true"
+  class:list={['section-edge', slopeClasses[slope]]}
+  data-part="section-edge"
+/>
+<style>
+  .section-edge {
+    --edge-room: 2rem;
+    bottom: calc(100% - var(--edge-room));
+    container-type: inline-size;
+    height: calc(var(--section-edge-rise) + var(--edge-room) * 2);
+    left: 0;
+    overflow: clip;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    z-index: var(--layer-section-edge);
+  }
+
+  .section-edge-downhill::before {
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+
+  .section-edge-uphill::before {
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  .section-edge::before {
+    background-color: var(--section-background);
+    content: '';
+    inset: var(--edge-room) 0;
+    position: absolute;
+  }
+</style>

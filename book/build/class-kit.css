@@ -1,0 +1,98 @@
+.attendance {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.attendance td,
+.attendance th {
+  border: 0.3mm solid var(--ink);
+  height: 11mm;
+}
+
+.attendance th {
+  font-size: 10pt;
+  text-align: left;
+}
+
+.attendance-name {
+  padding-left: 2mm;
+  width: 62mm;
+}
+
+.kit-guide-art {
+  align-self: center;
+  border: 0.4mm solid var(--sand-dark);
+  border-radius: 4mm;
+  width: 80mm;
+}
+
+.kit-heading {
+  align-items: center;
+  display: flex;
+  gap: 5mm;
+}
+
+.kit-lili {
+  height: 22mm;
+}
+
+.kit-limit {
+  color: var(--cranberry);
+}
+
+.kit-steps {
+  display: grid;
+  font-size: 13pt;
+  gap: 3mm;
+  line-height: 1.45;
+  padding-left: 7mm;
+}
+
+.verse-card {
+  border: 0.4mm dashed var(--cocoa);
+  border-radius: 3mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  padding: 5mm;
+  position: relative;
+}
+
+.verse-card-lili {
+  bottom: 3mm;
+  height: 12mm;
+  position: absolute;
+  right: 3mm;
+}
+
+.verse-card-reference {
+  color: var(--gold-ink);
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+.verse-card-text {
+  font-family: Fraunces, serif;
+  font-size: 13pt;
+  line-height: 1.3;
+  padding-right: 12mm;
+}
+
+.verse-card-title {
+  color: var(--pine);
+  font-family: Fraunces, serif;
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+.verse-grid {
+  display: grid;
+  flex-grow: 1;
+  gap: 5mm;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.verse-sheet {
+  padding: 14mm;
+}

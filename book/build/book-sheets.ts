@@ -1,0 +1,185 @@
+import type { BookAssets } from '#build/book-assets';
+import type { DrawingLevel } from '#source/drawing-level';
+import type { Story } from '#source/story';
+import { artUrl, colorVariant, posterUrl, thumbnailUrl } from '#build/book-assets';
+import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
+import { levelNotes } from '#build/level-notes';
+import { levelName, levelStarsHtml } from '#build/level-stars';
+import { logoHtml } from '#build/logo';
+import { qrCodeSvg } from '#build/qr-code';
+import { bookCoverStars, coverStarsSvg } from '#build/shared-sheets';
+import { siteLineHtml } from '#build/site-invite';
+import { ageRangesInYears } from '#source/age-ranges';
+import {
+  ageNote,
+  bookCopy,
+  bookGameHelp,
+  bookHelp,
+  bookHowToIntro,
+  bookHowToPrintPaper,
+  copy,
+  coverLead,
+  quotedVerse,
+  storyNumber,
+} from '#source/copy';
+import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
+import { MissingDrawingError } from '#source/errors/missing-drawing-error';
+import { GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { paperWeightsInGrams } from '#source/paper-weights';
+import { PrintedSource } from '#source/printed-link';
+import { siteAddress } from '#source/site-address';
+import { productionUrl } from '#source/site-url';
+import { storyReference, stories, testamentNames } from '#source/stories';
+
+const IDEAS_PAGE_DRAWING_COUNT = 12;
+const coverStars = [{ column: 96, radius: 3, row: 46 }, ...bookCoverStars] as const;
+const howToCards = [
+  {
+    items: [
+      bookCopy.text.bookHowToPrintSheet,
+      bookCopy.text.bookHowToPrintFit,
+      bookCopy.text.bookHowToPrintRepeat,
+      bookHowToPrintPaper(paperWeightsInGrams.paint),
+    ],
+    title: bookCopy.text.bookHowToPrintTitle,
+  },
+] as const;
+const bonusItems = [
+  bookCopy.text.bookHowToBonusNumbers,
+  bookCopy.text.bookHowToBonusCertificate,
+  bookCopy.text.bookHowToBonusIdeas,
+] as const;
+const gameSteps = [
+  bookCopy.text.bookGameStepChoose,
+  bookCopy.text.bookGameStepColor,
+  bookCopy.text.bookGameStepPaint,
+] as const;
+
+export function coloringSheets(assets: BookAssets): string {
+  return stories
+    .map((story, index) => storySheet(assets, { number: index + 1, story, variant: story.id }))
+    .join('');
+}
+
+export function offerDrawingSheet(assets: BookAssets): string {
+  const index = stories.findIndex(({ id }) => id === OFFER_DRAWING);
+  const story = stories[index];
+  if (story == null) {
+    throw new MissingDrawingError(OFFER_DRAWING);
+  }
+  return storySheet(assets, { number: index + 1, story, variant: story.id });
+}
+
+export function storyPageHtml(assets: Pick<BookAssets, 'artFolder'>, page: StoryPage): string {
+  const { number, story, variant } = page;
+  const kickerHtml = escapeHtml(storyNumber(testamentNames[story.testament], number));
+  const titleHtml = escapeHtml(story.title);
+  const verseHtml = escapeHtml(quotedVerse(story.verse));
+  const referenceHtml = escapeHtml(storyReference(story));
+  const talkLabelHtml = escapeHtml(bookCopy.text.bookTalkLabel);
+  const questionHtml = escapeHtml(story.question);
+  return `<header class="story-header"><p class="story-kicker">${levelStarsHtml(story.level, 'level-stars')}<span>${kickerHtml}</span></p><h2 class="story-title">${titleHtml}</h2></header><div class="art-frame story-art"><img alt="" src="${artUrl(assets, variant)}"></div><div class="story-verse"><p class="story-verse-text">${verseHtml}</p><p class="story-verse-reference">${referenceHtml}</p></div><div class="story-talk"><img alt="" class="story-talk-lili" src="${artUrl(assets, 'lili')}"><div class="story-talk-text"><p class="story-talk-label">${talkLabelHtml}</p><p class="story-talk-question">${questionHtml}</p></div></div>`;
+}
+
+export function coverSheet(assets: BookAssets): string {
+  const coverKickerHtml = escapeHtml(copy.text.coverKicker);
+  const bookCoverTitleFirstLineHtml = logoHtml(bookCopy.text.bookCoverTitleFirstLine);
+  const bookCoverTitleSecondLineHtml = escapeHtml(bookCopy.text.bookCoverTitleSecondLine);
+  const bookCoverLeadHtml = escapeHtml(coverLead(stories.length));
+  const bookCoverBadgeHtml = escapeHtml(
+    ageNote(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
+  );
+  const bookCoverBonusHtml = escapeHtml(bookCopy.text.bookCoverBonus);
+  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title cover-title-single">${bookCoverTitleFirstLineHtml} ${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead cover-lead-single">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${artUrl(assets, coverPages.left)}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, coverPages.center)}"><img alt="" class="cover-card cover-card-right" src="${artUrl(assets, coverPages.right)}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;
+}
+
+export function gameSheet(assets: BookAssets): string {
+  const siteUrl = productionUrl(siteAddress);
+  const steps = gameSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
+  const cards = [
+    {
+      text: bookCopy.text.bookGameTabletText,
+      title: bookCopy.text.bookGameTabletTitle,
+      url: `${siteUrl}${GAME_PATH}`,
+    },
+    {
+      text: bookCopy.text.bookGamePaperText,
+      title: bookCopy.text.bookGamePaperTitle,
+      url: `${siteUrl}${NUMBERED_BOOK_PATH}`,
+    },
+  ].map(
+    ({ text, title, url }) =>
+      `<a class="game-card" href="${escapeHtml(url)}"><div class="game-qr">${qrCodeSvg(url)}</div><div class="game-text"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></div></a>`,
+  );
+  const bookGameTitleHtml = escapeHtml(bookCopy.text.bookGameTitle);
+  const bookGameIntroHtml = escapeHtml(bookCopy.text.bookGameIntro);
+  const bookGameNoteHtml = escapeHtml(bookCopy.text.bookGameNote);
+  const bookGameHelpHtml = copyHtml(bookGameHelp, strongHtml(ebook.supportEmail));
+  return `<section class="sheet text-sheet game-sheet"><h2 class="page-heading">${bookGameTitleHtml}</h2><div class="game-top"><img alt="" class="game-poster" src="${posterUrl(assets)}"><div class="game-steps"><p class="intro">${bookGameIntroHtml}</p><ol>${steps}</ol><p class="game-note">${bookGameNoteHtml}</p></div></div><div class="game-grid">${cards.join('')}</div><p class="help">${bookGameHelpHtml}</p></section>`;
+}
+
+export function howToSheet(): string {
+  const cards = howToCards.map(({ items, title }) => howToCardHtml(title, bulletListHtml(items)));
+  const levels = levelNotes
+    .map(({ level, text }) => `<li>${levelStarsHtml(level, 'level')}${escapeHtml(text)}</li>`)
+    .join('');
+  const bookHowToTitleHtml = escapeHtml(bookCopy.text.bookHowToTitle);
+  const bookHowToIntroHtml = escapeHtml(bookHowToIntro(stories.length));
+  const bookHowToLevelTitleHtml = howToCardHtml(
+    bookCopy.text.bookHowToLevelTitle,
+    `<ul class="levels">${levels}</ul>`,
+  );
+  const talkText = escapeHtml(bookCopy.text.bookHowToTalkText);
+  const bookHowToTalkHtml = howToCardHtml(
+    bookCopy.text.bookHowToTalkTitle,
+    `<p class="how-text">${talkText}</p>`,
+  );
+  const bookHowToBonusTitleHtml = howToCardHtml(
+    bookCopy.text.bookHowToBonusTitle,
+    bulletListHtml(bonusItems),
+  );
+  const bookHelpHtml = copyHtml(bookHelp, strongHtml(ebook.supportEmail));
+  return `<section class="sheet text-sheet"><h2 class="page-heading">${bookHowToTitleHtml}</h2><p class="intro">${bookHowToIntroHtml}</p><div class="how-grid">${cards.join('')}${bookHowToTalkHtml}${bookHowToLevelTitleHtml}${bookHowToBonusTitleHtml}</div><p class="help">${bookHelpHtml}</p></section>`;
+}
+
+export function ideasSheets(assets: BookAssets): string {
+  return pagedGrid(IDEAS_PAGE_DRAWING_COUNT, (start) => {
+    const cells = gameDrawings
+      .slice(start, start + IDEAS_PAGE_DRAWING_COUNT)
+      .map(
+        ({ id, title }, offset) =>
+          `<div class="idea"><img alt="" src="${thumbnailUrl(assets, colorVariant(id))}"><p><span class="drawing-number">${String(start + offset + 1)}</span>${escapeHtml(title)}</p></div>`,
+      );
+    const bookIdeasTitleHtml = escapeHtml(bookCopy.text.bookIdeasTitle);
+    const bookIdeasIntroHtml = escapeHtml(bookCopy.text.bookIdeasIntro);
+    return `<section class="sheet text-sheet"><h2 class="page-heading">${bookIdeasTitleHtml}</h2><p class="intro-small">${bookIdeasIntroHtml}</p><div class="idea-grid">${cells.join('')}</div></section>`;
+  });
+}
+
+export function pagedGrid(pageSize: number, sheet: (start: number) => string): string {
+  const sheets: string[] = [];
+  for (let start = 0; start < gameDrawings.length; start += pageSize) {
+    sheets.push(sheet(start));
+  }
+  return sheets.join('');
+}
+
+export function pageFooterHtml({ level, number, title }: PageFooter): string {
+  return `<div class="page-footer"><p class="page-meta">${levelStarsHtml(level, 'level-stars')} ${escapeHtml(levelName(level))}</p><p class="page-title">${escapeHtml(title)}</p>${number == null ? '' : `<span class="page-number">${String(number)}</span>`}</div>`;
+}
+
+export function bulletListHtml(items: ReadonlyArray<string>): string {
+  return `<ul class="bullets">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+}
+
+export function howToCardHtml(title: string, content: string): string {
+  return `<div class="how-card"><h3>${escapeHtml(title)}</h3>${content}</div>`;
+}
+
+function storySheet(assets: BookAssets, page: StoryPage): string {
+  return `<section class="sheet story-page">${storyPageHtml(assets, page)}${siteLineHtml(PrintedSource.BOOK)}</section>`;
+}
+
+type PageFooter = { level: DrawingLevel; number: number | null; title: string };
+
+export type StoryPage = { number: number; story: Story; variant: string };

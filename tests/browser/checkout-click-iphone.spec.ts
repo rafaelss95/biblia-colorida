@@ -1,0 +1,47 @@
+import { expect, test } from '@playwright/test';
+import { sessionReplay } from '#source/session-replay';
+import {
+  checkoutHost,
+  heroBuyLink,
+  iphoneContext,
+  openInNewTabBeforePostHog,
+  openStore,
+  tapBeforePostHog,
+  tapThroughToCheckout,
+} from '#tests/browser/checkout-click-steps';
+
+test.skip(sessionReplay.projectKey == null, 'PostHog stays off until the store has a project key');
+
+test('on an iPhone, a tap before PostHog starts sends one beacon to PostHog and opens the checkout', async ({
+  page,
+}) => {
+  const request = await tapThroughToCheckout(page);
+  expect(request?.resourceType()).toBe('beacon');
+  expect(new URL(request?.url() ?? '').pathname).toBe('/e/');
+  expect(new URL(page.url()).searchParams.get('utm_content')).toBe('video-arca');
+});
+
+test('on an iPhone, a tap before PostHog starts carries the iPhone and a session', async ({
+  page,
+}) => {
+  const click = await tapBeforePostHog(page);
+  expect(click).toMatchObject(iphoneContext);
+  expect(click).not.toHaveProperty('$webview_app');
+});
+
+test('in WebKit, a click that opens the checkout in a new tab before PostHog starts shares its session, its visitor, and its device with the pageview PostHog sends next', async ({
+  page,
+}) => {
+  const click = await openInNewTabBeforePostHog(page);
+  expect(click).toMatchObject(iphoneContext);
+});
+
+test('on an iPhone without consent, a tap opens the checkout and nothing reaches PostHog', async ({
+  page,
+}) => {
+  const visit = await openStore(page, null);
+  await heroBuyLink(page).tap();
+  await page.waitForURL((url) => url.hostname === checkoutHost);
+  expect(new URL(page.url()).searchParams.get('utm_campaign')).toBe('biblia');
+  expect(visit.postHogRequests).toEqual([]);
+});

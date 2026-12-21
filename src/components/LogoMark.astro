@@ -1,0 +1,48 @@
+<svg aria-hidden="true" class="logo-mark" viewBox="0 0 64 64">
+  <path
+    class="logo-mark-loop"
+    d="M32 32C24 21 11 13 6 21C2.5 27 3.5 38 8 44C14 50.5 26 43 32 32Z"
+  />
+  <path
+    class="logo-mark-loop"
+    d="M32 32C40 21 53 13 58 21C61.5 27 60.5 38 56 44C50 50.5 38 43 32 32Z"
+  />
+  <path
+    class="logo-mark-shadow"
+    d="M32 32C26 41 14 50.5 8 44C6 41.5 5 38.5 4.6 35.6C12 38.5 22.5 36.5 32 32Z"
+  />
+  <path
+    class="logo-mark-shadow"
+    d="M32 32C38 41 50 50.5 56 44C58 41.5 59 38.5 59.4 35.6C52 38.5 41.5 36.5 32 32Z"
+  />
+  <path
+    class="logo-mark-knot"
+    d="M25 32C25 27.2 28.1 24 32 24C35.9 24 39 27.2 39 32C39 36.8 35.9 40 32 40C28.1 40 25 36.8 25 32Z"
+  />
+</svg>
+<style>
+  .logo-mark {
+    --mark-size: calc(var(--logo-font-size) * var(--logo-mark-ratio, 1.15));
+    height: var(--mark-size);
+    left: calc(var(--logo-font-size) * 0.13 - var(--mark-size) * 0.44);
+    position: absolute;
+    rotate: -20deg;
+    top: calc(
+      (1lh - var(--logo-font-size) * 1.4) / 2 + var(--logo-font-size) * 0.48 -
+        var(--mark-size) * 0.8
+    );
+    width: var(--mark-size);
+  }
+
+  .logo-mark-knot {
+    fill: color-mix(in oklab, var(--cranberry) 80%, var(--paper-white));
+  }
+
+  .logo-mark-loop {
+    fill: var(--cranberry);
+  }
+
+  .logo-mark-shadow {
+    fill: var(--cranberry-dark);
+  }
+</style>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "book/build/build-book.ts",
+    "book/build/build-class-kit.ts",
+    "book/drawing/compare-art.ts",
+    "book/drawing/draw-book.ts",
+    "scripts/*.ts",
+    "source/worker.ts"
+  ],
+  "ignoreBinaries": ["ffmpeg", "git-crypt", "gitleaks", "potrace", "rsvg-convert"],
+  "ignoreDependencies": ["wrangler"]
+}

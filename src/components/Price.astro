@@ -1,0 +1,61 @@
+---
+import { bookPriceText } from '#source/price-texts';
+import { PriceVariant } from '#source/props/price-variant';
+
+type Props = { variant: PriceVariant };
+
+const { variant } = Astro.props;
+const variantClasses = {
+  [PriceVariant.COMPACT]: 'price-deal-compact',
+  [PriceVariant.LARGE]: 'price-deal-large',
+  [PriceVariant.LARGE_ON_DARK]: 'price-deal-large-on-dark',
+} satisfies Record<PriceVariant, string>;
+---
+<span class:list={['price-deal', variantClasses[variant]]}>
+  <span class="price-deal-now" data-part="price">
+    {bookPriceText}
+  </span>
+</span>
+<style>
+  .price-deal {
+    align-items: baseline;
+    display: inline-flex;
+  }
+
+  .price-deal-compact {
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    justify-content: center;
+  }
+
+  .price-deal-compact .price-deal-now {
+    color: color-mix(in oklab, var(--gold) 60%, var(--paper-white));
+    font-size: var(--font-size-20);
+    font-weight: 700;
+  }
+
+  .price-deal-large .price-deal-now {
+    color: var(--price-ink);
+  }
+
+  .price-deal-large-on-dark .price-deal-now {
+    color: var(--gold);
+  }
+
+  .price-deal-now {
+    font-family: var(--font-festive);
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-solid);
+    white-space: nowrap;
+  }
+
+  .price-deal:not(.price-deal-compact) {
+    flex-wrap: wrap;
+    gap: var(--space-10);
+  }
+
+  .price-deal:not(.price-deal-compact) .price-deal-now {
+    font-size: var(--font-size-44);
+    font-weight: 600;
+  }
+</style>

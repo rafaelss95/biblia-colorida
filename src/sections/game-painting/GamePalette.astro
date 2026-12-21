@@ -1,0 +1,124 @@
+---
+import SwatchButton from '#components/SwatchButton.astro';
+import EraserIcon from '#components/icons/EraserIcon.astro';
+import GameSwatchTooltip from '#sections/game-painting/GameSwatchTooltip.astro';
+import { ColorName, colorNameText } from '#source/color-name';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/props/icons';
+import { SwatchVariant } from '#source/props/swatch-variant';
+
+const freePaints = [
+  { color: ColorName.RED, savedNumber: 0 },
+  { color: ColorName.ORANGE, savedNumber: 1 },
+  { color: ColorName.LIGHT_YELLOW, savedNumber: 3 },
+  { color: ColorName.YELLOW, savedNumber: 2 },
+  { color: ColorName.LIGHT_GREEN, savedNumber: 4 },
+  { color: ColorName.GREEN, savedNumber: 5 },
+  { color: ColorName.DARK_GREEN, savedNumber: 6 },
+  { color: ColorName.LIGHT_BLUE, savedNumber: 7 },
+  { color: ColorName.BLUE, savedNumber: 8 },
+  { color: ColorName.NAVY, savedNumber: 9 },
+  { color: ColorName.PURPLE, savedNumber: 10 },
+  { color: ColorName.PINK, savedNumber: 11 },
+  { color: ColorName.PEACH, savedNumber: 14 },
+  { color: ColorName.BEIGE, savedNumber: 13 },
+  { color: ColorName.BROWN, savedNumber: 12 },
+  { color: ColorName.GRAY, savedNumber: 15 },
+  { color: ColorName.BLACK, savedNumber: 16 },
+] as const;
+---
+<div class="game-palette" data-part="game-palette">
+  <GameSwatchTooltip />
+  <div class="game-palette-swatches" data-part="game-number-swatches"></div>
+  <div class="game-palette-swatches" data-part="game-free-swatches" hidden>
+    <SwatchButton
+      data-free="-1"
+      isPressed={false}
+      label={copy.text.gameEraserLabel}
+      part="game-free-swatch"
+      variant={SwatchVariant.ERASER}
+    >
+      <EraserIcon size={IconSize.EXTRA_LARGE} />
+    </SwatchButton>
+    {freePaints.map(({ color, savedNumber }) => (
+      <SwatchButton
+        data-free={String(savedNumber)}
+        data-paint={color}
+        isPressed={savedNumber === 0}
+        label={colorNameText(color)}
+        part="game-free-swatch"
+        variant={SwatchVariant.PAINT}
+      />
+    ))}
+  </div>
+</div>
+<template data-part="game-swatch-template">
+  <SwatchButton
+    isPressed={false}
+    part="game-swatch"
+    variant={SwatchVariant.NUMBER}
+  />
+</template>
+<style>
+  .game-palette {
+    background-color: var(--card-background);
+    display: flex;
+    position: relative;
+
+    @media (--card-layout) {
+      border-bottom-left-radius: var(--radius-20);
+    }
+
+    @media (--phone-screen) {
+      align-items: center;
+      gap: var(--space-6);
+      padding-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+      padding-inline: var(--space-16);
+      padding-top: var(--space-6);
+    }
+
+    @media (--rail-layout) {
+      border-right: 0.0625rem solid var(--line);
+      height: 100%;
+    }
+
+    @media (--side-layout) {
+      border-top-left-radius: var(--radius-20);
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      align-items: center;
+      gap: var(--space-12);
+      padding-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+      padding-inline: max(var(--space-24), calc((100% - 69rem) / 2));
+      padding-top: var(--space-6);
+    }
+  }
+
+  .game-palette-swatches {
+    --tooltip-shown: 1;
+
+    @media (--rail-layout) {
+      display: grid;
+      gap: var(--space-2) var(--space-4);
+      grid-auto-flow: column;
+      grid-template-rows: repeat(var(--swatch-row-count, 1), auto);
+      height: 100%;
+      overflow-y: auto;
+      padding: var(--space-10) var(--space-8);
+      place-content: start center;
+      scrollbar-width: none;
+    }
+
+    @media (--stacked-layout) {
+      display: flex;
+      flex: 1;
+      gap: var(--space-10);
+      min-width: 0;
+      overflow-x: auto;
+      padding: var(--space-8) var(--space-4) var(--space-4);
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+  }
+</style>

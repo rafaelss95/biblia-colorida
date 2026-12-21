@@ -1,0 +1,41 @@
+---
+import Price from '#components/Price.astro';
+import PricePerPage from '#components/PricePerPage.astro';
+import { PriceVariant } from '#source/props/price-variant';
+---
+<div class="hero-price" data-part="hero-price">
+  <div class="hero-price-line">
+    <Price variant={PriceVariant.LARGE} />
+    <PricePerPage />
+  </div>
+</div>
+<style>
+  .hero-price {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+
+    @media (--desktop-screen) {
+      align-items: flex-start;
+    }
+
+    @media (--phone-screen) {
+      align-items: flex-start;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      align-items: center;
+    }
+  }
+
+  .hero-price-line {
+    align-items: baseline;
+    column-gap: var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      justify-content: center;
+    }
+  }
+</style>

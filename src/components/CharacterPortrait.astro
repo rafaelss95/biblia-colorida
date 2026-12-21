@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import liliImage from '#assets/characters/lili.webp';
+import { StoryCharacter } from '#source/story-character';
+
+type Props = { character: StoryCharacter };
+
+const { character } = Astro.props;
+const characterImages = { [StoryCharacter.LILI]: liliImage } satisfies Record<
+  StoryCharacter,
+  ImageMetadata
+>;
+---
+<Image
+  alt=""
+  aria-hidden="true"
+  class="character-portrait"
+  height={160}
+  src={characterImages[character]}
+/>
+<style>
+  .character-portrait {
+    display: block;
+    filter: drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 18%));
+    height: 100%;
+    width: auto;
+  }
+</style>
