@@ -25,7 +25,7 @@ const earlyClick = {
   projectKey: 'key',
   properties: {
     checkout_location: CheckoutLocation.MOBILE_BAR,
-    utm_campaign: 'natal',
+    utm_campaign: 'familia',
     utm_content: 'promoção',
   },
   sessionIdentifier: '01a2803a-1aeb-7c3d-8e4f-5a6b7c8d9e0f',
@@ -49,11 +49,11 @@ function decodedBeacon(body: string): unknown {
 }
 
 test('the click carries its location and only the campaign and ad names', () => {
-  const address = `${CHECKOUT_ADDRESS}?src=site&utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc&sck=0f`;
+  const address = `${CHECKOUT_ADDRESS}?src=site&utm_campaign=familia&utm_content=video-arca&utm_source=meta&fbclid=abc&sck=0f`;
   expect(checkoutClickProperties(address, CheckoutLocation.HERO)).toEqual({
     checkout_location: CheckoutLocation.HERO,
-    utm_campaign: 'natal',
-    utm_content: 'video-ceia',
+    utm_campaign: 'familia',
+    utm_content: 'video-arca',
   });
 });
 
@@ -73,12 +73,12 @@ test('the click event drops addresses, click ids, and person properties', () => 
     event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
       $browser: 'Chrome',
-      $current_url: 'https://natalcolorido.com.br/?fbclid=abc',
+      $current_url: 'https://biblia-colorida.espacocriativo.workers.dev/?fbclid=abc',
       $initial_referrer: 'https://l.facebook.com/',
       $pathname: '/',
       $referrer: 'https://l.facebook.com/l.php?u=x',
       $session_entry_gclid: 'g',
-      $session_entry_url: 'https://natalcolorido.com.br/?fbclid=abc',
+      $session_entry_url: 'https://biblia-colorida.espacocriativo.workers.dev/?fbclid=abc',
       $session_id: 'session',
       checkout_location: CheckoutLocation.HERO,
       distinct_id: 'device',
@@ -86,7 +86,7 @@ test('the click event drops addresses, click ids, and person properties', () => 
       gclid: 'g',
       msclkid: 'm',
       token: 'key',
-      utm_campaign: 'natal',
+      utm_campaign: 'familia',
       utm_source: 'meta',
     },
     timestamp: CLICK_TIME,
@@ -101,7 +101,7 @@ test('the click event drops addresses, click ids, and person properties', () => 
       checkout_location: CheckoutLocation.HERO,
       distinct_id: 'device',
       token: 'key',
-      utm_campaign: 'natal',
+      utm_campaign: 'familia',
     },
     timestamp: CLICK_TIME,
     uuid: 'event',
@@ -132,7 +132,7 @@ test('a click before PostHog starts goes to the capture endpoint with the click,
       checkout_location: CheckoutLocation.MOBILE_BAR,
       distinct_id: 'visitor',
       token: 'key',
-      utm_campaign: 'natal',
+      utm_campaign: 'familia',
       utm_content: 'promoção',
     },
     timestamp: '2026-12-16T17:51:00.000Z',

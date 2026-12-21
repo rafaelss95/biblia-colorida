@@ -6,9 +6,10 @@ import { StoryCharacter } from '#source/story-character';
 type Props = { character: StoryCharacter };
 
 const { character } = Astro.props;
-const characterImages = {
-  [StoryCharacter.LILI]: liliImage,
-} satisfies Record<StoryCharacter, ImageMetadata>;
+const characterImages = { [StoryCharacter.LILI]: liliImage } satisfies Record<
+  StoryCharacter,
+  ImageMetadata
+>;
 ---
 <Image
   alt=""

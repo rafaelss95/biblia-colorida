@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 
-const routes = ['/', '/privacidade/', GAME_PATH, `${GAME_PATH}#rubi`] as const;
+const routes = ['/', '/privacidade/', GAME_PATH, `${GAME_PATH}#lost-sheep`] as const;
 
 for (const route of routes) {
   for (const [choice, label] of [

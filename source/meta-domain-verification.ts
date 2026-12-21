@@ -1,1 +1,1 @@
-export const META_DOMAIN_VERIFICATION: string | null = null;
+export const metaDomainVerification: string | null = null;

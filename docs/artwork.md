@@ -68,7 +68,7 @@ The numbered book has the same stories with a number in each region and a legend
 
 ### Free sheet
 
-`pnpm run book:free-sample` prints `public/arca-de-noe.pdf`, the A4 page of Noah's ark that the store gives away, so a visitor can test it on the printer. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
+`pnpm run book:free-sample` prints `public/noahs-ark.pdf`, the A4 page of Noah's ark that the store gives away, so a visitor can test it on the printer. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
 
 The sheet has no AMOSTRA over it, since it is a gift to paint. That mark belongs to the previews of the site. `public/_headers` sends the file as a download, so the button that offers it is a plain link.
 

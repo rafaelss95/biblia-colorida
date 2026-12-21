@@ -36,7 +36,7 @@ test('a raised button keeps its own press', async ({ page }) => {
 test('a disabled button stays still when it is pressed, so its tooltip stays on top', async ({
   page,
 }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
+  await page.goto(`${GAME_PATH}#lost-sheep`);
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   const zoomOut = page.getByRole('button', { exact: true, name: copy.text.gameZoomOut });
   await expect(zoomOut).toBeDisabled();

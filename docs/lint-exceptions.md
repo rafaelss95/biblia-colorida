@@ -6,10 +6,10 @@ Every rule set to `off` has a row in this table, and every row names a rule that
 
 <!-- sort:lint-exceptions -->
 
-| Rule               | Reason                                                                                                                                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `max-lines`        | `source/copy.ts` keeps every text in one place, so a person finds and changes it without looking for the file.                                                           |
-| `no-magic-numbers` | Drawing coordinates and pose data in `book/drawing/parts/**`, `book/drawing/scenes/**`, and `book/drawing/sprites/sheet-poses.ts` are scene data, not tunable constants. |
+| Rule               | Reason                                                                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `max-lines`        | `source/copy.ts` keeps every text in one place, so a person finds and changes it without looking for the file.                   |
+| `no-magic-numbers` | Drawing coordinates and pose data in `book/drawing/parts/**` and `book/drawing/scenes/**` are scene data, not tunable constants. |
 
 <!-- /sort:lint-exceptions -->
 

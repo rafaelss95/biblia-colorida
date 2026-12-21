@@ -4,8 +4,8 @@ import { siteInviteHtml } from '#build/site-invite';
 import { bookCopy } from '#source/copy';
 import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { freeSample } from '#source/free-sample';
-import { stories } from '#source/stories';
 import { PrintedSource } from '#source/printed-link';
+import { stories } from '#source/stories';
 
 export function freeSampleDocument(artFolder: string): string {
   return htmlDocument({

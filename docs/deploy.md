@@ -74,7 +74,9 @@ The Cloudflare Web Analytics beacon is added only when Workers Builds builds `ma
 
 ## Secret files
 
-The repository is public, so git-crypt encrypts the files that make the book: the art in `book/art`, its sources in `book/drawing/parts` and `book/drawing/scenes`, the game drawings in `src/assets/game`, the numbered bonus book in `book/delivered`, the screenshots of the game, `toolkit.secret.json`, and `source/game-key.ts`. That module holds the part of the game address that only the book prints. `.gitattributes` lists these files, and `toolkit encrypted`, part of `pnpm run check`, fails when one of them is committed without encryption.
+The repository is public, so git-crypt encrypts the files that make the book: the art in `book/art`, its sources in `book/drawing/parts` and `book/drawing/scenes`, the game drawings in `src/assets/game`, the numbered bonus book in `book/delivered`, the screenshots of the game, `toolkit.secret.json`, and `source/game-key.ts`. That module holds the part of the game address that only the book prints.
+
+`.gitattributes` lists these files, and `toolkit encrypted`, part of `pnpm run check`, fails when one of them is committed without encryption.
 
 The key lives in the secret `GIT_CRYPT_KEY`, in base64, both in GitHub and in the build variables of the Worker in Cloudflare. In CI, `toolkit unlock` installs git-crypt, unlocks the checkout, and masks the game address, which `toolkit.secret.json` lists, in the logs. Workers Builds has no git-crypt, so `pnpm run build` first runs `toolkit open`, which opens the files with the same key. Without the key, the build stops and says so.
 

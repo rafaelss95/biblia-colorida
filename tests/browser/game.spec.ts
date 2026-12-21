@@ -2,16 +2,21 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { PaintedLabel } from '#tests/browser/game-steps';
 import { copy, gameDoneSummary, gameProgressText } from '#source/copy';
-import { GAME_PATH, gameDrawings } from '#source/game-drawings';
 import { DrawingLevel } from '#source/drawing-level';
+import { GAME_PATH, gameDrawings } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
 import { ColorScheme } from '#tests/browser/color-scheme';
-import { labelCenters, paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
+import {
+  drawingTitle,
+  labelCenters,
+  paintNextPart,
+  paintWholeDrawing,
+} from '#tests/browser/game-steps';
 import { MissingPartError } from '#tests/browser/missing-part-error';
 import { securityViolations } from '#tests/browser/security-steps';
 
-const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
+const arkPath = GAME_PATH + slug(drawingTitle('noahs-ark'));
 const THUMBNAIL_SHAPE_RATIO = 1.25;
 const simpleDrawingCount = gameDrawings.filter(({ level }) => level === DrawingLevel.SIMPLE).length;
 
@@ -35,9 +40,9 @@ test('the drawings lists every drawing and filters by level', async ({ page }) =
 
 test('a drawing opens below the site header and goes back to the drawings', async ({ page }) => {
   await page.goto(GAME_PATH);
-  await page.getByRole('button', { name: copy.text.drawingRubi }).click();
-  await expect(page).toHaveURL(GAME_PATH + slug(copy.text.drawingRubi));
-  await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
+  await page.getByRole('button', { name: drawingTitle('lost-sheep') }).click();
+  await expect(page).toHaveURL(GAME_PATH + slug(drawingTitle('lost-sheep')));
+  await expect(page.getByRole('heading', { name: drawingTitle('lost-sheep') })).toBeVisible();
   await expect(page.getByRole('button', { name: copy.text.themeDarkLabel })).toBeVisible();
   await page.getByRole('button', { name: copy.text.gameBackLabel }).click();
   await expect(page.getByRole('heading', { level: 1, name: copy.text.gameTitle })).toBeVisible();
@@ -51,46 +56,40 @@ test('drawing paths support back and forward without a document request', async 
       navigations.push(request.url());
     }
   });
-  await page.getByRole('button', { name: copy.text.drawingGingerbreadHouse }).click();
-  await expect(page).toHaveURL(housePath);
-  await expect(
-    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
-  ).toBeVisible();
+  await page.getByRole('button', { name: drawingTitle('noahs-ark') }).click();
+  await expect(page).toHaveURL(arkPath);
+  await expect(page.getByRole('heading', { name: drawingTitle('noahs-ark') })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(GAME_PATH);
   await expect(page.getByRole('heading', { name: copy.text.gameTitle })).toBeVisible();
   await page.goForward();
-  await expect(page).toHaveURL(housePath);
-  await expect(
-    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
-  ).toBeVisible();
+  await expect(page).toHaveURL(arkPath);
+  await expect(page.getByRole('heading', { name: drawingTitle('noahs-ark') })).toBeVisible();
   expect(navigations).toEqual([]);
 });
 
 test('a shared drawing path opens directly and survives a reload', async ({ page }) => {
-  const response = await page.goto(housePath);
+  const response = await page.goto(arkPath);
   expect(response?.ok()).toBe(true);
-  const heading = page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse });
+  const heading = page.getByRole('heading', { name: drawingTitle('noahs-ark') });
   await expect(heading).toBeVisible();
-  await expect(page).toHaveURL(housePath);
+  await expect(page).toHaveURL(arkPath);
   const reload = await page.reload();
   expect(reload?.ok()).toBe(true);
   await expect(heading).toBeVisible();
-  await expect(page).toHaveURL(housePath);
+  await expect(page).toHaveURL(arkPath);
   await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
 });
 
 test('a legacy drawing hash becomes a title path and preserves the query', async ({ page }) => {
-  await page.goto(`${GAME_PATH}?from=book#gingerbread-house`);
-  await expect(page).toHaveURL(`${housePath}?from=book`);
-  await expect(
-    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
-  ).toBeVisible();
+  await page.goto(`${GAME_PATH}?from=book#noahs-ark`);
+  await expect(page).toHaveURL(`${arkPath}?from=book`);
+  await expect(page.getByRole('heading', { name: drawingTitle('noahs-ark') })).toBeVisible();
 });
 
 test('painting every part ends with a summary and marks the drawing done', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#snowman`);
-  await expect(page.getByRole('heading', { name: copy.text.drawingSnowman })).toBeVisible();
+  await page.goto(`${GAME_PATH}#david-goliath`);
+  await expect(page.getByRole('heading', { name: drawingTitle('david-goliath') })).toBeVisible();
   await paintWholeDrawing(page);
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
@@ -98,29 +97,29 @@ test('painting every part ends with a summary and marks the drawing done', async
     gameDoneSummary(1),
   );
   await doneDialog.getByRole('button', { name: copy.text.gameDoneNext }).click();
-  const snowman = page.locator('[data-part="game-item"][data-id="snowman"]');
-  await expect(snowman).toHaveAttribute('data-state', 'done');
-  await expect(snowman.getByText(copy.text.gameBadgeDone)).toBeVisible();
+  const goliath = page.locator('[data-part="game-item"][data-id="david-goliath"]');
+  await expect(goliath).toHaveAttribute('data-state', 'done');
+  await expect(goliath.getByText(copy.text.gameBadgeDone)).toBeVisible();
 });
 
 test('a started drawing is saved and moves to the front', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#village`);
-  await expect(page.getByRole('heading', { name: copy.text.drawingVillage })).toBeVisible();
+  await page.goto(`${GAME_PATH}#jesus-birth`);
+  await expect(page.getByRole('heading', { name: drawingTitle('jesus-birth') })).toBeVisible();
   await expect.poll(() => paintNextPart(page)).toBe(true);
   await page.goto(GAME_PATH);
   await page.reload();
-  const village = page.locator('[data-part="game-item"][data-id="village"]');
-  await expect(village).toHaveAttribute('data-state', 'going');
-  await expect(village.getByText(copy.text.gameBadgeContinue)).toBeVisible();
-  await expect(village).toHaveCSS('order', '0');
-  await expect(village.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/u);
+  const birth = page.locator('[data-part="game-item"][data-id="jesus-birth"]');
+  await expect(birth).toHaveAttribute('data-state', 'going');
+  await expect(birth.getByText(copy.text.gameBadgeContinue)).toBeVisible();
+  await expect(birth).toHaveCSS('order', '0');
+  await expect(birth.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/u);
 });
 
 test('a drawing painted in free mode reopens in free mode and its card shows that progress', async ({
   page,
 }) => {
-  await page.goto(`${GAME_PATH}#village`);
-  await expect(page.getByRole('heading', { name: copy.text.drawingVillage })).toBeVisible();
+  await page.goto(`${GAME_PATH}#jesus-birth`);
+  await expect(page.getByRole('heading', { name: drawingTitle('jesus-birth') })).toBeVisible();
   const freeMode = page.locator('[data-part="game-mode"][data-mode="free"]');
   await freeMode.click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
@@ -128,21 +127,21 @@ test('a drawing painted in free mode reopens in free mode and its card shows tha
   await page.mouse.click(center?.left ?? 0, center?.top ?? 0);
   await page.goto(GAME_PATH);
   await page.reload();
-  const village = page.locator('[data-part="game-item"][data-id="village"]');
-  const meter = village.getByRole('progressbar', { name: copy.text.gameProgressLabel });
-  await expect(village).toHaveAttribute('data-state', 'going');
+  const birth = page.locator('[data-part="game-item"][data-id="jesus-birth"]');
+  const meter = birth.getByRole('progressbar', { name: copy.text.gameProgressLabel });
+  await expect(birth).toHaveAttribute('data-state', 'going');
   await expect
     .poll(async () => Number(await meter.getAttribute('aria-valuenow')))
     .toBeGreaterThan(0);
   const percent = Number(await meter.getAttribute('aria-valuenow'));
   await expect(meter).toHaveAttribute('aria-valuetext', gameProgressText(percent));
-  await village.getByRole('button').click();
+  await birth.getByRole('button').click();
   await expect(freeMode).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('covering every numbered part in free mode also finishes the drawing', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#snowman`);
-  await expect(page.getByRole('heading', { name: copy.text.drawingSnowman })).toBeVisible();
+  await page.goto(`${GAME_PATH}#david-goliath`);
+  await expect(page.getByRole('heading', { name: drawingTitle('david-goliath') })).toBeVisible();
   await page.locator('[data-part="game-mode"][data-mode="free"]').click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
   const centers = await labelCenters(page);
@@ -152,14 +151,14 @@ test('covering every numbered part in free mode also finishes the drawing', asyn
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
   await doneDialog.getByRole('button', { name: copy.text.gameDoneNext }).click();
-  await expect(page.locator('[data-part="game-item"][data-id="snowman"]')).toHaveAttribute(
+  await expect(page.locator('[data-part="game-item"][data-id="david-goliath"]')).toHaveAttribute(
     'data-state',
     'done',
   );
 });
 
 test('peeking stays on until the visitor goes back to painting', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
+  await page.goto(`${GAME_PATH}#lost-sheep`);
   const peekButton = page.getByRole('button', { name: copy.text.gamePeek });
   await peekButton.click();
   const sheet = page.locator('[data-part="game-sheet"]');
@@ -170,7 +169,7 @@ test('peeking stays on until the visitor goes back to painting', async ({ page }
 });
 
 test('restarting asks first with a title that names the action', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
+  await page.goto(`${GAME_PATH}#lost-sheep`);
   await page.getByRole('button', { exact: true, name: copy.text.gameRestart }).click();
   const dialog = page.getByRole('dialog', { name: copy.text.gameRestartTitle });
   await expect(dialog).toBeVisible();
@@ -180,7 +179,7 @@ test('restarting asks first with a title that names the action', async ({ page }
 });
 
 test('the free mode offers every paint and an eraser', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
+  await page.goto(`${GAME_PATH}#lost-sheep`);
   await page.getByRole('button', { name: copy.text.gameModeFree }).click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
   await expect(page.getByRole('button', { name: copy.text.gamePeek })).toBeHidden();
@@ -189,7 +188,7 @@ test('the free mode offers every paint and an eraser', async ({ page }) => {
 test('icon buttons on the stage carry tooltips that explain a disabled button', async ({
   page,
 }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
+  await page.goto(`${GAME_PATH}#lost-sheep`);
   await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toHaveAttribute(
     'data-tooltip',
     copy.text.gameZoomIn,
@@ -229,8 +228,8 @@ test('the drawings and a drawing pass the accessibility checks in the dark theme
 test('the game runs within its content security policy', async ({ page }) => {
   const violations = securityViolations(page);
   await page.goto(GAME_PATH);
-  await page.getByRole('button', { name: copy.text.drawingRubi }).click();
-  await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
+  await page.getByRole('button', { name: drawingTitle('lost-sheep') }).click();
+  await expect(page.getByRole('heading', { name: drawingTitle('lost-sheep') })).toBeVisible();
   await expect.poll(() => paintNextPart(page)).toBe(true);
   expect(violations).toEqual([]);
 });
@@ -238,13 +237,13 @@ test('the game runs within its content security policy', async ({ page }) => {
 async function expectAccessibleGame(page: Page): Promise<void> {
   await page.goto(GAME_PATH);
   expect(await screenAccessibilityViolations(page)).toEqual([]);
-  await page.getByRole('button', { name: copy.text.drawingRubi }).click();
-  await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
+  await page.getByRole('button', { name: drawingTitle('lost-sheep') }).click();
+  await expect(page.getByRole('heading', { name: drawingTitle('lost-sheep') })).toBeVisible();
   expect(await screenAccessibilityViolations(page)).toEqual([]);
 }
 
 test('a dialog opens with focus on itself, not on a button', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
+  await page.goto(`${GAME_PATH}#lost-sheep`);
   await page.getByRole('button', { exact: true, name: copy.text.gameRestart }).click();
   const dialog = page.getByRole('dialog', { name: copy.text.gameRestartTitle });
   await expect(dialog).toBeFocused();
@@ -261,7 +260,7 @@ test('the drawing thumbnails keep their shape', async ({ page }) => {
 });
 
 test('pressing Espiar twice leaves the tools in place', async ({ page }) => {
-  await page.goto(housePath);
+  await page.goto(arkPath);
   await expect(page.getByRole('button', { name: copy.text.gamePeek })).toBeVisible();
   const peek = page.getByRole('button', { name: copy.text.gamePeek });
   const pressedPeek = page.getByRole('button', { name: copy.text.gamePeekBack });
@@ -283,11 +282,11 @@ test('a reloaded drawing shows only steady controls until the card is measured',
     await scriptsReleased;
     await route.continue();
   });
-  await page.goto(housePath, { waitUntil: 'commit' });
+  await page.goto(arkPath, { waitUntil: 'commit' });
   const back = page.getByRole('button', { name: copy.text.gameBackLabel });
   await expect(page.getByText(copy.text.gameLoading)).toBeVisible();
   await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toBeHidden();
-  await expect(page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse })).toBeHidden();
+  await expect(page.getByRole('heading', { name: drawingTitle('noahs-ark') })).toBeHidden();
   const backBox = await back.boundingBox();
   releaseScripts();
   await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toBeVisible();
@@ -297,8 +296,8 @@ test('a reloaded drawing shows only steady controls until the card is measured',
 
 test('the finished picture shows the last painted part in its color', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto(`${GAME_PATH}#crispim`);
-  await expect(page.getByRole('heading', { name: copy.text.drawingCrispim })).toBeVisible();
+  await page.goto(`${GAME_PATH}#house-on-rock`);
+  await expect(page.getByRole('heading', { name: drawingTitle('house-on-rock') })).toBeVisible();
   const last = await paintWholeDrawing(page);
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
@@ -310,8 +309,8 @@ test('the finished picture shows the last painted part in its color', async ({ p
 });
 
 test('a finished drawing reopens with the last color selected', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#crispim`);
-  await expect(page.getByRole('heading', { name: copy.text.drawingCrispim })).toBeVisible();
+  await page.goto(`${GAME_PATH}#house-on-rock`);
+  await expect(page.getByRole('heading', { name: drawingTitle('house-on-rock') })).toBeVisible();
   await paintWholeDrawing(page);
   await expect(page.getByRole('dialog', { name: copy.text.gameDoneTitle })).toBeVisible();
   await page.reload();

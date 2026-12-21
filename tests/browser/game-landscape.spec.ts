@@ -3,17 +3,18 @@ import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { overlaps, requiredBox } from '#tests/browser/boxes';
+import { drawingTitle } from '#tests/browser/game-steps';
 
 const EDGE_TOLERANCE_IN_PIXELS = 1;
 const MINIMUM_SHEET_SHARE_RATIO = 0.65;
-const workshopPath = GAME_PATH + slug(copy.text.drawingWorkshop);
+const wiseMenPath = GAME_PATH + slug(drawingTitle('wise-men'));
 
 test.use({ reducedMotion: 'reduce', viewport: { height: 390, width: 844 } });
 
 test('a phone on its side puts the colors and the tools beside a tall drawing', async ({
   page,
 }) => {
-  await page.goto(workshopPath);
+  await page.goto(wiseMenPath);
   await expect(page.getByRole('button', { name: copy.text.gameBackLabel })).toBeVisible();
   await expect(page.locator('[data-part="game-toolbar"]')).toBeVisible();
   const sheet = await requiredBox(page.locator('[data-part="game-sheet"]'), 'sheet');
@@ -27,7 +28,7 @@ test('a phone on its side puts the colors and the tools beside a tall drawing', 
 });
 
 test('on a phone on its side the top bar keeps its parts apart', async ({ page }) => {
-  await page.goto(workshopPath);
+  await page.goto(wiseMenPath);
   const back = page.getByRole('button', { name: copy.text.gameBackLabel });
   await expect(back).toBeVisible();
   const modes = page.getByRole('group', { name: copy.text.gameModesLabel });
@@ -43,7 +44,7 @@ test('on a phone on its side the top bar keeps its parts apart', async ({ page }
 });
 
 test('on a phone on its side every free color fits beside the drawing', async ({ page }) => {
-  await page.goto(workshopPath);
+  await page.goto(wiseMenPath);
   const modes = page.getByRole('group', { name: copy.text.gameModesLabel });
   await modes.getByRole('button', { name: copy.text.gameModeFree }).click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();

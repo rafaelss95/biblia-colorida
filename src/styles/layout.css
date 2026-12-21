@@ -52,10 +52,8 @@
   background-color: var(--section-background);
 }
 
-.section-sage {
-  --section-accent: var(--paint-green);
-  --section-background: var(--section-sage);
-  --section-label-background: var(--paint-light-green);
+.section-plain {
+  --section-background: var(--base-background);
   background-color: var(--section-background);
 }
 
@@ -66,15 +64,11 @@
   background-color: var(--section-background);
 }
 
-.section-plain {
-  --section-background: var(--base-background);
+.section-sage {
+  --section-accent: var(--paint-green);
+  --section-background: var(--section-sage);
+  --section-label-background: var(--paint-light-green);
   background-color: var(--section-background);
-}
-
-.section-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-32);
 }
 
 .section-sand {
@@ -82,6 +76,12 @@
   --section-background: var(--section-sand);
   --section-label-background: var(--paint-yellow);
   background-color: var(--section-background);
+}
+
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
 }
 
 :root {

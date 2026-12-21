@@ -32,7 +32,7 @@ Once the domain is bought:
 1. Put it in `productionHost` in `source/site-address.ts`, since the PDFs print the address of the site and its QR codes
 2. Turn `workers_dev` off in `wrangler.jsonc`
 3. Follow the steps of [Deploy](deploy.md#domain) in Cloudflare
-4. Verify the domain in the Business Manager of Meta and in Kiwify. Meta gives a meta tag, whose content goes in `META_DOMAIN_VERIFICATION` in `source/meta-domain-verification.ts`, which every page then carries
+4. Verify the domain in the Business Manager of Meta and in Kiwify. Meta gives a meta tag, whose content goes in `metaDomainVerification` in `source/meta-domain-verification.ts`, which every page then carries
 5. Set `liveSite` in `toolkit.config.json` and copy `live-site.yml` from the templates of the toolkit, as [Testing](testing.md#page-checks) explains
 6. Replace `supportEmail` in `source/ebook.ts` with an address of the new domain
 
@@ -40,7 +40,7 @@ The update of the branch makes the PDFs again when `source/site-address.ts` chan
 
 ## Visits and recordings
 
-`WEB_ANALYTICS_TOKEN` in `source/web-analytics.ts` and `projectKey` in `source/session-replay.ts` stay `null` until the site has a Cloudflare Web Analytics site and a PostHog project. [Conversion](conversion.md) says where each value comes from. While a value is `null`, nothing loads for it, and the privacy page leaves out the recording topic.
+`webAnalyticsToken` in `source/web-analytics.ts` and `projectKey` in `source/session-replay.ts` stay `null` until the site has a Cloudflare Web Analytics site and a PostHog project. [Conversion](conversion.md) says where each value comes from. While a value is `null`, nothing loads for it, and the privacy page leaves out the recording topic.
 
 ## Support address
 

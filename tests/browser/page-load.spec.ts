@@ -13,7 +13,7 @@ test('the page loads without console errors', async ({ page }) => {
     errors.push(message.text());
   });
   await page.goto('/');
-  const question = page.getByRole('button', { name: copy.text.faqPriceQuestion });
+  const question = page.getByRole('button', { name: copy.text.faqChurchQuestion });
   await question.scrollIntoViewIfNeeded();
   await expect(question).toBeInViewport();
   expect(errors).toEqual([]);

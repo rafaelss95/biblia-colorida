@@ -1,10 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import sharp from 'sharp';
-import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
-import { copy, priceDeadline } from '#source/copy';
-import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
-import { regularPriceText } from '#source/price-texts';
+import { copy } from '#source/copy';
+import { bookPriceText } from '#source/price-texts';
 import { ColorScheme } from '#tests/browser/color-scheme';
 import { MissingPartError } from '#tests/browser/missing-part-error';
 
@@ -16,7 +14,6 @@ const LARGE_TEXT_CONTRAST_RATIO = 3;
 const LINEAR_DIVISOR = 12.92;
 const LINEAR_LIMIT_RATIO = 0.04045;
 const MAXIMUM_CHANNEL_NUMBER = 255;
-const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
 const RED_WEIGHT_RATIO = 0.2126;
 const SCALE_DIVISOR = 1.055;
 const SCALE_SHIFT_RATIO = 0.055;
@@ -31,7 +28,6 @@ for (const colorScheme of Object.values(ColorScheme)) {
     page,
     viewport,
   }) => {
-    await page.clock.install({ time: new Date(OFFER_PHASE_TIME) });
     await page.emulateMedia({ colorScheme });
     await page.goto('/');
     await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
@@ -42,7 +38,7 @@ for (const colorScheme of Object.values(ColorScheme)) {
     }
     const texts = await page
       .locator(
-        ':is([data-part="scroll-root"], header) :is([data-part="buy-button"] :is(s, span), [data-part="final-call-to-action"] s):not(:has(*))',
+        ':is([data-part="scroll-root"], header) :is([data-part="buy-button"] span, [data-part="final-call-to-action"] [data-part="price"]):not(:has(*))',
       )
       .filter({ hasText: /\S/u, visible: true })
       .all();
@@ -58,7 +54,7 @@ async function measureFixedBar(page: Page): Promise<void> {
   const bar = page.locator('[data-part="mobile-bar"]');
   await expect(bar).toBeVisible();
   const texts = await bar
-    .locator(':is(s, span):not(:has(*))')
+    .locator('span:not(:has(*))')
     .filter({ hasText: /\S/u, visible: true })
     .all();
   const contents = await Promise.all(
@@ -67,8 +63,7 @@ async function measureFixedBar(page: Page): Promise<void> {
       return content?.trim() ?? '';
     }),
   );
-  expect(contents).toContain(regularPriceText);
-  expect(contents).toContain(priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER));
+  expect(contents).toContain(bookPriceText);
   for (const text of texts) {
     await expectContrast(text);
   }

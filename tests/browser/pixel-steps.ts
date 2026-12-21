@@ -2,7 +2,6 @@ import type { Page } from '@playwright/test';
 import type { CookieChoice } from '#source/cookie-consent';
 import { COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 
-const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
 const PIXEL_LIBRARY_MOCK = `(() => {
   const queued = window.fbq.queue.splice(0);
   window.fbq.callMethod = (...details) => {
@@ -23,7 +22,7 @@ export function eventDetails(pixel: PixelRecording, eventName: string): unknown 
 
 export async function recordPixel(
   page: Page,
-  { choice = null, day = OFFER_DAY }: PixelRecordingOptions = {},
+  { choice = null }: PixelRecordingOptions = {},
 ): Promise<PixelRecording> {
   const pixel: PixelRecording = { blockedHosts: [], calls: [], libraryLoadCount: 0 };
   await page.exposeFunction(
@@ -58,7 +57,6 @@ export async function recordPixel(
     },
     [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
   );
-  await page.clock.install({ time: day });
   return pixel;
 }
 
@@ -74,4 +72,4 @@ export type PixelRecording = {
   libraryLoadCount: number;
 };
 
-export type PixelRecordingOptions = { choice?: CookieChoice | null; day?: Date };
+export type PixelRecordingOptions = { choice?: CookieChoice | null };

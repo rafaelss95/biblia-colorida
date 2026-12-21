@@ -84,7 +84,10 @@ async function buildBook(): Promise<void> {
     await printBooks(assets, [...analyses.values()], workFolder);
     logStep('books', startedAt);
     await writeSiteImages(artFolder, pagesFolder);
-    await writeCharacterImage(join(artFolder, 'lili-color.svg'), join(charactersFolder, 'lili.webp'));
+    await writeCharacterImage(
+      join(artFolder, 'lili-color.svg'),
+      join(charactersFolder, 'lili.webp'),
+    );
     await writeSamplePageImages(samplePageDocuments(), samplesFolder, workFolder);
     await writeStoryPictures(storyPictureDocuments(), pagesFolder, workFolder);
     await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);

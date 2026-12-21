@@ -9,15 +9,10 @@
     "repository": "rafaelss95/biblia-colorida-store"
   },
   "generatedFiles": [
-    {
-      "entries": [],
-      "files": ["book/art/"],
-      "inputs": ["book/drawing/"],
-      "script": "book:draw"
-    },
+    { "entries": [], "files": ["book/art/"], "inputs": ["book/drawing/"], "script": "book:draw" },
     {
       "entries": ["book/build/build-free-sample.ts"],
-      "files": ["public/arca-de-noe.pdf"],
+      "files": ["public/noahs-ark.pdf"],
       "inputs": [
         "book/art/lili.svg",
         "book/art/noahs-ark.svg",

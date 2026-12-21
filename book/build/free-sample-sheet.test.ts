@@ -7,7 +7,7 @@ const link = printedLink(PrintedSource.FREE_SAMPLE);
 const sheet = freeSampleSheet('/art');
 
 test('the free sheet shows the full address and links to it', () => {
-  expect(printedAddress).toBe('https://natalcolorido.com.br');
+  expect(printedAddress).toBe('https://biblia-colorida.espacocriativo.workers.dev');
   expect(sheet).toContain(`>${printedAddress}<`);
   expect(sheet).toContain(`href="${link}"`);
 });

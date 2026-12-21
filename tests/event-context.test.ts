@@ -12,7 +12,7 @@ const LONG_USER_AGENT_LENGTH = 1200;
 const MAXIMUM_USER_AGENT_LENGTH = 1000;
 const iphone = {
   devicePixelRatio: 3,
-  host: 'natalcolorido.com.br',
+  host: 'biblia-colorida.espacocriativo.workers.dev',
   isBrave: false,
   language: 'pt-BR',
   pathname: '/',
@@ -43,7 +43,7 @@ test('an iPhone in the Instagram browser reads as the PostHog SDK reads it', () 
     $browser_language_prefix: 'pt',
     $device: 'iPhone',
     $device_type: 'Mobile',
-    $host: 'natalcolorido.com.br',
+    $host: 'biblia-colorida.espacocriativo.workers.dev',
     $lib: 'web',
     $os: 'iOS',
     $os_version: '18.5.0',

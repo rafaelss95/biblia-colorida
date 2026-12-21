@@ -2,7 +2,7 @@
 
 ## Summary
 
-Bíblia Colorida sells a printable Bible coloring book for children as a PDF, with a painting game for the phone as a bonus. The site is one page in Brazilian Portuguese. It shows a real page, answers the usual questions, and sends the visitor to the checkout platform.
+`Bíblia Colorida` sells a printable Bible coloring book for children as a PDF, with a painting game for the phone as a bonus. The site is one page in Brazilian Portuguese. It shows a real page, answers the usual questions, and sends the visitor to the checkout platform.
 
 ## Goal
 
@@ -30,7 +30,7 @@ Parents, grandparents, godparents, and teachers of children from 2 to 8, Catholi
 
 The sections run in this order.
 
-1. Hero that opens with the pain, Menos tela, mais Bíblia em família, with the cover, the game on a phone, the price, the price per story, the buy button, and the trust line
+1. Hero that opens with the pain, `Menos tela, mais Bíblia em família`, with the cover, the game on a phone, the price, the price per story, the buy button, and the trust line
 2. Pages, a grid of real A4 pages with the verse and the question, a switch between line art and colored pages that the zoom repeats, and a card with the remaining story count and a buy button. Visitors can download the page of Noah's ark for free, to test it on their printer. The sheet carries the address of the site and a QR code, so whoever sees it can find the store
 3. Who it is for
 4. Bonus, the color by number game
@@ -52,7 +52,7 @@ The verb colorir appears only in the product category, livro de colorir, which i
 
 The product has one name for each job, and the copy does not call it produto digital or e-book.
 
-- Livro alone names it once the context already says it is digital, and in the category livro bíblico de colorir
+- `Livro` alone names it once the context already says it is digital, and in the category `livro bíblico de colorir`
 - Livro digital names it where the page sells it, in the buy buttons, the offer, and the price. It says what it is and that nothing comes by mail
 - PDF names it where the copy talks about the file, as in getting it by e-mail, downloading, printing, or opening it in an app
 

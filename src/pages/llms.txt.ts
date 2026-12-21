@@ -11,7 +11,10 @@ export const GET: APIRoute = () =>
       details: copy.text.footerText,
       pages: [
         {
-          description: metaDescription(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
+          description: metaDescription(
+            ageRangesInYears.book.minimum,
+            ageRangesInYears.book.maximum,
+          ),
           path: '/',
           title: copy.text.llmsHomeLink,
         },

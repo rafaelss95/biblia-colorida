@@ -1,16 +1,16 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { overlaps } from '#tests/browser/boxes';
+import { drawingTitle } from '#tests/browser/game-steps';
 
-const workshopPath = GAME_PATH + slug(copy.text.drawingWorkshop);
+const wiseMenPath = GAME_PATH + slug(drawingTitle('wise-men'));
 
 test.use({ reducedMotion: 'reduce' });
 
 test('the toolbar and the title never cover the drawing', async ({ page }) => {
-  await page.goto(workshopPath);
-  const title = page.getByRole('heading', { name: copy.text.drawingWorkshop });
+  await page.goto(wiseMenPath);
+  const title = page.getByRole('heading', { name: drawingTitle('wise-men') });
   await expect(title).toBeVisible();
   const sheet = await page.locator('[data-part="game-sheet"]').boundingBox();
   const toolbar = await page.locator('[data-part="game-toolbar"]').boundingBox();

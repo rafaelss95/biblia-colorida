@@ -164,7 +164,7 @@ type RawItem = { color: string; kind: DrawingItemKind.RAW; line: string };
 
 type ResolvedShapeStyle = ShapeDefaults & Pick<ShapeStyle, 'fill'>;
 
-export type Shade = { fill: string; opacity?: string; path: string };
+type Shade = { fill: string; opacity?: string; path: string };
 
 type ShapeDefaults = {
   colorWidth: number | null;

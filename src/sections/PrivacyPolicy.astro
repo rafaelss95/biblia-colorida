@@ -19,7 +19,9 @@ const sessionTopics =
           title: copy.text.privacySessionTitle,
         },
       ];
-const pixelTopics = isMetaPixelEnabled(metaPixelEnvironmentFrom(process.env).flag)
+const pixelTopics = isMetaPixelEnabled(
+  metaPixelEnvironmentFrom(process.env).flag,
+)
   ? [{ text: copy.text.privacyMetaText, title: copy.text.privacyMetaTitle }]
   : [];
 const topics = [
@@ -27,12 +29,12 @@ const topics = [
   sessionTopics,
   pixelTopics,
   [
-  {
-    text: copy.text.privacyPurchaseText,
-    title: copy.text.privacyPurchaseTitle,
-  },
-  { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
-  { text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle },
+    {
+      text: copy.text.privacyPurchaseText,
+      title: copy.text.privacyPurchaseTitle,
+    },
+    { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
+    { text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle },
   ],
 ].flat();
 ---

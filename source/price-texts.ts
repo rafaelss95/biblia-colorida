@@ -8,5 +8,5 @@ export const classKitPriceText = formattedPrice(prices.classKitInCents);
 export const perStoryText = pricePerPage(formattedPrice(prices.perStoryInCents));
 
 export function formattedPrice(priceInCents: number): string {
-  return priceFormat.format(priceInCents / CENTS_PER_REAL_COUNT).replaceAll(' ', ' ');
+  return priceFormat.format(priceInCents / CENTS_PER_REAL_COUNT).replaceAll(' ', ' ');
 }

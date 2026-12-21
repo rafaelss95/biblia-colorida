@@ -9,16 +9,21 @@ const longDates = new Intl.DateTimeFormat('pt-BR', {
 
 export const copy = {
   text: {
-    benefitChurchText: 'Histórias que católicos e evangélicos contam juntos, sem doutrina de uma igreja só.',
+    benefitChurchText:
+      'Histórias que católicos e evangélicos contam juntos, sem doutrina de uma igreja só.',
     benefitChurchTitle: 'Para toda a família cristã',
-    benefitPauseText: 'Em vez de rolar a tela, a criança escolhe uma história, pinta e termina. Vale no papel e no jogo.',
+    benefitPauseText:
+      'Em vez de rolar a tela, a criança escolhe uma história, pinta e termina. Vale no papel e no jogo.',
     benefitPauseTitle: 'Uma pausa nos vídeos',
-    benefitTableText: 'Cada página traz uma pergunta aberta para os pais. A conversa sobre a história acontece enquanto a criança pinta.',
+    benefitTableText:
+      'Cada página traz uma pergunta aberta para os pais. A conversa sobre a história acontece enquanto a criança pinta.',
     benefitTableTitle: 'Para conversar pintando',
-    benefitTabletText: 'Abra o PDF num app de desenho e pinte com a caneta ou o dedo. Funciona no celular.',
+    benefitTabletText:
+      'Abra o PDF num app de desenho e pinte com a caneta ou o dedo. Funciona no celular.',
     benefitTabletTitle: 'No tablet',
     bumpLabel: 'No checkout, você pode incluir',
-    bumpText: 'Licença para usar com a turma da igreja, da escola dominical ou da catequese, com atividades extras para a aula.',
+    bumpText:
+      'Licença para usar com a turma da igreja, da escola dominical ou da catequese, com atividades extras para a aula.',
     bumpTitle: 'Kit Turma EBD & Catequese',
     buyFullTitle: 'Quero meu livro digital',
     buyShortTitle: 'Quero o livro',
@@ -66,11 +71,14 @@ export const copy = {
     ebookText: 'Livro para imprimir e jogo de pintar na tela.',
     ebookTitle: 'Bíblia Colorida',
     faqAgeQuestion: 'Para qual idade é?',
-    faqChurchAnswer: 'Sim. São histórias que as duas tradições contam do mesmo jeito, como a criação, a arca de Noé, o nascimento de Jesus e as parábolas. Os versículos são curtos, com a referência, para você procurar na sua Bíblia.',
+    faqChurchAnswer:
+      'Sim. São histórias que as duas tradições contam do mesmo jeito, como a criação, a arca de Noé, o nascimento de Jesus e as parábolas. Os versículos são curtos, com a referência, para você procurar na sua Bíblia.',
     faqChurchQuestion: 'Serve para católicos e evangélicos?',
-    faqFormatAnswer: 'Por e-mail, em PDF, depois que o pagamento é confirmado. Costuma chegar em instantes, e vale olhar também o spam. Guarde a mensagem para baixar de novo quando quiser.',
+    faqFormatAnswer:
+      'Por e-mail, em PDF, depois que o pagamento é confirmado. Costuma chegar em instantes, e vale olhar também o spam. Guarde a mensagem para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
-    faqGameAnswer: 'Não. O jogo abre no navegador do celular, do tablet ou do computador, pelo link e pelo QR code que vêm no livro. Escolha uma história e pinte por número ou do seu jeito. O progresso fica salvo no dispositivo.',
+    faqGameAnswer:
+      'Não. O jogo abre no navegador do celular, do tablet ou do computador, pelo link e pelo QR code que vêm no livro. Escolha uma história e pinte por número ou do seu jeito. O progresso fica salvo no dispositivo.',
     faqGameQuestion: 'O jogo precisa de aplicativo?',
     faqGuaranteeQuestion: 'Como funciona a garantia?',
     faqPrintQuestion: 'Como imprimo as páginas?',
@@ -81,7 +89,8 @@ export const copy = {
     finalFlowGet: 'Garanta',
     finalFlowLabel: 'Do pedido à história',
     finalFlowPaint: 'Pinte e converse',
-    finalText: 'Uma história por noite, uma página por vez. A criança pinta, você pergunta, e a Bíblia vira assunto de família.',
+    finalText:
+      'Uma história por noite, uma página por vez. A criança pinta, você pergunta, e a Bíblia vira assunto de família.',
     finalTitle: 'A história de hoje cabe numa folha A4',
     footerCookiesLink: 'Cookies',
     footerGameLink: 'Jogo',
@@ -92,7 +101,8 @@ export const copy = {
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Uma história, um lápis e uma conversa',
     freeSampleButton: 'Baixar a página grátis',
-    freeSampleDescription: 'Baixe a página da arca de Noé, imprima em A4 e veja como fica na sua impressora.',
+    freeSampleDescription:
+      'Baixe a página da arca de Noé, imprima em A4 e veja como fica na sua impressora.',
     freeSampleLabel: 'Uma página para testar',
     freeSampleTitle: 'Teste na sua impressora',
     gameBackLabel: 'Voltar para as histórias',
@@ -117,7 +127,8 @@ export const copy = {
     gameFiltersLabel: 'Filtrar histórias',
     gameFullscreenEnter: 'Tela cheia',
     gameFullscreenExit: 'Sair da tela cheia',
-    gameIntro: 'Escolha uma história e pinte por número, com a cor de cada área, ou do seu jeito, no modo livre. O progresso fica salvo neste dispositivo.',
+    gameIntro:
+      'Escolha uma história e pinte por número, com a cor de cada área, ou do seu jeito, no modo livre. O progresso fica salvo neste dispositivo.',
     gameListLoading: 'Carregando as histórias...',
     gameLoading: 'Carregando o desenho...',
     gameModeFree: 'Livre',
@@ -137,7 +148,8 @@ export const copy = {
     gamePreviewTapText: 'A cor do número aparece.',
     gamePreviewTapTitle: 'Toque na área',
     gamePreviewTitle: 'Pinte por número na tela',
-    gamePreviewVideoCaption: 'Sem som. A ovelha perdida vai sendo pintada por número na tela, uma parte de cada vez.',
+    gamePreviewVideoCaption:
+      'Sem som. A ovelha perdida vai sendo pintada por número na tela, uma parte de cada vez.',
     gamePreviewVideoLabel: 'Vídeo da ovelha perdida sendo pintada por número na tela',
     gamePreviewZoomText: 'Para pintar as partes pequenas.',
     gamePreviewZoomTitle: 'Chegue mais perto',
@@ -157,10 +169,12 @@ export const copy = {
     gameZoomIn: 'Aumentar zoom',
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
-    heroBookImageLabel: 'Capa do livro Bíblia Colorida, com a ovelhinha Lili e páginas das histórias',
+    heroBookImageLabel:
+      'Capa do livro Bíblia Colorida, com a ovelhinha Lili e páginas das histórias',
     heroGameImageLabel: 'Celular com o jogo de pintar, com a ovelha perdida toda pintada',
     heroGameLabel: 'Jogo de pintar no celular',
-    heroLead: 'Histórias bíblicas para a criança pintar enquanto vocês conversam. O PDF chega por e-mail.',
+    heroLead:
+      'Histórias bíblicas para a criança pintar enquanto vocês conversam. O PDF chega por e-mail.',
     heroSeeDrawings: 'Ver uma página',
     heroTitleAccent: 'mais Bíblia em família.',
     heroTitleLead: 'Menos tela,',
@@ -192,24 +206,33 @@ export const copy = {
     previewsTitle: 'Veja uma página de verdade',
     priceLabel: 'Preço',
     privacyBackLabel: 'Voltar para o livro',
-    privacyDescription: 'Como a Bíblia Colorida trata seus dados: medição de visitas sem cookies, gravação da navegação só com o seu aceite, pixel de anúncios até você recusar, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
-    privacyDeviceText: 'O navegador guarda o tema que você escolheu, claro ou escuro, e o progresso do jogo. Essas informações não saem do seu dispositivo. Até você fechar a aba, ele guarda também o nome da campanha que trouxe você, e esse nome vai para a plataforma de pagamento quando você clica em comprar.',
+    privacyDescription:
+      'Como a Bíblia Colorida trata seus dados: medição de visitas sem cookies, gravação da navegação só com o seu aceite, pixel de anúncios até você recusar, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
+    privacyDeviceText:
+      'O navegador guarda o tema que você escolheu, claro ou escuro, e o progresso do jogo. Essas informações não saem do seu dispositivo. Até você fechar a aba, ele guarda também o nome da campanha que trouxe você, e esse nome vai para a plataforma de pagamento quando você clica em comprar.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
-    privacyIntro: 'Esta página explica quais dados o site da Bíblia Colorida usa e por quê. O site não tem cadastro nem formulário.',
+    privacyIntro:
+      'Esta página explica quais dados o site da Bíblia Colorida usa e por quê. O site não tem cadastro nem formulário.',
     privacyLink: 'Política de privacidade',
-    privacyLinksText: 'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
+    privacyLinksText:
+      'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
     privacyLinksTitle: 'Origem das vendas',
-    privacyMetaText: 'O pixel de anúncios carrega quando você abre a loja. Se você clicar em Recusar, ele é interrompido na hora e não carrega nas próximas visitas. Quando carrega, registra que a pessoa abriu a loja, se viu as páginas e a oferta, se ampliou uma página e quando clicou num botão de compra. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
+    privacyMetaText:
+      'O pixel de anúncios carrega quando você abre a loja. Se você clicar em Recusar, ele é interrompido na hora e não carrega nas próximas visitas. Quando carrega, registra que a pessoa abriu a loja, se viu as páginas e a oferta, se ampliou uma página e quando clicou num botão de compra. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
     privacyMetaTitle: 'Anúncios com pixel de terceiros',
     privacyPageTitle: 'Política de privacidade | Bíblia Colorida',
-    privacyPurchaseText: 'A plataforma de pagamento e entrega fica com o nome, o e-mail, o CPF ou CNPJ, o telefone e os dados de pagamento. Ela usa esses dados para cobrar, emitir o pedido e enviar o PDF e o jogo. Para recusar, não compre.',
+    privacyPurchaseText:
+      'A plataforma de pagamento e entrega fica com o nome, o e-mail, o CPF ou CNPJ, o telefone e os dados de pagamento. Ela usa esses dados para cobrar, emitir o pedido e enviar o PDF e o jogo. Para recusar, não compre.',
     privacyPurchaseTitle: 'Pagamento e entrega',
-    privacyRightsLead: 'Pela Lei Geral de Proteção de Dados, artigo 18, você pode pedir confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre o compartilhamento, revogação do consentimento e oposição. Escreva para',
+    privacyRightsLead:
+      'Pela Lei Geral de Proteção de Dados, artigo 18, você pode pedir confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre o compartilhamento, revogação do consentimento e oposição. Escreva para',
     privacyRightsTitle: 'Seus direitos',
-    privacySessionText: 'Registra as páginas, os cliques, a rolagem e o tamanho da tela, para entendermos onde a pessoa se confunde. Isso vale só na loja, não na página do jogo. Para recusar, clique em Recusar no aviso de cookies.',
+    privacySessionText:
+      'Registra as páginas, os cliques, a rolagem e o tamanho da tela, para entendermos onde a pessoa se confunde. Isso vale só na loja, não na página do jogo. Para recusar, clique em Recusar no aviso de cookies.',
     privacySessionTitle: 'Análise e gravação de navegação',
     privacyTitle: 'Política de privacidade',
-    privacyVisitsText: 'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
+    privacyVisitsText:
+      'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
     privacyVisitsTitle: 'Medição de visitas',
     samplesMoreDetail: 'Páginas limpas em A4, para imprimir quantas vezes quiser.',
     samplesMoreText: 'histórias esperando no livro completo',
@@ -221,8 +244,9 @@ export const copy = {
     shareWhatsAppLabel: 'Compartilhar no WhatsApp',
     shareWhatsAppTooltip: 'WhatsApp',
     skipLink: 'Pular para o conteúdo',
-    storyPageImageLabel: 'Página colorida da ovelha perdida, com o versículo e a pergunta da Lili para conversar',
     slideCover: 'Capa',
+    storyPageImageLabel:
+      'Página colorida da ovelha perdida, com o versículo e a pergunta da Lili para conversar',
     themeDarkLabel: 'Usar tema escuro',
     themeDarkTitle: 'Tema escuro',
     themeLightLabel: 'Usar tema claro',
@@ -406,7 +430,8 @@ export const storyCopy = {
 
 export const bookCopy = {
   text: {
-    bookAnswersIntro: 'Assim fica o desenho quando cada área é pintada com a cor do seu número. Use para conferir ou para tirar uma dúvida.',
+    bookAnswersIntro:
+      'Assim fica o desenho quando cada área é pintada com a cor do seu número. Use para conferir ou para tirar uma dúvida.',
     bookAnswersTitle: 'Como fica cada desenho',
     bookCertificateDate: 'Data',
     bookCertificateDedication: 'Este certificado vai para',
@@ -417,69 +442,87 @@ export const bookCopy = {
     bookCertificateTitleSecondLine: 'Pequeno Artista',
     bookClosingInviteLead: 'Gostou do livro?',
     bookClosingInviteText: 'Mostre para quem também vai amar pintar:',
-    bookClosingText: 'Obrigado por levar a Bíblia Colorida para a sua casa. Quando terminar, imprima de novo, escolha outras cores e conte as histórias outra vez.',
+    bookClosingText:
+      'Obrigado por levar a Bíblia Colorida para a sua casa. Quando terminar, imprima de novo, escolha outras cores e conte as histórias outra vez.',
     bookClosingTitle: 'Até a próxima história!',
     bookCoverBonus: 'Com versículos, perguntas para conversar, certificado e ideias de cores',
     bookCoverTitleFirstLine: 'Bíblia',
     bookCoverTitleSecondLine: 'Colorida',
-    bookGameIntro: 'As mesmas histórias, agora com números. Cada número tem uma cor na paleta: é só seguir e ver o desenho aparecer.',
-    bookGameNote: 'Também dá para pintar livre, com as cores que quiser, e aproximar para as partes pequenas.',
-    bookGamePaperText: 'Baixe o PDF com todas as histórias numeradas e a paleta de cores. Imprima em A4, como o livro.',
+    bookGameIntro:
+      'As mesmas histórias, agora com números. Cada número tem uma cor na paleta: é só seguir e ver o desenho aparecer.',
+    bookGameNote:
+      'Também dá para pintar livre, com as cores que quiser, e aproximar para as partes pequenas.',
+    bookGamePaperText:
+      'Baixe o PDF com todas as histórias numeradas e a paleta de cores. Imprima em A4, como o livro.',
     bookGamePaperTitle: 'No papel',
     bookGameStepChoose: 'Escolha uma história.',
     bookGameStepColor: 'Toque numa cor da paleta.',
     bookGameStepPaint: 'Toque nas áreas com o mesmo número.',
-    bookGameTabletText: 'Aponte a câmera para o código ou toque aqui. O jogo abre direto no navegador, sem aplicativo. Escolha uma história e toque nas áreas para pintar.',
+    bookGameTabletText:
+      'Aponte a câmera para o código ou toque aqui. O jogo abre direto no navegador, sem aplicativo. Escolha uma história e toque nas áreas para pintar.',
     bookGameTabletTitle: 'No celular ou no tablet',
     bookGameTitle: 'Bônus: pinte por número',
     bookHowToBonusCertificate: 'Certificado de pequeno artista, para entregar quando terminar.',
     bookHowToBonusIdeas: 'Ideias de cores: todas as histórias já pintadas, para inspirar.',
-    bookHowToBonusNumbers: 'Pinte por número no papel, no celular ou no tablet: veja a próxima página.',
+    bookHowToBonusNumbers:
+      'Pinte por número no papel, no celular ou no tablet: veja a próxima página.',
     bookHowToBonusTitle: 'Bônus',
     bookHowToLevelTitle: 'Escolha pelo nível',
     bookHowToPrintFit: 'Na janela de impressão, escolha "Ajustar à página".',
     bookHowToPrintRepeat: 'Imprima só as páginas escolhidas, quantas vezes quiser.',
     bookHowToPrintSheet: 'Use folha A4, na vertical.',
     bookHowToPrintTitle: 'Para imprimir',
-    bookHowToTalkText: 'No pé de cada página, a Lili traz uma pergunta aberta. Leia o versículo, faça a pergunta e deixe a criança responder enquanto pinta.',
+    bookHowToTalkText:
+      'No pé de cada página, a Lili traz uma pergunta aberta. Leia o versículo, faça a pergunta e deixe a criança responder enquanto pinta.',
     bookHowToTalkTitle: 'Para conversar pintando',
     bookHowToTitle: 'Como usar o seu livro',
-    bookIdeasIntro: 'As histórias já pintadas, só para inspirar. Cada um pode escolher as cores que quiser.',
+    bookIdeasIntro:
+      'As histórias já pintadas, só para inspirar. Cada um pode escolher as cores que quiser.',
     bookIdeasTitle: 'Ideias de cores',
     bookIndexContinuedTitle: 'As histórias (continuação)',
     bookIndexTitle: 'As histórias',
     bookLevelDetailed: 'Detalhada',
     bookLevelSimple: 'Simples',
-    bookLiliText: 'Oi, eu sou a Lili, uma ovelhinha curiosa. Vou passear com você por todas as histórias. Procure por mim em cada página!',
+    bookLiliText:
+      'Oi, eu sou a Lili, uma ovelhinha curiosa. Vou passear com você por todas as histórias. Procure por mim em cada página!',
     bookLiliTitle: 'Conheça a Lili',
     bookName: 'Bíblia Colorida',
     bookOwnerAge: 'Idade:',
     bookOwnerBanner: 'Este livro pertence a',
     bookTalkLabel: 'Para conversar pintando:',
     classKitAttendanceTitle: 'Quem veio hoje?',
-    classKitCardsIntro: 'Recorte os cartões e entregue um por aluno no fim da aula. Atrás, a criança pode desenhar a história.',
+    classKitCardsIntro:
+      'Recorte os cartões e entregue um por aluno no fim da aula. Atrás, a criança pode desenhar a história.',
     classKitCardsTitle: 'Cartões do versículo',
-    classKitCoverLead: 'Licença para a sala de aula, a escola dominical e a catequese, com atividades extras',
+    classKitCoverLead:
+      'Licença para a sala de aula, a escola dominical e a catequese, com atividades extras',
     classKitCoverTitleFirstLine: 'Kit Turma',
     classKitCoverTitleSecondLine: 'EBD & Catequese',
-    classKitGuideClosing: 'Encerre com uma oração simples ou um momento de gratidão, do jeito da sua comunidade.',
-    classKitGuideColor: 'Entregue a página impressa e os lápis. Enquanto pintam, faça a pergunta da Lili.',
+    classKitGuideClosing:
+      'Encerre com uma oração simples ou um momento de gratidão, do jeito da sua comunidade.',
+    classKitGuideColor:
+      'Entregue a página impressa e os lápis. Enquanto pintam, faça a pergunta da Lili.',
     classKitGuideIntro: 'Uma aula curta para cada história, do jeito que preferir:',
     classKitGuideRead: 'Leia a história na sua Bíblia e o versículo da página em voz alta.',
-    classKitGuideShare: 'Peça que cada criança mostre o desenho e diga uma palavra sobre a história.',
+    classKitGuideShare:
+      'Peça que cada criança mostre o desenho e diga uma palavra sobre a história.',
     classKitGuideTitle: 'Como usar com a turma',
     classKitGuideVerse: 'Entregue o cartão do versículo para levar para casa.',
-    classKitLicenseText: 'Com este kit, a pessoa que comprou pode imprimir as páginas do livro Bíblia Colorida e deste kit para usar com as próprias turmas: sala de aula, escola dominical, catequese, ministério infantil ou grupo de crianças da igreja. Imprima quantas cópias precisar para os alunos.',
-    classKitLicenseLimit: 'Não é permitido vender, compartilhar o PDF ou publicar as páginas na internet. Cada professor ou catequista com turma própria precisa do seu kit.',
+    classKitLicenseLimit:
+      'Não é permitido vender, compartilhar o PDF ou publicar as páginas na internet. Cada professor ou catequista com turma própria precisa do seu kit.',
+    classKitLicenseText:
+      'Com este kit, a pessoa que comprou pode imprimir as páginas do livro Bíblia Colorida e deste kit para usar com as próprias turmas: sala de aula, escola dominical, catequese, ministério infantil ou grupo de crianças da igreja. Imprima quantas cópias precisar para os alunos.',
     classKitLicenseTitle: 'Licença de uso para turmas',
     classKitName: 'Kit Turma EBD & Catequese',
     classKitStudentName: 'Nome',
     freeSampleInviteLead: 'Gostou da arca de Noé?',
     freeSampleInviteText: 'Conheça todas as histórias:',
-    numberedBookExample: 'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
+    numberedBookExample:
+      'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
     numberedBookHelp: 'Imprima em folha A4, na vertical, com a opção "Ajustar à página".',
     numberedBookHowToTitle: 'Como pintar por número',
-    numberedBookStepFree: 'Áreas sem número são livres: pinte com a cor que quiser ou deixe em branco.',
+    numberedBookStepFree:
+      'Áreas sem número são livres: pinte com a cor que quiser ou deixe em branco.',
     numberedBookStepLegend: 'No pé da página, cada número mostra uma cor e o nome dela.',
     numberedBookStepNumbers: 'Cada área do desenho tem um número.',
     numberedBookTitle: 'Bíblia Colorida: pinte por número',
@@ -629,6 +672,10 @@ export function sampleNote(sampleCount: number, storyCount: number): string {
   return `Você está vendo ${groupedNumber(sampleCount)} ${countForm(storyCount, 'da', 'das')} ${countedText(storyCount, 'história', 'histórias')}, em tamanho reduzido. Abra uma página para ampliar. As cores do modo colorido são só uma ideia.`;
 }
 
+export function quotedVerse(verse: string): string {
+  return `"${verse}"`;
+}
+
 export function samplesMoreCount(sampleCount: number): string {
   return `+${groupedNumber(sampleCount)}`;
 }
@@ -642,7 +689,10 @@ export function storyNumber(testament: string, number: number): string {
 }
 
 export function verseReference(reference: VerseReferenceParts): string {
-  const book = reference.bookOrdinal == null ? reference.bookName : `${groupedNumber(reference.bookOrdinal)} ${reference.bookName}`;
+  const book =
+    reference.bookOrdinal == null
+      ? reference.bookName
+      : `${groupedNumber(reference.bookOrdinal)} ${reference.bookName}`;
   const verse = reference.verseNumber == null ? '' : `:${groupedNumber(reference.verseNumber)}`;
   return `${book} ${groupedNumber(reference.chapterNumber)}${verse}`;
 }

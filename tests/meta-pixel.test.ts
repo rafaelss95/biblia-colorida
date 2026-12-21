@@ -58,9 +58,8 @@ test('the store events go out only after the pixel starts and carry the product'
   expect(script).toContain('if (hasStarted || isHalted) return;');
   expect(script).toContain('if (isHalted || storeElement() == null) return;');
   expect(script).toContain('if (isHalted) return;');
-  expect(script).not.toMatch(/const \w+ = document\.querySelector\('\[data-price-phase\]'\);/u);
   for (const eventName of [
-    'BuyButtonClick',
+    'InitiateCheckout',
     'OpenSample',
     'ViewContent',
     'ViewOffer',
@@ -68,10 +67,11 @@ test('the store events go out only after the pixel starts and carry the product'
   ] as const) {
     expect(script).toContain(`'${eventName}'`);
   }
-  expect(script).toContain('"content_ids":["natal-colorido"]');
+  expect(script).toContain('"content_ids":["biblia-colorida"]');
   expect(script).toContain('"currency":"BRL"');
-  expect(script).toContain('14.97');
-  expect(script).toContain('29.9');
+  expect(script).toContain('"value":19.9');
   expect(script).toContain('dataset.checkoutLocation');
-  expect(script).not.toContain("'InitiateCheckout'");
+  expect(script).toContain(
+    "fbq('track', 'InitiateCheckout', { ...product, location: locationOf(buyButton) });",
+  );
 });

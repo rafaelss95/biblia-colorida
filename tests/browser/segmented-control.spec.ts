@@ -43,7 +43,7 @@ test('the game level filter works with the keyboard', async ({ page }) => {
 test('the game modes are as wide as each other and the pill only changes side', async ({
   page,
 }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
+  await page.goto(`${GAME_PATH}#lost-sheep`);
   const modes = page.getByRole('group', { name: copy.text.gameModesLabel });
   const numberMode = modes.getByRole('button', { name: copy.text.gameModeNumber });
   const freeMode = modes.getByRole('button', { name: copy.text.gameModeFree });

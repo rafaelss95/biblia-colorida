@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy, viewSlide } from '#source/copy';
 import { ColorScheme } from '#tests/browser/color-scheme';
 
-const adventLabel = copy.text.includedAdvent;
+const certificateLabel = copy.text.includedCertificate;
 const LIGHT_SELECTION_RING = /rgb\(31, 74, 57\)/u;
 const DARK_SELECTION_RING = /rgb\(255, 240, 200\)/u;
 
@@ -15,10 +15,10 @@ function ringOf(thumbnail: Locator): Promise<string> {
 
 test('a thumbnail shows its slide', async ({ page }) => {
   await page.goto('/');
-  const thumbnail = page.getByRole('button', { name: viewSlide(adventLabel) });
+  const thumbnail = page.getByRole('button', { name: viewSlide(certificateLabel) });
   await thumbnail.click();
   await expect(thumbnail).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('img', { name: adventLabel })).toBeVisible();
+  await expect(page.getByRole('img', { name: certificateLabel })).toBeVisible();
 });
 
 test('the selected offer thumbnail shows a visible ring in the light theme', async ({ page }) => {

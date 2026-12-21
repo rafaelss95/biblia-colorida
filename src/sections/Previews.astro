@@ -54,12 +54,10 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
       slope={slope}
       title={copy.text.previewsTitle}
     >
-      {
-        previewsText(
-          ageRangesInYears.book.minimum,
-          ageRangesInYears.book.maximum,
-        )
-      }
+      {previewsText(
+        ageRangesInYears.book.minimum,
+        ageRangesInYears.book.maximum,
+      )}
     </SectionHeading>
     <div class="previews-gallery" data-mode="line" data-part="preview-gallery">
       <div class="previews-toolbar">

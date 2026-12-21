@@ -1,5 +1,6 @@
 import type { BookAssets } from '#build/book-assets';
 import type { DrawingLevel } from '#source/drawing-level';
+import type { Story } from '#source/story';
 import { artUrl, colorVariant, posterUrl, thumbnailUrl } from '#build/book-assets';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 import { levelNotes } from '#build/level-notes';
@@ -18,6 +19,7 @@ import {
   bookHowToPrintPaper,
   copy,
   coverLead,
+  quotedVerse,
   storyNumber,
 } from '#source/copy';
 import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
@@ -27,7 +29,6 @@ import { paperWeightsInGrams } from '#source/paper-weights';
 import { PrintedSource } from '#source/printed-link';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
-import type { Story } from '#source/stories';
 import { storyReference, stories, testamentNames } from '#source/stories';
 
 const IDEAS_PAGE_DRAWING_COUNT = 12;
@@ -73,7 +74,7 @@ export function storyPageHtml(assets: Pick<BookAssets, 'artFolder'>, page: Story
   const { number, story, variant } = page;
   const kickerHtml = escapeHtml(storyNumber(testamentNames[story.testament], number));
   const titleHtml = escapeHtml(story.title);
-  const verseHtml = escapeHtml(`"${story.verse}"`);
+  const verseHtml = escapeHtml(quotedVerse(story.verse));
   const referenceHtml = escapeHtml(storyReference(story));
   const talkLabelHtml = escapeHtml(bookCopy.text.bookTalkLabel);
   const questionHtml = escapeHtml(story.question);
@@ -128,9 +129,10 @@ export function howToSheet(): string {
     bookCopy.text.bookHowToLevelTitle,
     `<ul class="levels">${levels}</ul>`,
   );
+  const talkText = escapeHtml(bookCopy.text.bookHowToTalkText);
   const bookHowToTalkHtml = howToCardHtml(
     bookCopy.text.bookHowToTalkTitle,
-    `<p class="how-text">${escapeHtml(bookCopy.text.bookHowToTalkText)}</p>`,
+    `<p class="how-text">${talkText}</p>`,
   );
   const bookHowToBonusTitleHtml = howToCardHtml(
     bookCopy.text.bookHowToBonusTitle,
@@ -178,6 +180,6 @@ function storySheet(assets: BookAssets, page: StoryPage): string {
   return `<section class="sheet story-page">${storyPageHtml(assets, page)}${siteLineHtml(PrintedSource.BOOK)}</section>`;
 }
 
-export type StoryPage = { number: number; story: Story; variant: string };
-
 type PageFooter = { level: DrawingLevel; number: number | null; title: string };
+
+export type StoryPage = { number: number; story: Story; variant: string };

@@ -1,4 +1,4 @@
-export const WEB_ANALYTICS_TOKEN: string | null = null;
+export const webAnalyticsToken: string | null = null;
 
 export function webAnalyticsBeacon(token: string | null, isProduction: boolean): string | null {
   if (token == null || !isProduction) {

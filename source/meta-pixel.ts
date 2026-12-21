@@ -84,7 +84,10 @@ ${storeEventsScript()}
 function storeEventsScript(): string {
   return `${storeSignalScript({
     other: JSON.stringify(OTHER_CHECKOUT_LOCATION),
-    product: JSON.stringify({ ...productDetails, value: prices.bookInCents / CENTS_PER_REAL_COUNT }),
+    product: JSON.stringify({
+      ...productDetails,
+      value: prices.bookInCents / CENTS_PER_REAL_COUNT,
+    }),
     seenMargin: JSON.stringify(SECTION_SEEN_MARGIN),
   })}
 ${storeLifecycleScript()}`;

@@ -14,7 +14,7 @@ test('the free drawing downloads as a PDF without checkout', async ({ page }) =>
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('link', { name: copy.text.freeSampleButton }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('crispim.pdf');
+  expect(download.suggestedFilename()).toBe('noahs-ark.pdf');
   expect(await download.failure()).toBeNull();
   await expect(page).toHaveURL('/');
 });

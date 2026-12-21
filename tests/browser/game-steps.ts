@@ -1,12 +1,22 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { copy } from '#source/copy';
+import { gameDrawings } from '#source/game-drawings';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const HALF_RATIO = 0.5;
 const MAXIMUM_TAP_COUNT = 200;
 
 function paintableLabels(page: Page): Locator {
   return page.locator('[data-part="game-labels"] text[data-current]:not([data-painted])');
+}
+
+export function drawingTitle(id: string): string {
+  const drawing = gameDrawings.find((item) => item.id === id);
+  if (drawing == null) {
+    throw new MissingPartError(`drawing ${id}`);
+  }
+  return drawing.title;
 }
 
 export async function labelCenters(page: Page): Promise<ReadonlyArray<Point>> {

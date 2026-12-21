@@ -1,6 +1,12 @@
 import { expect, test } from 'vitest';
-import { ALL_LEVELS_FILTER, drawingLevelOf, drawingRoutes, gameDrawings, otherDrawingLevel } from '#source/game-drawings';
 import { DrawingLevel } from '#source/drawing-level';
+import {
+  ALL_LEVELS_FILTER,
+  drawingLevelOf,
+  drawingRoutes,
+  gameDrawings,
+  otherDrawingLevel,
+} from '#source/game-drawings';
 
 test('each drawing has a distinct nonempty path segment', () => {
   const slugs = drawingRoutes.map((route) => route.slug);

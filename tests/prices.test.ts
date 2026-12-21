@@ -1,10 +1,17 @@
 import { expect, test } from 'vitest';
-import { PricePhase } from '#source/offer-calendar';
-import { priceInCentsDuring, prices } from '#source/prices';
+import { prices } from '#source/prices';
+import { stories } from '#source/stories';
 
-test('every phase of the offer charges the offer price, and the rest of the year the regular one', () => {
-  for (const phase of [PricePhase.LAST_DAY, PricePhase.LAST_DAYS, PricePhase.OFFER]) {
-    expect(priceInCentsDuring(phase)).toBe(prices.offerInCents);
-  }
-  expect(priceInCentsDuring(PricePhase.REGULAR)).toBe(prices.regularInCents);
+const BOOK_PRICE_IN_CENTS = 1990;
+const CLASS_KIT_PRICE_IN_CENTS = 1290;
+const PER_STORY_IN_CENTS = 41;
+
+test('the book and the class kit keep the prices of the checkout', () => {
+  expect(prices.bookInCents).toBe(BOOK_PRICE_IN_CENTS);
+  expect(prices.classKitInCents).toBe(CLASS_KIT_PRICE_IN_CENTS);
+});
+
+test('the price per story divides the book by its stories', () => {
+  expect(prices.perStoryInCents).toBe(Math.round(BOOK_PRICE_IN_CENTS / stories.length));
+  expect(prices.perStoryInCents).toBe(PER_STORY_IN_CENTS);
 });

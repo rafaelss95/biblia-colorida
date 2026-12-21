@@ -23,13 +23,13 @@
   --paint-purple: #8e5cc9;
   --paint-red: #e3262d;
   --paint-yellow: #f7c42a;
+  --paper: #fcf6ec;
   --sample-paper-background: #fff;
   --scrollbar-thumb: color-mix(in oklab, var(--text) 30%, transparent);
   --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
   --section-accent: var(--paint-purple);
   --section-label-background: color-mix(in srgb, var(--paint-purple) 30%, var(--paper-white));
   --selected-background: var(--pine-soft);
-  --paper: #fcf6ec;
   --star: #ffb92a;
   --tooltip-background: var(--text);
   --tooltip-on-light-background: var(--cocoa);

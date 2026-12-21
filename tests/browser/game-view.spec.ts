@@ -5,6 +5,7 @@ import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { ColorScheme } from '#tests/browser/color-scheme';
+import { drawingTitle } from '#tests/browser/game-steps';
 
 const TOOLTIP_GAP_IN_PIXELS = 8;
 const TOOLTIP_EDGE_INSET_IN_PIXELS = 4;
@@ -12,7 +13,7 @@ const COLOR_TOLERANCE_NUMBER = 3;
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
 const HALF_RATIO = 0.5;
 const DARK_TOOLTIP_BACKGROUND = 'rgb(46, 34, 28)';
-const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
+const arkPath = GAME_PATH + slug(drawingTitle('noahs-ark'));
 const zoomLabels = [copy.text.gameZoomFit, copy.text.gameZoomIn, copy.text.gameZoomOut] as const;
 
 test.use({ reducedMotion: 'reduce' });
@@ -24,11 +25,9 @@ function pixelNumber(text: string): number {
 }
 
 async function openDrawing(page: Page): Promise<void> {
-  await page.goto(housePath);
+  await page.goto(arkPath);
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  await expect(
-    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: drawingTitle('noahs-ark') })).toBeVisible();
 }
 
 async function tooltipBackground(button: Locator): Promise<string> {

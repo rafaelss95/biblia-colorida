@@ -1,7 +1,5 @@
 {
-  "extends": [
-    "./node_modules/@rafaelss95/toolkit/.oxlintrc.json"
-  ],
+  "extends": ["./node_modules/@rafaelss95/toolkit/.oxlintrc.json"],
   "ignorePatterns": [
     "**/.astro/**",
     "**/coverage/**",
@@ -11,21 +9,9 @@
   ],
   "overrides": [
     {
-      "files": [
-        "book/drawing/parts/**",
-        "book/drawing/scenes/**"
-      ],
-      "rules": {
-        "no-magic-numbers": "off"
-      }
+      "files": ["book/drawing/parts/**", "book/drawing/scenes/**"],
+      "rules": { "no-magic-numbers": "off" }
     },
-    {
-      "files": [
-        "source/copy.ts"
-      ],
-      "rules": {
-        "max-lines": "off"
-      }
-    }
+    { "files": ["source/copy.ts"], "rules": { "max-lines": "off" } }
   ]
 }

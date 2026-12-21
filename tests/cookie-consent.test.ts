@@ -6,8 +6,7 @@ import {
   COOKIE_CHOICE_STORAGE_KEY,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
-import { copy, privacyLinksText } from '#source/copy';
-import { CLICK_RETENTION_IN_DAYS } from '#source/purchase';
+import { copy } from '#source/copy';
 
 const companyNames = [
   'cakto',
@@ -69,10 +68,7 @@ const visibleConsentKeys = [
 ] as const;
 
 test('the privacy and cookie text names no company', () => {
-  const visible = [
-    ...visibleConsentKeys.map((key) => copy.text[key]),
-    privacyLinksText(CLICK_RETENTION_IN_DAYS),
-  ]
+  const visible = [...visibleConsentKeys.map((key) => copy.text[key]), copy.text.privacyLinksText]
     .join('\n')
     .toLowerCase();
   for (const name of companyNames) {

@@ -1,4 +1,4 @@
-# Bíblia Colorida
+# Biblia Colorida
 
 A one-page store for a printable Bible coloring book for children, with a painting game for the phone. It is built with Astro, served by Cloudflare Workers, and sells through Kiwify. The checkout link lives in `source/checkout-link.ts`, so changing platforms means changing that link and this sentence.
 

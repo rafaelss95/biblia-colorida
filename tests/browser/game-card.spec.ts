@@ -2,14 +2,15 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { requiredBox } from '#tests/browser/boxes';
+import { drawingTitle } from '#tests/browser/game-steps';
 
 test.use({ reducedMotion: 'reduce' });
 
 test.skip(({ isMobile }) => isMobile, 'the drawing sits in a card only on wide screens');
 
 test('the colors sit beside the drawing and the tools above it', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#rubi`);
-  await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
+  await page.goto(`${GAME_PATH}#lost-sheep`);
+  await expect(page.getByRole('heading', { name: drawingTitle('lost-sheep') })).toBeVisible();
   const sheet = await requiredBox(page.locator('[data-part="game-sheet"]'), 'sheet');
   const swatch = await requiredBox(page.locator('[data-part="game-swatch"]').first(), 'swatch');
   const peek = await requiredBox(page.getByRole('button', { name: copy.text.gamePeek }), 'peek');
@@ -19,10 +20,8 @@ test('the colors sit beside the drawing and the tools above it', async ({ page }
 });
 
 test('the drawing keeps its size when the mode changes', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#gingerbread-house`);
-  await expect(
-    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
-  ).toBeVisible();
+  await page.goto(`${GAME_PATH}#noahs-ark`);
+  await expect(page.getByRole('heading', { name: drawingTitle('noahs-ark') })).toBeVisible();
   const sheet = page.locator('[data-part="game-sheet"]');
   const numberBox = await requiredBox(sheet, 'number');
   const numberSize = [numberBox.width, numberBox.height];

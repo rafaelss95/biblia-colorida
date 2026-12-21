@@ -1,28 +1,25 @@
 import { expect, test } from '@playwright/test';
-import { copy, faqPayment, faqPriceUntil } from '#source/copy';
+import { copy } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
-import { offerPriceText, regularPriceText } from '#source/price-texts';
 
 test.use({ reducedMotion: 'reduce' });
 
 test('one question opens at a time', async ({ page }) => {
   await page.goto('/');
-  const price = page.getByRole('button', { name: copy.text.faqPriceQuestion });
-  const delivery = page.getByRole('button', { name: copy.text.faqPrintQuestion });
-  await price.click();
-  await expect(price).toHaveAttribute('aria-expanded', 'true');
-  await delivery.click();
-  await expect(delivery).toHaveAttribute('aria-expanded', 'true');
-  await expect(price).toHaveAttribute('aria-expanded', 'false');
+  const church = page.getByRole('button', { name: copy.text.faqChurchQuestion });
+  const print = page.getByRole('button', { name: copy.text.faqPrintQuestion });
+  await church.click();
+  await expect(church).toHaveAttribute('aria-expanded', 'true');
+  await print.click();
+  await expect(print).toHaveAttribute('aria-expanded', 'true');
+  await expect(church).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('the price answer states each price once', async ({ page }) => {
+test('the church answer speaks to every Christian family', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: copy.text.faqPriceQuestion }).click();
-  const answer = page.getByRole('region', { name: copy.text.faqPriceQuestion });
-  const expectedAnswer = `${offerPriceText} ${faqPriceUntil(OFFER_LAST_DAY_NUMBER)} ${regularPriceText}${faqPayment(ebook.paymentMethods)}${copy.text.faqPaymentTiming}`;
-  await expect(answer).toHaveText(expectedAnswer);
+  await page.getByRole('button', { name: copy.text.faqChurchQuestion }).click();
+  const answer = page.getByRole('region', { name: copy.text.faqChurchQuestion });
+  await expect(answer).toHaveText(copy.text.faqChurchAnswer);
 });
 
 test('the e-mail address breaks only after the at sign on a narrow phone', async ({ page }) => {

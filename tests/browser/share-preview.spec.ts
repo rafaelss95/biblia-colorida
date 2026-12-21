@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { ageRangesInYears } from '#source/age-ranges';
+import { copy, metaDescription } from '#source/copy';
 
 test('a shared link shows a title, a description, and an image', async ({ page }) => {
   await page.goto('/');
@@ -9,7 +10,7 @@ test('a shared link shows a title, a description, and an image', async ({ page }
   );
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
     'content',
-    copy.text.metaDescription,
+    metaDescription(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
   );
   const image = page.locator('meta[property="og:image"]');
   await expect(image).toHaveAttribute('content', /^https:\/\/.+\/share-image\.jpg$/u);

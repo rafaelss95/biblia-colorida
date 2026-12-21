@@ -6,11 +6,11 @@ import { MissingPartError } from '#tests/browser/missing-part-error';
 test.skip(({ isMobile }) => isMobile, 'the test sets each screen itself');
 
 for (const { height, name, width } of laptopScreens) {
-  test(`the family section fits ${name}`, async ({ page }) => {
+  test(`the section for families fits ${name}`, async ({ page }) => {
     await page.setViewportSize({ height, width });
     await page.goto('/');
     const section = page.locator('[data-part="for-whom"]');
-    const photo = section.getByRole('img', { name: copy.text.familyPhotoLabel });
+    const photo = section.getByRole('img', { name: copy.text.storyPageImageLabel });
     const screenBox = await page.locator('[data-part="scroll-root"]').boundingBox();
     const sectionBox = await section.boundingBox();
     const photoBox = await photo.boundingBox();

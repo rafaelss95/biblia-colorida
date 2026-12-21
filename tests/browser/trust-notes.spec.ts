@@ -3,21 +3,19 @@ import { copy, guaranteeNote } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { requiredBox } from '#tests/browser/boxes';
 
-const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
 
 test.use({ reducedMotion: 'reduce' });
 
-test('the countdown, trust notes and gift link sit in order above the buy button, which closes the price card', async ({
+test('the class kit preview, trust notes and gift link sit in order above the buy button, which closes the price card', async ({
   page,
 }) => {
-  await page.clock.install({ time: new Date(OFFER_PHASE_TIME) });
   await page.goto('/');
   const offer = page.locator('[data-part="offer"]');
   const card = offer.locator('[data-part="price-card"]');
   const button = card.getByRole('link', { name: copy.text.buyFullTitle });
   const details = [
-    offer.getByText(copy.text.countdownLabel),
+    offer.getByText(copy.text.bumpTitle),
     offer.getByText(guaranteeNote(ebook.guaranteeInDays)),
     offer.getByText(copy.text.paymentNote),
     offer.getByRole('link', { name: copy.text.giftLinkLabel }),

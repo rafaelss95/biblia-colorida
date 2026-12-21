@@ -146,7 +146,7 @@ export function ownerSheet(assets: BookAssets): string {
   );
 }
 
-export function starShapesSvg(stars: ReadonlyArray<CoverStar>, className: string): string {
+function starShapesSvg(stars: ReadonlyArray<CoverStar>, className: string): string {
   return stars
     .map(
       ({ column, radius, row }) =>

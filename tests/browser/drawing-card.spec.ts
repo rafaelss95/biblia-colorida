@@ -1,8 +1,8 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
 import { samplePages } from '#source/ebook';
 import { GAME_PATH } from '#source/game-drawings';
+import { drawingTitle } from '#tests/browser/game-steps';
 
 const cardProperties = [
   'background-color',
@@ -26,8 +26,8 @@ test('a drawing card looks the same on the store and in the game', async ({ page
   const cardLook = await computedStyles(storeCard, cardProperties);
   const captionLook = await computedStyles(storeCaption, captionProperties);
   await page.goto(GAME_PATH);
-  const gameCard = page.getByRole('button', { name: copy.text.drawingRubi });
-  const gameCaption = gameCard.getByText(copy.text.drawingRubi, { exact: true });
+  const gameCard = page.getByRole('button', { name: drawingTitle('lost-sheep') });
+  const gameCaption = gameCard.getByText(drawingTitle('lost-sheep'), { exact: true });
   for (const property of cardProperties) {
     await expect(gameCard).toHaveCSS(property, cardLook[property] ?? '');
   }
@@ -45,7 +45,7 @@ test('a hovered drawing card in the game keeps the store look without a colored 
   const hoveredShadow = await settledStyle(storeCard, 'box-shadow');
   const hoveredLook = await computedStyles(storeCard, cardProperties);
   await page.goto(GAME_PATH);
-  const gameCard = page.getByRole('button', { name: copy.text.drawingRubi });
+  const gameCard = page.getByRole('button', { name: drawingTitle('lost-sheep') });
   await gameCard.hover();
   await expect(gameCard).toHaveCSS('box-shadow', hoveredShadow);
   await expect(gameCard).toHaveCSS('border-top-color', hoveredLook['border-top-color'] ?? '');

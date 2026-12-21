@@ -12,7 +12,9 @@ const variantClasses = {
 } satisfies Record<PriceVariant, string>;
 ---
 <span class:list={['price-deal', variantClasses[variant]]}>
-  <span class="price-deal-now" data-part="price">{bookPriceText}</span>
+  <span class="price-deal-now" data-part="price">
+    {bookPriceText}
+  </span>
 </span>
 <style>
   .price-deal {

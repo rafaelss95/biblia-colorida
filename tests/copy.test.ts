@@ -9,23 +9,13 @@ import {
   bookHowToLevelDetailed,
   bookHowToLevelSimple,
   bookHowToPrintPaper,
+  bumpPrice,
+  classKitCardsCount,
+  classKitContents,
   copy,
   coverLead,
-  crispimMailContentsColoringCards,
-  crispimMailContentsTags,
-  crispimMailCoverBonus,
-  crispimMailLetterAge,
-  crispimMailPrintPaper,
-  crispimMailReplyGreeting,
-  discountPercent,
-  exitOfferPriceText,
-  exitOfferPriceTitle,
-  exitOfferText,
   faqAgeAnswer,
-  faqContentsAnswer,
   faqGuaranteeAnswer,
-  faqPayment,
-  faqPriceUntil,
   faqPrintAnswer,
   footerSignature,
   gameColorCount,
@@ -36,21 +26,22 @@ import {
   gameToastWrongColor,
   guaranteeNote,
   heroBookLabel,
-  heroTitle,
   includedPages,
+  includedTestaments,
+  metaDescription,
   minimumAgeNote,
   numberedBookLead,
   numberedBookStepOrder,
   paymentSummary,
-  priceDeadline,
-  priceNote,
-  priceNoteLastDays,
   pricePerPage,
-  privacyLinksText,
+  previewsText,
   privacyUpdated,
   sampleNote,
   samplesMoreCount,
   shareMessage,
+  storyCopy,
+  storyNumber,
+  verseReference,
   viewSlide,
   zoomPageLabel,
 } from '#source/copy';
@@ -67,52 +58,41 @@ const countTexts = [
   bookHowToIntro,
   (count: number) => bookHowToLevelDetailed(count, count),
   (count: number) => bookHowToLevelSimple(count, count),
+  classKitCardsCount,
+  classKitContents,
   coverLead,
-  crispimMailContentsColoringCards,
-  crispimMailContentsTags,
-  (count: number) => crispimMailCoverBonus(count, count),
-  (count: number) => exitOfferPriceText(count, ''),
-  exitOfferText,
   (count: number) => faqAgeAnswer(count, count),
-  faqContentsAnswer,
   faqGuaranteeAnswer,
   gameColorCount,
   gameDoneSummary,
   gamePreviewText,
   guaranteeNote,
   heroBookLabel,
-  heroTitle,
   includedPages,
+  (count: number) => metaDescription(count, count),
   minimumAgeNote,
   numberedBookLead,
   paymentSummary,
-  privacyLinksText,
+  (count: number) => previewsText(count, count),
   (count: number) => sampleNote(SINGLE_COUNT, count),
 ] as const;
 const numberTexts = [
   bookHowToPrintPaper,
-  crispimMailPrintPaper,
-  discountPercent,
-  exitOfferPriceTitle,
-  faqPriceUntil,
   faqPrintAnswer,
   footerSignature,
   (number: number) => gameColorNameLabel(number, SAMPLE_TEXT),
   gameProgressText,
   gameToastWrongColor,
+  (number: number) => includedTestaments(number, number),
   numberedBookStepOrder,
-  (number: number) => priceDeadline(number, number),
-  priceNote,
-  priceNoteLastDays,
   samplesMoreCount,
+  (number: number) => storyNumber(SAMPLE_TEXT, number),
 ] as const;
 const valueTexts = [
   bookClosingHelp,
   bookGameHelp,
   bookHelp,
-  crispimMailLetterAge,
-  crispimMailReplyGreeting,
-  faqPayment,
+  bumpPrice,
   pricePerPage,
   shareMessage,
   viewSlide,
@@ -120,7 +100,11 @@ const valueTexts = [
 ] as const;
 
 test('copy text has no placeholders left for values', () => {
-  const texts = [Object.values(copy.text), Object.values(bookCopy.text)].flat();
+  const texts = [
+    Object.values(copy.text),
+    Object.values(bookCopy.text),
+    Object.values(storyCopy.text),
+  ].flat();
   expect(texts.every((text) => text.trim().length > 0)).toBe(true);
   expect(texts.filter((text) => /\{\w+\}/u.test(text))).toEqual([]);
 });
@@ -146,4 +130,13 @@ test('copy functions write every number and text they take', () => {
     expect(valueText(SAMPLE_TEXT)).toContain(SAMPLE_TEXT);
   }
   expect(privacyUpdated(UPDATE_DAY)).toContain(String(UPDATE_DAY.getFullYear()));
+});
+
+test('a verse reference names the book, the chapter, and the verse when it has one', () => {
+  expect(
+    verseReference({ bookName: SAMPLE_TEXT, bookOrdinal: null, chapterNumber: 7, verseNumber: 9 }),
+  ).toBe(`${SAMPLE_TEXT} 7:9`);
+  expect(
+    verseReference({ bookName: SAMPLE_TEXT, bookOrdinal: 1, chapterNumber: 17, verseNumber: null }),
+  ).toBe(`1 ${SAMPLE_TEXT} 17`);
 });

@@ -21,7 +21,6 @@ export enum BibleBook {
 }
 
 const FIRST_BOOK_NUMBER = 1;
-
 export const bibleBooks = {
   [BibleBook.ACTS]: { name: storyCopy.text.bookActs, ordinal: null },
   [BibleBook.DANIEL]: { name: storyCopy.text.bookDaniel, ordinal: null },

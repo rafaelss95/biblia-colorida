@@ -44,7 +44,10 @@ export async function writeSiteImages(artFolder: string, pagesFolder: string): P
 export async function writeCharacterImage(svgPath: string, outputPath: string): Promise<void> {
   const svg = readFileSync(svgPath, 'utf8')
     .replace(BACKGROUND_PATTERN, '')
-    .replace(PREVIEW_SIZE_PATTERN, 'width="$<width>" height="$<height>" viewBox="0 0 $<width> $<height>"');
+    .replace(
+      PREVIEW_SIZE_PATTERN,
+      'width="$<width>" height="$<height>" viewBox="0 0 $<width> $<height>"',
+    );
   const trimmed = await sharp(Buffer.from(svg), { density: CHARACTER_DENSITY }).trim().toBuffer();
   await sharp(trimmed)
     .resize({ height: CHARACTER_HEIGHT_IN_PIXELS })
@@ -183,6 +186,6 @@ async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterIm
 
 export type BookPageDocument = { fit: PageFit; html: string; page: BookPage };
 
-export type SamplePageDocument = { html: string; name: string };
-
 type CoverFrame = { height: number; width: number };
+
+export type SamplePageDocument = { html: string; name: string };

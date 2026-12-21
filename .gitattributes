@@ -7,7 +7,7 @@ book/delivered/** filter=git-crypt diff=git-crypt
 book/delivered/pinte-por-numero.pdf -merge linguist-generated
 book/drawing/parts/** filter=git-crypt diff=git-crypt
 book/drawing/scenes/** filter=git-crypt diff=git-crypt
-public/arca-de-noe.pdf -merge linguist-generated
+public/noahs-ark.pdf -merge linguist-generated
 public/share-image.jpg -merge linguist-generated
 public/videos/game-preview.mp4 -merge linguist-generated
 source/game-key.ts filter=git-crypt diff=git-crypt
