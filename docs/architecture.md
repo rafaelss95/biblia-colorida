@@ -4,7 +4,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 
 ## Folders
 
-- `book` holds the book sources, the routine that imports the hand-made pages, and the routines that draw the bonus pages and build the PDFs
+- `book` holds the book sources, the routine that imports the hand-made pages, and the routines that draw the bonus pages and build the PDFs. The colored page of a story in `book/originals/colored-pages` sets the colors of its drawing, and a story without one gets provisional colors
 - `public` holds the files served as they are, such as the game preview video, the free page, and the security headers
 - `scripts` holds the commands behind `pnpm run` that the toolkit does not cover, such as the check of the checkout price and the video recording
 - `source` holds the TypeScript that the site, the book, and the tests share, such as the visitor copy, the stories, the book facts, and the worker. `source/errors` holds one error class for each failure, and `source/props` holds the enums that name the choices of the components

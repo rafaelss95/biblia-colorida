@@ -5,13 +5,14 @@ The repository holds the whole book: the hand-made pages of the stories, the rou
 ## Sources
 
 - `book/art` holds every page as line art and as a colored version, in SVG, as the import step and the drawing step write them
+- `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
 - `book/drawing/import` traces a hand-made page into the line art and the colored version
 - `book/drawing/kit` holds the drawing primitives: the paths, the shapes, the colors, and the writer that renders a drawing twice, as line art and as a colored version
 - `book/drawing/pages.ts` lists the pages the drawing step writes: the bonus pages and the portrait of Lili
 - `book/drawing/parts` holds the parts those pages share, such as Lili, the dove, and the stars
 - `book/drawing/scenes` holds one file for each of those pages
+- `book/originals/colored-pages` holds the colored page of each story, the hand-made page painted with flat colors and every line where it was, named after the story
 - `book/originals/pages` holds the hand-made page of each story, as the A4 PNG it came in, named after the story
-- `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
 
 `book/art`, `book/delivered`, `book/drawing/parts`, `book/drawing/scenes`, and `book/originals` are encrypted, like the game drawings in `src/assets/game`, so they open only after `git-crypt unlock`. [Deploy](deploy.md#secret-files) explains the key.
 
@@ -33,7 +34,13 @@ Lili is a little sheep with a pink bow, drawn by `book/drawing/parts/lili.ts` wi
 
 Each story comes from a hand-made A4 page in `book/originals/pages`. `pnpm run book:import` finds the drawing between the title and the verse of the page, traces its lines with potrace, and fits it in a drawing of 720 by 900 inside a frame. The frame closes the lines that reach the edge, so the sky and the ground become regions of their own.
 
-The import writes a colored version too. Until the colored pages come, its colors are provisional: the sky and the ground take their colors, a region with two eyes side by side takes the color of skin, and the other regions take colors in turn. The game numbers each color, and a white region stays out of the numbers.
+The import writes a colored version too, and the colored page of the story in `book/originals/colored-pages` sets its colors. The import scales the colored page to the hand-made page, so its size may differ. Each region takes the main color that the colored page gives it away from the lines.
+
+A region that the colored page paints with more than one color keeps each of them, such as a sky over the ground with no line between them. A thin feature that the colored page paints inside a region, such as the rays of a light, keeps its color too.
+
+A story without a colored page gets provisional colors: the sky and the ground take their colors, a region with two eyes side by side takes the color of skin, and the other regions take colors in turn.
+
+The game numbers each color, with one color for each name of the legend, and a white region stays out of the numbers.
 
 `pnpm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel, so a change to the import shows every page it moves.
 
