@@ -296,8 +296,8 @@ test('a reloaded drawing shows only steady controls until the card is measured',
 
 test('the finished picture shows the last painted part in its color', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto(`${GAME_PATH}#house-on-rock`);
-  await expect(page.getByRole('heading', { name: drawingTitle('house-on-rock') })).toBeVisible();
+  await page.goto(`${GAME_PATH}#jesus-baptism`);
+  await expect(page.getByRole('heading', { name: drawingTitle('jesus-baptism') })).toBeVisible();
   const last = await paintWholeDrawing(page);
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
@@ -309,8 +309,8 @@ test('the finished picture shows the last painted part in its color', async ({ p
 });
 
 test('a finished drawing reopens with the last color selected', async ({ page }) => {
-  await page.goto(`${GAME_PATH}#house-on-rock`);
-  await expect(page.getByRole('heading', { name: drawingTitle('house-on-rock') })).toBeVisible();
+  await page.goto(`${GAME_PATH}#jesus-baptism`);
+  await expect(page.getByRole('heading', { name: drawingTitle('jesus-baptism') })).toBeVisible();
   await paintWholeDrawing(page);
   await expect(page.getByRole('dialog', { name: copy.text.gameDoneTitle })).toBeVisible();
   await page.reload();

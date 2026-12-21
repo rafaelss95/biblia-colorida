@@ -16,9 +16,9 @@ export enum BookPage {
 
 export enum PageImage {
   CREATION_COLOR = 'creation-color',
+  JONAH_FISH = 'jonah-fish',
   LOST_SHEEP_COLOR = 'lost-sheep-color',
   NOAHS_ARK_COLOR = 'noahs-ark-color',
-  WOLF_AND_LAMB = 'wolf-and-lamb',
 }
 
 export enum StoryPicture {
@@ -30,7 +30,7 @@ export const OFFER_DRAWING = 'lost-sheep';
 export const coverPages = {
   center: PageImage.NOAHS_ARK_COLOR,
   left: PageImage.CREATION_COLOR,
-  right: PageImage.WOLF_AND_LAMB,
+  right: PageImage.JONAH_FISH,
 } as const satisfies CoverPages;
 export const samplePages = [
   { image: SamplePage.NOAHS_ARK, title: storyCopy.text.noahsArkTitle },

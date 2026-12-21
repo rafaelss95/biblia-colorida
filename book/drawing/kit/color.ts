@@ -2,7 +2,6 @@ import { Version } from '#drawing/kit/version';
 
 export enum Color {
   BLUE = '#3d8fd6',
-  BLUE_LIGHT = '#7cb9ea',
   BLUE_SHADE = '#2a6aa8',
   BRICK = '#c2563f',
   BRICK_SHADE = '#9c3f2c',
@@ -17,12 +16,10 @@ export enum Color {
   GOLD_LIGHT = '#fde27a',
   GOLD_SHADE = '#df9d0b',
   GRAY = '#aab4c0',
-  GRAY_DARK = '#7f8a96',
   GRAY_SHADE = '#e4e9ef',
   GREEN = '#36a13c',
   GREEN_LIGHT = '#5cc05a',
   GREEN_SHADE = '#22792b',
-  ICE = '#cfe7f7',
   ICING_SHADE = '#e9eef4',
   NIGHT = '#2c3e6b',
   NIGHT_SHADE = '#22305a',
