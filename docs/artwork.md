@@ -39,7 +39,7 @@ The import writes a colored version too. Until the colored pages come, its color
 
 ## Commands
 
-- `pnpm run book` runs the drawing step, the free sheet, the build step, and the class kit step in order
+- `pnpm run book` runs the import step, the drawing step, the free sheet, the build step, and the class kit step in order
 - `pnpm run book:draw` writes the bonus pages and the portrait of Lili into `book/art` in a few seconds
 - `pnpm run book:import` imports the hand-made pages into `book/art` in under a minute, and needs `potrace`
 - `pnpm run book:build` writes the PDFs, the game files, and the site images to `book/out` in about a minute

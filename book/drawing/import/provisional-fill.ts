@@ -92,17 +92,17 @@ function regionColor({ component, frame, grid, index, labels }: RegionContext): 
   if (isOutside || component.area < frameArea * SMALL_SHARE) {
     return null;
   }
-  const background = backgroundColor(component, frame, frameArea);
-  if (background != null) {
-    return background;
-  }
   const isFaceSized =
     component.area > frameArea * FACE_SMALLEST_SHARE &&
     component.area < frameArea * FACE_LARGEST_SHARE;
-  if (isFaceSized && isFaceRegion(labels, grid, component)) {
+  if (isFaceSized && !touchesFrame(component, frame) && isFaceRegion(labels, grid, component)) {
     return faceColor;
   }
-  return shapeColors[(index * COLOR_STRIDE) % shapeColors.length] ?? null;
+  return (
+    backgroundColor(component, frame, frameArea) ??
+    shapeColors[(index * COLOR_STRIDE) % shapeColors.length] ??
+    null
+  );
 }
 
 function backgroundColor(
@@ -122,6 +122,15 @@ function backgroundColor(
     return isUpper ? skyColor : groundColor;
   }
   return null;
+}
+
+function touchesFrame(component: ComponentStatistics, frame: FillFrame): boolean {
+  return (
+    component.topRow <= frame.top + EDGE_TOLERANCE_IN_PIXELS ||
+    component.bottomRow >= frame.bottom - EDGE_TOLERANCE_IN_PIXELS ||
+    component.leftColumn <= frame.left + EDGE_TOLERANCE_IN_PIXELS ||
+    component.rightColumn >= frame.right - EDGE_TOLERANCE_IN_PIXELS
+  );
 }
 
 type FillFrame = { bottom: number; left: number; right: number; top: number };

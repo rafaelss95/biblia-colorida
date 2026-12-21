@@ -52,7 +52,7 @@
   },
   "private": true,
   "scripts": {
-    "book": "pnpm run book:draw && pnpm run book:free-sample && pnpm run book:build && pnpm run book:kit",
+    "book": "pnpm run book:import && pnpm run book:draw && pnpm run book:free-sample && pnpm run book:build && pnpm run book:kit",
     "book:build": "tsx book/build/build-book.ts",
     "book:compare": "tsx book/drawing/compare-art.ts",
     "book:draw": "tsx book/drawing/draw-book.ts",
