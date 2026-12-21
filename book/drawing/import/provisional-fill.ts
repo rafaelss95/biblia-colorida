@@ -1,27 +1,18 @@
-import sharp from 'sharp';
-import type { ComponentStatistics, GridSize } from '#build/connected-components';
+import type { ComponentStatistics } from '#build/connected-components';
 import type { RgbColor } from '#build/rgb-color';
-import type { ArtPlacement } from '#drawing/import/art-placement';
-import { labelComponents } from '#build/connected-components';
+import type { FillFrame, FillRegions } from '#drawing/import/fill-regions';
 import { parseHexColor } from '#build/rgb-color';
-import { artSize } from '#drawing/import/art-placement';
 import { isFaceRegion } from '#drawing/import/face-regions';
+import { isInsideFrame } from '#drawing/import/fill-regions';
 
-const ALPHA_CHANNEL_INDEX = 3;
-const BLUE_CHANNEL_INDEX = 2;
 const BACKGROUND_SHARE = 0.04;
-const CHANNEL_MAXIMUM = 255;
 const COLOR_STRIDE = 7;
 const EDGE_TOLERANCE_IN_PIXELS = 12;
-const FILL_SCALE = 2;
-const HALF = 0.5;
-const INK_THRESHOLD = 170;
-const RGBA_CHANNEL_COUNT = 4;
-const SIDE_COUNT = 2;
-const SMALL_SHARE = 0.0004;
-const SVG_DENSITY = 144;
 const FACE_LARGEST_SHARE = 0.06;
 const FACE_SMALLEST_SHARE = 0.002;
+const HALF = 0.5;
+const SIDE_COUNT = 2;
+const SMALL_SHARE = 0.0004;
 const faceColor = parseHexColor('#f6cfaa');
 const groundColor = parseHexColor('#5cc05a');
 const skyColor = parseHexColor('#a9d3ee');
@@ -39,57 +30,22 @@ const shapeColors = [
   '#8e5cc9',
 ].map((hex) => parseHexColor(hex));
 
-export async function provisionalFill(lineArt: string, placement: ArtPlacement): Promise<Buffer> {
-  const width = artSize().width * FILL_SCALE;
-  const height = artSize().height * FILL_SCALE;
-  const { data } = await sharp(Buffer.from(lineArt), { density: SVG_DENSITY })
-    .resize(width, height, { fit: 'fill' })
-    .flatten({ background: 'white' })
-    .grayscale()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const open = Uint8Array.from(data, (level) => (level < INK_THRESHOLD ? 0 : 1));
-  const { components, labels } = labelComponents(open, width, height);
-  const frame = fillFrame(placement);
+export function provisionalColors(regions: FillRegions): ReadonlyMap<number, RgbColor> {
   const colors = new Map<number, RgbColor>();
-  const grid = { height, width };
-  for (const [index, component] of components.entries()) {
-    const color = regionColor({ component, frame, grid, index, labels });
+  for (const [index, component] of regions.components.entries()) {
+    const color = regionColor({ component, index, regions });
     if (color == null) {
       continue;
     }
     colors.set(component.label, color);
   }
-  const fill = Buffer.alloc(width * height * RGBA_CHANNEL_COUNT);
-  for (const [pixel, label] of labels.entries()) {
-    const color = colors.get(label);
-    if (color == null) {
-      continue;
-    }
-    const offset = pixel * RGBA_CHANNEL_COUNT;
-    fill[offset] = color.red;
-    fill[offset + 1] = color.green;
-    fill[offset + BLUE_CHANNEL_INDEX] = color.blue;
-    fill[offset + ALPHA_CHANNEL_INDEX] = CHANNEL_MAXIMUM;
-  }
-  return sharp(fill, { raw: { channels: RGBA_CHANNEL_COUNT, height, width } })
-    .png()
-    .toBuffer();
+  return colors;
 }
 
-function fillFrame({ height, left, top, width }: ArtPlacement): FillFrame {
-  return {
-    bottom: (top + height) * FILL_SCALE,
-    left: left * FILL_SCALE,
-    right: (left + width) * FILL_SCALE,
-    top: top * FILL_SCALE,
-  };
-}
-
-function regionColor({ component, frame, grid, index, labels }: RegionContext): RgbColor | null {
+function regionColor({ component, index, regions }: RegionContext): RgbColor | null {
+  const { frame, grid, labels } = regions;
   const frameArea = (frame.right - frame.left) * (frame.bottom - frame.top);
-  const isOutside = component.leftColumn < frame.left || component.rightColumn > frame.right;
-  if (isOutside || component.area < frameArea * SMALL_SHARE) {
+  if (!isInsideFrame(component, frame) || component.area < frameArea * SMALL_SHARE) {
     return null;
   }
   const isFaceSized =
@@ -133,12 +89,4 @@ function touchesFrame(component: ComponentStatistics, frame: FillFrame): boolean
   );
 }
 
-type FillFrame = { bottom: number; left: number; right: number; top: number };
-
-type RegionContext = {
-  component: ComponentStatistics;
-  frame: FillFrame;
-  grid: GridSize;
-  index: number;
-  labels: Int32Array;
-};
+type RegionContext = { component: ComponentStatistics; index: number; regions: FillRegions };
