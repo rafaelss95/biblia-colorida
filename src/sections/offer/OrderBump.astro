@@ -1,0 +1,65 @@
+---
+import TextWithIcon from '#components/TextWithIcon.astro';
+import UsersIcon from '#components/icons/UsersIcon.astro';
+import { bumpPrice, copy } from '#source/copy';
+import { classKitPriceText } from '#source/price-texts';
+---
+<div class="hover-group order-bump" data-part="order-bump">
+  <p class="order-bump-label">{copy.text.bumpLabel}</p>
+  <div class="order-bump-line">
+    <p class="order-bump-title">
+      <TextWithIcon icon={UsersIcon}>{copy.text.bumpTitle}</TextWithIcon>
+    </p>
+    <p class="order-bump-price">{bumpPrice(classKitPriceText)}</p>
+  </div>
+  <p class="order-bump-text">{copy.text.bumpText}</p>
+</div>
+<style>
+  .order-bump {
+    --hover-icon-color: var(--pine-ink);
+    --text-with-icon-gap: var(--space-8);
+    background-color: var(--bump-background);
+    border: 0.0625rem dashed var(--bump-line);
+    border-radius: var(--radius-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-12) var(--space-16);
+  }
+
+  .order-bump-label {
+    color: var(--gold-ink);
+    font-size: var(--font-size-12);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+  }
+
+  .order-bump-line {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-12);
+    justify-content: space-between;
+  }
+
+  .order-bump-price {
+    color: var(--price-ink);
+    font-family: var(--font-festive);
+    font-size: var(--font-size-20);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .order-bump-text {
+    color: var(--text-soft);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .order-bump-title {
+    display: flex;
+    font-size: var(--font-size-16);
+    font-weight: 700;
+  }
+</style>

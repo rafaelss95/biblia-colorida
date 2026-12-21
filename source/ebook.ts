@@ -1,13 +1,12 @@
-import { copy } from '#source/copy';
+import { copy, storyCopy } from '#source/copy';
 
 export enum SamplePage {
-  CRISPIM = 'crispim',
-  GINGERBREAD_HOUSE = 'gingerbread-house',
-  SLEIGH = 'sleigh',
+  DAVID_GOLIATH = 'david-goliath',
+  JESUS_BIRTH = 'jesus-birth',
+  NOAHS_ARK = 'noahs-ark',
 }
 
 export enum BookPage {
-  ADVENT = 'advent',
   CERTIFICATE = 'certificate',
   COLOR_IDEAS = 'color-ideas',
   COVER = 'cover',
@@ -16,21 +15,22 @@ export enum BookPage {
 }
 
 export enum PageImage {
-  REINDEER_FOREST_LINE = 'reindeer-forest',
-  SNOWMAN_FAMILY_COLOR = 'snowman-family-color',
-  WORKSHOP_COLOR = 'workshop-color',
+  CREATION_COLOR = 'creation-color',
+  LOST_SHEEP_COLOR = 'lost-sheep-color',
+  NOAHS_ARK_COLOR = 'noahs-ark-color',
+  WOLF_AND_LAMB = 'wolf-and-lamb',
 }
 
-export const OFFER_DRAWING = 'fireplace';
+export const OFFER_DRAWING = 'lost-sheep';
 export const coverPages = {
-  center: PageImage.WORKSHOP_COLOR,
-  left: PageImage.SNOWMAN_FAMILY_COLOR,
-  right: PageImage.REINDEER_FOREST_LINE,
+  center: PageImage.NOAHS_ARK_COLOR,
+  left: PageImage.CREATION_COLOR,
+  right: PageImage.WOLF_AND_LAMB,
 } as const satisfies CoverPages;
 export const samplePages = [
-  { image: SamplePage.CRISPIM, title: copy.text.drawingCrispim },
-  { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
-  { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
+  { image: SamplePage.NOAHS_ARK, title: storyCopy.text.noahsArkTitle },
+  { image: SamplePage.JESUS_BIRTH, title: storyCopy.text.jesusBirthTitle },
+  { image: SamplePage.DAVID_GOLIATH, title: storyCopy.text.davidGoliathTitle },
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {

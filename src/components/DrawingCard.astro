@@ -4,6 +4,7 @@ import DrawingArt from '#components/DrawingArt.astro';
 import PaperCard from '#components/PaperCard.astro';
 import type { ImageSizing } from '#source/art-image';
 import { PaperCardElement, paperCardTags } from '#source/paper-card-element';
+import { PageShape } from '#source/props/page-shape';
 import { PaperCardSize } from '#source/props/paper-card-size';
 import { PaperCardSurface } from '#source/props/paper-card-surface';
 
@@ -15,6 +16,7 @@ type Props = {
   imagePart?: string;
   imageSizing?: ImageSizing;
   part?: string;
+  shape?: PageShape;
   size?: PaperCardSize;
 };
 
@@ -26,8 +28,14 @@ const {
   imagePart,
   imageSizing,
   part,
+  shape = PageShape.SAMPLE,
   size = PaperCardSize.REGULAR,
 } = Astro.props;
+const shapeClasses = {
+  [PageShape.PAGE]: 'drawing-card-art-page',
+  [PageShape.SAMPLE]: null,
+  [PageShape.SHEET]: 'drawing-card-art-sheet',
+} satisfies Record<PageShape, string | null>;
 const art = { colorImage, image, imagePart, imageSizing };
 const hasDetails = Astro.slots.has('details');
 const { block: ArtTag } = paperCardTags(element);
@@ -39,7 +47,7 @@ const { block: ArtTag } = paperCardTags(element);
   size={size}
   surface={PaperCardSurface.FULL_BLEED}
 >
-  <ArtTag class="drawing-card-art">
+  <ArtTag class:list={['drawing-card-art', shapeClasses[shape]]}>
     <DrawingArt {...art} />
     <slot />
   </ArtTag>
@@ -47,8 +55,19 @@ const { block: ArtTag } = paperCardTags(element);
 </PaperCard>
 <style>
   .drawing-card-art {
-    aspect-ratio: 4 / 5;
     display: block;
     position: relative;
+  }
+
+  .drawing-card-art-page {
+    aspect-ratio: 3 / 4;
+  }
+
+  .drawing-card-art-sheet {
+    aspect-ratio: 210 / 297;
+  }
+
+  .drawing-card-art:not(.drawing-card-art-page, .drawing-card-art-sheet) {
+    aspect-ratio: 4 / 5;
   }
 </style>

@@ -3,34 +3,44 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BookAssets } from '#build/book-assets';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
-import type { BookPageDocument } from '#build/site-images';
+import type { BookPageDocument, SamplePageDocument } from '#build/site-images';
+import { colorVariant } from '#build/book-assets';
 import {
   bookDocument,
   bookPageDocument,
   numberedBookDocument,
   numberedPageDocument,
 } from '#build/book-document';
-import { coverSheet, ideasSheets, offerDrawingSheet } from '#build/book-sheets';
+import { coverSheet, ideasSheets, offerDrawingSheet, storyPageHtml } from '#build/book-sheets';
 import { analyzeDrawing } from '#build/drawing-analysis';
 import { writeGameFiles } from '#build/game-files';
 import { printDocuments } from '#build/pdf-printer';
 import { writeSolvedImage, writeThumbnails } from '#build/print-images';
-import { adventSheet, certificateSheet } from '#build/shared-sheets';
-import { PageFit, writeBookPageImages, writeSiteImages } from '#build/site-images';
+import { certificateSheet } from '#build/shared-sheets';
+import {
+  PageFit,
+  writeBookPageImages,
+  writeCharacterImage,
+  writeSamplePageImages,
+  writeSiteImages,
+} from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
 import { DeliveredProduct, saveDeliveredDigests } from '#source/delivered-files';
-import { BookPage } from '#source/ebook';
+import { BookPage, samplePages } from '#source/ebook';
+import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { NUMBERED_BOOK_FILE, gameDrawings } from '#source/game-drawings';
+import { stories } from '#source/stories';
 
 const MILLISECONDS_IN_SECOND = 1000;
 const bookFolder = join(import.meta.dirname, '..');
 const repositoryFolder = join(bookFolder, '..');
 const artFolder = join(bookFolder, 'art');
 const outputFolder = join(bookFolder, 'out');
+const charactersFolder = join(outputFolder, 'site', 'characters');
 const gameFolder = join(outputFolder, 'game');
 const pagesFolder = join(outputFolder, 'site', 'pages');
 const samplesFolder = join(outputFolder, 'site', 'samples');
-const siteFolders = [gameFolder, pagesFolder, samplesFolder] as const;
+const siteFolders = [charactersFolder, gameFolder, pagesFolder, samplesFolder] as const;
 const segmentationFrame = { height: 900, width: 720 } as const;
 
 async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, DrawingAnalysis>> {
@@ -55,17 +65,16 @@ async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, 
 
 async function buildBook(): Promise<void> {
   const startedAt = performance.now();
-  const workFolder = mkdtempSync(join(tmpdir(), 'natal-colorido-book-'));
+  const workFolder = mkdtempSync(join(tmpdir(), 'biblia-colorida-book-'));
   const assets = {
     artFolder,
     solvedFolder: join(workFolder, 'solved'),
     thumbnailFolder: join(workFolder, 'thumbnails'),
   };
-  const folders = [gameFolder, pagesFolder, samplesFolder, assets.solvedFolder];
   for (const folder of siteFolders) {
     rmSync(folder, { force: true, recursive: true });
   }
-  for (const folder of [folders, [assets.thumbnailFolder]].flat()) {
+  for (const folder of [siteFolders, [assets.solvedFolder, assets.thumbnailFolder]].flat()) {
     mkdirSync(folder, { recursive: true });
   }
   try {
@@ -73,7 +82,9 @@ async function buildBook(): Promise<void> {
     logStep('game files', startedAt);
     await printBooks(assets, [...analyses.values()], workFolder);
     logStep('books', startedAt);
-    await writeSiteImages(artFolder, pagesFolder, samplesFolder);
+    await writeSiteImages(artFolder, pagesFolder);
+    await writeCharacterImage(join(artFolder, 'lili-color.svg'), join(charactersFolder, 'lili.webp'));
+    await writeSamplePageImages(samplePageDocuments(), samplesFolder, workFolder);
     await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
@@ -88,7 +99,6 @@ function bookPages(
   analyses: ReadonlyArray<DrawingAnalysis>,
 ): ReadonlyArray<BookPageDocument> {
   return [
-    { fit: PageFit.FRAMED, html: bookPageDocument(adventSheet(assets)), page: BookPage.ADVENT },
     {
       fit: PageFit.FRAMED,
       html: bookPageDocument(certificateSheet(assets)),
@@ -112,6 +122,7 @@ function bookPages(
 function installSiteFiles(): void {
   const assetsFolder = join(repositoryFolder, 'src', 'assets');
   for (const [folder, name] of [
+    [charactersFolder, 'characters'],
     [gameFolder, 'game'],
     [pagesFolder, 'pages'],
     [samplesFolder, 'samples'],
@@ -137,8 +148,8 @@ async function printBooks(
     [
       {
         html: bookDocument(assets),
-        name: 'natal-colorido',
-        pdfPath: join(outputFolder, 'natal-colorido.pdf'),
+        name: 'biblia-colorida',
+        pdfPath: join(outputFolder, 'biblia-colorida.pdf'),
       },
       {
         html: numberedBookDocument(assets, analyses),
@@ -148,6 +159,24 @@ async function printBooks(
     ],
     workFolder,
   );
+}
+
+function samplePageDocuments(): ReadonlyArray<SamplePageDocument> {
+  const documents: SamplePageDocument[] = [];
+  for (const { image } of samplePages) {
+    const index = stories.findIndex(({ id }) => id === image);
+    const story = stories[index];
+    if (story == null) {
+      throw new MissingDrawingError(image);
+    }
+    for (const variant of [image, colorVariant(image)]) {
+      const html = bookPageDocument(
+        `<section class="sheet story-page">${storyPageHtml({ artFolder }, { number: index + 1, story, variant })}</section>`,
+      );
+      documents.push({ html, name: variant });
+    }
+  }
+  return documents;
 }
 
 await buildBook();

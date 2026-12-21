@@ -1,1 +1,1 @@
-export const freeSample = { drawing: 'crispim', path: '/crispim.pdf' } as const;
+export const freeSample = { drawing: 'noahs-ark', path: '/arca-de-noe.pdf' } as const;

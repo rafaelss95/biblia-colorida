@@ -1,6 +1,5 @@
 import type { BookAssets } from '#build/book-assets';
 import { artUrl, colorVariant, thumbnailUrl } from '#build/book-assets';
-import { castMembers, portraitPlacement } from '#build/cast';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 import { levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
@@ -11,16 +10,6 @@ import { gameDrawings } from '#source/game-drawings';
 import { PrintedSource } from '#source/printed-link';
 import { starPath } from '#source/star-path';
 
-const ADVENT_CELL_HEIGHT_IN_PIXELS = 118;
-const ADVENT_COLUMN_COUNT = 4;
-const ADVENT_DAY_COUNT = 24;
-const ADVENT_GAP_IN_PIXELS = 12;
-const ADVENT_GRID_LEFT_IN_PIXELS = 64;
-const ADVENT_GRID_SIDE_COUNT = 2;
-const ADVENT_GRID_TOP_IN_PIXELS = 200;
-const ADVENT_NUMBER_BASELINE_IN_PIXELS = 7;
-const ADVENT_NUMBER_INSET_IN_PIXELS = 26;
-const BONUS_PAGE_WIDTH_IN_PIXELS = 720;
 const COVER_STAR_INNER_RATIO = 0.42;
 const INDEX_PAGE_DRAWING_COUNT = 24;
 const BONUS_VIEW_BOX = '0 0 720 1018';
@@ -101,85 +90,18 @@ const ownerTexts = [
     text: bookCopy.text.bookOwnerAge,
   },
 ] as const;
-const adventTexts = [
-  {
-    className: 'overlay-title',
-    column: 360,
-    isCentered: true,
-    row: 118,
-    text: bookCopy.text.bookAdventTitle,
-  },
-  {
-    className: 'overlay-subtitle',
-    column: 360,
-    isCentered: true,
-    row: 166,
-    text: bookCopy.text.bookAdventSubtitle,
-  },
-] as const;
-
-export function adventSheet(assets: BookAssets): string {
-  const cellWidth =
-    (BONUS_PAGE_WIDTH_IN_PIXELS -
-      ADVENT_GRID_LEFT_IN_PIXELS * ADVENT_GRID_SIDE_COUNT -
-      ADVENT_GAP_IN_PIXELS * (ADVENT_COLUMN_COUNT - 1)) /
-    ADVENT_COLUMN_COUNT;
-  const days: string[] = [];
-  for (let index = 0; index < ADVENT_DAY_COUNT; index += 1) {
-    const column = index % ADVENT_COLUMN_COUNT;
-    const row = Math.trunc(index / ADVENT_COLUMN_COUNT);
-    const left =
-      ADVENT_GRID_LEFT_IN_PIXELS +
-      column * (cellWidth + ADVENT_GAP_IN_PIXELS) +
-      ADVENT_NUMBER_INSET_IN_PIXELS;
-    const top =
-      ADVENT_GRID_TOP_IN_PIXELS +
-      row * (ADVENT_CELL_HEIGHT_IN_PIXELS + ADVENT_GAP_IN_PIXELS) +
-      ADVENT_NUMBER_INSET_IN_PIXELS;
-    days.push(
-      overlayText({
-        className: 'overlay-day',
-        column: left.toFixed(1),
-        isCentered: true,
-        row: (top + ADVENT_NUMBER_BASELINE_IN_PIXELS).toFixed(1),
-        text: String(index + 1),
-      }),
-    );
-  }
-  return bonusSheet(
-    artUrl(assets, 'bonus-advent'),
-    [adventTexts.map((text) => overlayText(text)), days].flat(),
-  );
-}
-
-export function castSheet(assets: BookAssets): string {
-  const members = castMembers.map(
-    ({ drawingId, name, role }) =>
-      `<div class="cast-member">${castPortraitHtml(assets, drawingId)}<p class="cast-name">${escapeHtml(name)}</p><p class="cast-role">${escapeHtml(role)}</p></div>`,
-  );
-  const bookCastTitleHtml = escapeHtml(bookCopy.text.bookCastTitle);
-  const bookCastIntroHtml = escapeHtml(bookCopy.text.bookCastIntro);
-  return `<section class="sheet text-sheet"><h2 class="page-heading">${bookCastTitleHtml}</h2><p class="intro-small">${bookCastIntroHtml}</p><div class="cast-grid">${members.join('')}</div></section>`;
-}
-
-export function castPortraitHtml(assets: Pick<BookAssets, 'artFolder'>, drawingId: string): string {
-  return `<div class="cast-portrait" data-portrait="${drawingId}"><img alt="" src="${artUrl(assets, colorVariant(drawingId))}"></div>`;
-}
-
-export function castStyles(): string {
-  return castMembers
-    .map((member) => {
-      const { left, top, width } = portraitPlacement(member);
-      return `.cast-portrait[data-portrait="${member.drawingId}"] img { left: ${left}; top: ${top}; width: ${width}; }`;
-    })
-    .join('\n');
-}
 
 export function certificateSheet(assets: BookAssets): string {
   return bonusSheet(
     artUrl(assets, 'bonus-certificate'),
     certificateTexts.map((text) => overlayText(text)),
   );
+}
+
+export function liliSheet(assets: BookAssets): string {
+  const bookLiliTitleHtml = escapeHtml(bookCopy.text.bookLiliTitle);
+  const bookLiliTextHtml = escapeHtml(bookCopy.text.bookLiliText);
+  return `<section class="sheet text-sheet lili-sheet"><h2 class="page-heading center">${bookLiliTitleHtml}</h2><img alt="" class="lili-art" src="${artUrl(assets, 'lili')}"><p class="intro center">${bookLiliTextHtml}</p></section>`;
 }
 
 export function closingSheet(assets: BookAssets): string {
@@ -192,7 +114,7 @@ export function closingSheet(assets: BookAssets): string {
     source: PrintedSource.BOOK,
     text: bookCopy.text.bookClosingInviteText,
   });
-  return `<section class="sheet text-sheet closing"><img alt="" class="closing-art" src="${artUrl(assets, colorVariant('tree-friends'))}"><h2 class="page-heading center">${bookClosingTitleHtml}</h2><p class="intro center">${bookClosingTextHtml}</p><p class="help center">${bookClosingHelpHtml}</p>${invite}<p class="closing-brand">${bookNameHtml}</p></section>`;
+  return `<section class="sheet text-sheet closing"><img alt="" class="closing-art" src="${artUrl(assets, colorVariant('jesus-children'))}"><h2 class="page-heading center">${bookClosingTitleHtml}</h2><p class="intro center">${bookClosingTextHtml}</p><p class="help center">${bookClosingHelpHtml}</p>${invite}<p class="closing-brand">${bookNameHtml}</p></section>`;
 }
 
 export function coverStarsSvg(stars: ReadonlyArray<CoverStar>): string {

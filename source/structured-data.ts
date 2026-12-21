@@ -1,19 +1,17 @@
-import { copy } from '#source/copy';
-import { offerLastDayText, PricePhase, pricePhaseOn } from '#source/offer-calendar';
-import { priceInCentsDuring } from '#source/prices';
+import { ageRangesInYears } from '#source/age-ranges';
+import { copy, metaDescription } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;
 const PRICE_DECIMAL_PLACES_COUNT = 2;
 
-export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): string {
-  const phase = pricePhaseOn(now);
-  const isOffer = phase !== PricePhase.REGULAR;
-  const priceInCents = priceInCentsDuring(phase);
+export function productStructuredData({ imageUrl, pageUrl }: ProductPage): string {
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     brand: { '@type': 'Brand', name: copy.text.ebookTitle },
-    description: copy.text.metaDescription,
+    description: metaDescription(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
     image: imageUrl,
     name: copy.text.ebookTitle,
     offers: {
@@ -22,20 +20,16 @@ export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): 
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'BR',
-        merchantReturnDays: 7,
+        merchantReturnDays: ebook.guaranteeInDays,
         returnFees: 'https://schema.org/FreeReturn',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
       },
-      price: (priceInCents / CENTS_PER_REAL_COUNT).toFixed(PRICE_DECIMAL_PLACES_COUNT),
+      price: (prices.bookInCents / CENTS_PER_REAL_COUNT).toFixed(PRICE_DECIMAL_PLACES_COUNT),
       priceCurrency: 'BRL',
-      priceValidUntil: isOffer ? offerLastDayText(now) : null,
       url: pageUrl,
     },
   };
-  return JSON.stringify(product, (_key, value: unknown) => value ?? undefined).replaceAll(
-    '<',
-    String.raw`<`,
-  );
+  return JSON.stringify(product).replaceAll('<', String.raw`<`);
 }
 
-type ProductPage = { imageUrl: string; now: Date; pageUrl: string };
+type ProductPage = { imageUrl: string; pageUrl: string };

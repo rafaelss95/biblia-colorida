@@ -1,28 +1,28 @@
-import type { OverlayOptions, Sharp } from 'sharp';
+import type { Sharp } from 'sharp';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import type { RasterImage } from '#build/raster-image';
 import type { BookPage } from '#source/ebook';
-import { colorVariant } from '#build/book-assets';
 import { rasterSharp } from '#build/image-files';
 import { captureImages } from '#build/pdf-printer';
 import { renderSvgAtWidth } from '#build/svg-raster';
 import { watermarkSvg } from '#build/watermark';
-import { PageImage, samplePages } from '#source/ebook';
+import { PageImage } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;
 const GALLERY_MARGIN_IN_PIXELS = 51;
 const RGB_CHANNEL_COUNT = 3;
-const SAMPLE_FRAME_MARGIN_IN_PIXELS = 24;
-const SAMPLE_FRAME_RADIUS_IN_PIXELS = 16;
-const SAMPLE_FRAME_STROKE_IN_PIXELS = 2;
+const CHARACTER_DENSITY = 300;
+const CHARACTER_HEIGHT_IN_PIXELS = 320;
 const SITE_WEBP_QUALITY = 70;
 const TRIM_THRESHOLD = 12;
 const a4Viewport = { height: 1123, width: 794 } as const;
-const FRAME_INK = '#1b1b1b';
+const BACKGROUND_PATTERN = /<rect width="\d+" height="\d+" fill="#[0-9a-f]+"\/>/u;
+const PREVIEW_SIZE_PATTERN = /width="\d+" height="\d+" viewBox="0 0 (?<width>\d+) (?<height>\d+)"/u;
 const galleryFrame = { height: 1024, width: 768 } as const;
 const pageFrame = { height: 500, width: 400 } as const;
-const sampleFrame = { height: 800, width: 640 } as const;
+const sampleFrame = { height: 905, width: 640 } as const;
 const WHITE_BACKGROUND = 'white';
 
 export enum PageFit {
@@ -30,32 +30,48 @@ export enum PageFit {
   FRAMED = 'framed',
 }
 
-export async function writeSiteImages(
-  artFolder: string,
-  pagesFolder: string,
-  samplesFolder: string,
-): Promise<void> {
+export async function writeSiteImages(artFolder: string, pagesFolder: string): Promise<void> {
   for (const variant of Object.values(PageImage)) {
     const image = await renderCover(join(artFolder, `${variant}.svg`), pageFrame);
     await rasterSharp(image)
       .webp({ quality: SITE_WEBP_QUALITY })
       .toFile(join(pagesFolder, `${variant}.webp`));
   }
-  const sampleVariants = samplePages.flatMap(({ image }) => [image, colorVariant(image)]);
+}
+
+export async function writeCharacterImage(svgPath: string, outputPath: string): Promise<void> {
+  const svg = readFileSync(svgPath, 'utf8')
+    .replace(BACKGROUND_PATTERN, '')
+    .replace(PREVIEW_SIZE_PATTERN, 'width="$<width>" height="$<height>" viewBox="0 0 $<width> $<height>"');
+  const trimmed = await sharp(Buffer.from(svg), { density: CHARACTER_DENSITY }).trim().toBuffer();
+  await sharp(trimmed)
+    .resize({ height: CHARACTER_HEIGHT_IN_PIXELS })
+    .webp({ quality: SITE_WEBP_QUALITY })
+    .toFile(outputPath);
+}
+
+export async function writeSamplePageImages(
+  pages: ReadonlyArray<SamplePageDocument>,
+  samplesFolder: string,
+  workFolder: string,
+): Promise<void> {
+  await captureImages(
+    pages.map(({ html, name }) => ({
+      html,
+      name: `sample-${name}`,
+      pixelRatio: 1,
+      pngPath: join(workFolder, `sample-${name}.png`),
+      viewport: a4Viewport,
+    })),
+    workFolder,
+  );
   const watermark = Buffer.from(watermarkSvg(sampleFrame));
-  for (const variant of sampleVariants) {
-    const layers = await framedSampleLayers(join(artFolder, `${variant}.svg`));
-    await sharp({
-      create: {
-        background: WHITE_BACKGROUND,
-        channels: RGB_CHANNEL_COUNT,
-        height: sampleFrame.height,
-        width: sampleFrame.width,
-      },
-    })
-      .composite([...layers, { input: watermark }])
+  for (const { name } of pages) {
+    await sharp(join(workFolder, `sample-${name}.png`))
+      .resize(sampleFrame.width, sampleFrame.height, { fit: 'fill' })
+      .composite([{ input: watermark }])
       .webp({ quality: SITE_WEBP_QUALITY })
-      .toFile(join(samplesFolder, `${variant}.webp`));
+      .toFile(join(samplesFolder, `${name}.webp`));
   }
 }
 
@@ -118,26 +134,6 @@ async function framedPage(input: Buffer | string): Promise<Sharp> {
   });
 }
 
-async function framedSampleLayers(svgPath: string): Promise<ReadonlyArray<OverlayOptions>> {
-  const width = sampleFrame.width - SAMPLE_FRAME_MARGIN_IN_PIXELS * CENTER_DIVISOR;
-  const height = Math.round((width * sampleFrame.height) / sampleFrame.width);
-  const top = Math.floor((sampleFrame.height - height) / CENTER_DIVISOR);
-  const radius = String(SAMPLE_FRAME_RADIUS_IN_PIXELS);
-  const halfStroke = SAMPLE_FRAME_STROKE_IN_PIXELS / CENTER_DIVISOR;
-  const mask = `<svg height="${String(height)}" width="${String(width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="white" height="${String(height)}" rx="${radius}" width="${String(width)}"/></svg>`;
-  const border = `<svg height="${String(sampleFrame.height)}" width="${String(sampleFrame.width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="${String(height - SAMPLE_FRAME_STROKE_IN_PIXELS)}" rx="${radius}" stroke="${FRAME_INK}" stroke-width="${String(SAMPLE_FRAME_STROKE_IN_PIXELS)}" width="${String(width - SAMPLE_FRAME_STROKE_IN_PIXELS)}" x="${String(SAMPLE_FRAME_MARGIN_IN_PIXELS + halfStroke)}" y="${String(top + halfStroke)}"/></svg>`;
-  const art = await renderCover(svgPath, { height, width });
-  const rounded = await rasterSharp(art)
-    .ensureAlpha()
-    .composite([{ blend: 'dest-in', input: Buffer.from(mask) }])
-    .png()
-    .toBuffer();
-  return [
-    { input: rounded, left: SAMPLE_FRAME_MARGIN_IN_PIXELS, top },
-    { input: Buffer.from(border) },
-  ];
-}
-
 async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterImage> {
   const first = await renderSvgAtWidth(svgPath, frame.width);
   const rendered =
@@ -161,5 +157,7 @@ async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterIm
 }
 
 export type BookPageDocument = { fit: PageFit; html: string; page: BookPage };
+
+export type SamplePageDocument = { html: string; name: string };
 
 type CoverFrame = { height: number; width: number };

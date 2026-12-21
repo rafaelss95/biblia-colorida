@@ -2,35 +2,10 @@ import { transformSync } from 'esbuild';
 
 const readableInlineScripts = {
   enhancement: "document.documentElement.dataset.enhanced = '';",
-  phaseTexts: `for (const span of document.querySelectorAll('[data-phase-text]')) {
-  span.textContent = span.dataset.phaseText;
-}`,
-  pricePhase: `(() => {
-  const DECEMBER_MONTH_NUMBER = 12;
-  const LAST_DAYS_START_DAY_NUMBER = 21;
-  const LAST_DAY_NUMBER = 24;
-  const parts = new Intl.DateTimeFormat('en-US', {
-    day: 'numeric',
-    month: 'numeric',
-    timeZone: 'America/Sao_Paulo',
-  }).formatToParts(new Date());
-  const partNumber = (type) => Number(parts.find((part) => part.type === type)?.value);
-  const dayNumber = partNumber('day');
-  const isDecember = partNumber('month') === DECEMBER_MONTH_NUMBER;
-  let phase = 'offer';
-  if (!isDecember || dayNumber > LAST_DAY_NUMBER) {
-    phase = 'regular';
-  } else if (dayNumber === LAST_DAY_NUMBER) {
-    phase = 'last-day';
-  } else if (dayNumber >= LAST_DAYS_START_DAY_NUMBER) {
-    phase = 'last-days';
-  }
-  document.querySelector('[data-part="store"]').dataset.pricePhase = phase;
-})();`,
   theme: `(() => {
   const savedTheme = (() => {
     try {
-      return localStorage.getItem('natal-colorido:theme');
+      return localStorage.getItem('biblia-colorida:theme');
     } catch {
       return null;
     }
@@ -64,8 +39,6 @@ function compactInlineScripts(
 ): Record<InlineScriptName, string> {
   return {
     enhancement: compactInlineScript(scripts.enhancement),
-    phaseTexts: compactInlineScript(scripts.phaseTexts),
-    pricePhase: compactInlineScript(scripts.pricePhase),
     theme: compactInlineScript(scripts.theme),
   };
 }

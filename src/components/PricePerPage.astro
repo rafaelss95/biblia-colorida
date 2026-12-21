@@ -1,10 +1,7 @@
 ---
-import PhaseText from '#components/PhaseText.astro';
-import { phaseTexts } from '#source/price-texts';
+import { perStoryText } from '#source/price-texts';
 ---
-<span class="price-per-page">
-  <PhaseText texts={phaseTexts.pricePerPage} />
-</span>
+<span class="price-per-page">{perStoryText}</span>
 <style>
   .price-per-page {
     color: var(--pine-ink);

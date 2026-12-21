@@ -7,7 +7,7 @@ const TIME_HIGH_DIGIT_COUNT = 8;
 const VERSION_SEVEN_DIGIT = '7';
 export const sessionReplay: SessionReplay = {
   apiHost: 'https://us.i.posthog.com',
-  projectKey: 'phc_nMGsWto9B4ytp6hiiLKtbrTUgFwqMUsvHtH9WS5q5mgK',
+  projectKey: null,
 };
 
 export function sessionIdentifierAt(timeInMilliseconds: number, randomIdentifier: string): string {

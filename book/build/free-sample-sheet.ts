@@ -1,11 +1,10 @@
-import { artUrl } from '#build/book-assets';
-import { pageFooterHtml } from '#build/book-sheets';
+import { storyPageHtml } from '#build/book-sheets';
 import { htmlDocument, styleSheet } from '#build/html-document';
 import { siteInviteHtml } from '#build/site-invite';
 import { bookCopy } from '#source/copy';
 import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { freeSample } from '#source/free-sample';
-import { gameDrawings } from '#source/game-drawings';
+import { stories } from '#source/stories';
 import { PrintedSource } from '#source/printed-link';
 
 export function freeSampleDocument(artFolder: string): string {
@@ -17,17 +16,16 @@ export function freeSampleDocument(artFolder: string): string {
 }
 
 export function freeSampleSheet(artFolder: string): string {
-  const drawingIndex = gameDrawings.findIndex(({ id }) => id === freeSample.drawing);
-  const drawing = gameDrawings[drawingIndex];
-  if (drawing == null) {
+  const index = stories.findIndex(({ id }) => id === freeSample.drawing);
+  const story = stories[index];
+  if (story == null) {
     throw new MissingDrawingError(freeSample.drawing);
   }
-  const { id, level, title } = drawing;
-  const footer = pageFooterHtml({ level, number: drawingIndex + 1, title });
+  const page = storyPageHtml({ artFolder }, { number: index + 1, story, variant: story.id });
   const invite = siteInviteHtml({
     lead: bookCopy.text.freeSampleInviteLead,
     source: PrintedSource.FREE_SAMPLE,
     text: bookCopy.text.freeSampleInviteText,
   });
-  return `<section class="sheet page coloring-page free-sample-page"><div class="art-frame"><img alt="" src="${artUrl({ artFolder }, id)}"></div>${footer}${invite}</section>`;
+  return `<section class="sheet story-page free-sample-page">${page}${invite}</section>`;
 }

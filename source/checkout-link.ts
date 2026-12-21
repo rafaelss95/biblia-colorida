@@ -1,5 +1,5 @@
-export const CAMPAIGN_STORAGE_KEY = 'natal-colorido:campaign';
-export const CHECKOUT_URL = 'https://pay.kiwify.com.br/ibYDVS3';
+export const CAMPAIGN_STORAGE_KEY = 'biblia-colorida:campaign';
+export const CHECKOUT_URL = 'https://pay.kiwify.com.br/biblia-colorida';
 const SITE_SOURCE_NAME = 'site';
 const SOURCE_PARAMETER_NAME = 'src';
 const campaignParameterNames = [

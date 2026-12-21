@@ -3,7 +3,7 @@ import { savedText, saveText } from '#scripts/browser-storage';
 import { isRecord, jsonValue } from '#source/json-values';
 import { drawingProgressOf } from '#source/paint-progress';
 
-const PROGRESS_STORAGE_KEY = 'natal-colorido:jogo';
+const PROGRESS_STORAGE_KEY = 'biblia-colorida:jogo';
 
 export function loadProgress(): ProgressBook {
   const saved = jsonValue(savedText(PROGRESS_STORAGE_KEY) ?? '{}');

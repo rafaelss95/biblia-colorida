@@ -13,10 +13,12 @@ import { ebook } from '#source/ebook';
 <div class="hero-buy">
   <HeroPrice />
   <div class="hero-buy-actions" data-visible>
-    <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
-      {copy.text.heroSeeDrawings}
-      <ArrowDownIcon />
-    </Button>
+    <span class="hero-buy-see">
+      <Button href="/#paginas" tone={ButtonTone.SECONDARY}>
+        {copy.text.heroSeeDrawings}
+        <ArrowDownIcon />
+      </Button>
+    </span>
     <BuyButton
       effect={BuyButtonEffect.SHINE}
       variant={BuyButtonVariant.FULL}
@@ -55,6 +57,16 @@ import { ebook } from '#source/ebook';
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       justify-content: center;
+    }
+  }
+
+  .hero-buy-see {
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      display: flex;
     }
   }
 

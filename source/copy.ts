@@ -9,22 +9,20 @@ const longDates = new Intl.DateTimeFormat('pt-BR', {
 
 export const copy = {
   text: {
-    benefitCastText:
-      'Crispim, Rubi, Algodão e a turma toda com nome, como o ursinho Mel e o pinguim Picolé.',
-    benefitCastTitle: 'Uma turma com nome',
-    benefitPauseText:
-      'Em vez de rolar a tela, a criança escolhe, pinta e termina. Vale no papel e no jogo.',
+    benefitChurchText: 'Histórias que católicos e evangélicos contam juntos, sem doutrina de uma igreja só.',
+    benefitChurchTitle: 'Para toda a família cristã',
+    benefitPauseText: 'Em vez de rolar a tela, a criança escolhe uma história, pinta e termina. Vale no papel e no jogo.',
     benefitPauseTitle: 'Uma pausa nos vídeos',
-    benefitTableText:
-      'Uma página por vez, com lápis na mão e a família por perto, nas férias ou na véspera.',
-    benefitTableTitle: 'Na mesa, com você',
-    benefitTabletText:
-      'Abra o PDF num app de desenho e pinte com a caneta ou o dedo. Funciona no celular.',
+    benefitTableText: 'Cada página traz uma pergunta aberta para os pais. A conversa sobre a história acontece enquanto a criança pinta.',
+    benefitTableTitle: 'Para conversar pintando',
+    benefitTabletText: 'Abra o PDF num app de desenho e pinte com a caneta ou o dedo. Funciona no celular.',
     benefitTabletTitle: 'No tablet',
+    bumpLabel: 'No checkout, você pode incluir',
+    bumpText: 'Licença para usar com a turma da igreja, da escola dominical ou da catequese, com atividades extras para a aula.',
+    bumpTitle: 'Kit Turma EBD & Catequese',
     buyFullTitle: 'Quero meu livro digital',
     buyShortTitle: 'Quero o livro',
     checkoutNote: 'Pix ou cartão de crédito.',
-    christmasOfferLabel: 'Oferta de Natal',
     colorBeige: 'Bege',
     colorBlack: 'Preto',
     colorBlue: 'Azul',
@@ -62,112 +60,43 @@ export const copy = {
     cookieBannerTitle: 'Cookies de publicidade',
     cookiePrivacyLink: 'Saiba mais',
     cookieRefuseLabel: 'Recusar',
-    countdownLabel: 'A oferta acaba em',
-    coverKicker: 'Livro de colorir',
-    daysUnit: 'dias',
-    discountOff: 'OFF',
-    drawingBells: 'Sinos de Natal',
-    drawingBigStocking: 'Meia cheia de brinquedos',
-    drawingBunnySnowman: 'Pompom e Paçoca, os coelhinhos',
-    drawingCabinNight: 'Cabana na noite estrelada',
-    drawingCandyLand: 'Terra dos doces',
-    drawingCardinals: 'Pitanga e Acerola, os passarinhos',
-    drawingClothesline: 'Varal de inverno',
-    drawingCocoa: 'Chocolate quente',
-    drawingCocoaTable: 'Chocolate quente na mesa',
-    drawingCookies: 'Biscoitos para o Crispim',
-    drawingCrispim: 'Crispim, o Papai Noel',
-    drawingDownhill: 'Rubi descendo de trenó',
-    drawingElf: 'Tico, o duende',
-    drawingFireplace: 'Lareira com meias',
-    drawingFoxForest: 'Canela, a raposa',
-    drawingFrontDoor: 'Porta de Natal',
-    drawingGiftPile: 'Pilha de presentes',
-    drawingGingerbreadFamily: 'A família do Gengibrinho',
-    drawingGingerbreadHouse: 'A casinha do Gengibrinho',
-    drawingIgloo: 'Picolé e Polvilho no iglu',
-    drawingKittenGift: 'Novelo, o gatinho',
+    coverKicker: 'Livro bíblico de colorir',
     drawingLevelDetailed: 'Detalhado',
     drawingLevelSimple: 'Simples',
-    drawingLivingRoom: 'Árvore na sala',
-    drawingNativity: 'Presépio',
-    drawingNutcracker: 'Nozinho, o quebra-nozes',
-    drawingOrnament: 'Bola de Natal',
-    drawingOrnaments: 'Bolas de Natal no galho',
-    drawingOwlMoon: 'Juju e Pluma, as corujas',
-    drawingPenguin: 'Picolé, o pinguim',
-    drawingPolarBear: 'Polvilho, o urso polar',
-    drawingPuppyStocking: 'Pipoca, o cachorrinho',
-    drawingReindeerForest: 'Rubi na floresta',
-    drawingRooftops: 'Crispim na chaminé',
-    drawingRubi: 'Rubi, a rena',
-    drawingSantaLetters: 'Cartinhas para o Crispim',
-    drawingSantaSack: 'Saco de presentes',
-    drawingSleigh: 'Crispim e Rubi no trenó',
-    drawingSnowGlobe: 'Globo de neve',
-    drawingSnowflakeMandala: 'Mandala floco de neve',
-    drawingSnowman: 'Algodão, o boneco de neve',
-    drawingSnowmanFamily: 'Algodão e Floquinho',
-    drawingStocking: 'Meia de Natal',
-    drawingTeddy: 'Mel, o ursinho',
-    drawingTrain: 'O trenzinho do Mel',
-    drawingTree: 'Árvore com presentes',
-    drawingTreeFriends: 'Rubi e Algodão na árvore',
-    drawingVillage: 'Vila de Natal',
-    drawingWorkshop: 'A oficina do Crispim',
-    drawingWreath: 'Guirlanda',
     ebookText: 'Livro para imprimir e jogo de pintar na tela.',
-    ebookTitle: 'Natal Colorido',
-    exitOfferCloseLabel: 'Fechar',
-    exitOfferEyebrow: 'Antes de você ir',
-    exitOfferPhotoLabel:
-      'Uma menina pinta um desenho do livro com giz de cera entre um homem e uma mulher, e os três sorriem.',
-    exitOfferTitle: 'Ainda dá tempo de pintar em família',
-    familyPhotoLabel:
-      'Um menino e uma menina riem juntos à mesa com desenhos de Natal e lápis de cor.',
-    faqAgeQuestion: 'Qual é a faixa etária indicada?',
-    faqBonusAnswer:
-      'Uma das primeiras páginas do livro traz o QR code e o link do jogo, que abre direto no navegador. Nela você também baixa os desenhos numerados para imprimir.',
-    faqBonusQuestion: 'Como acesso o pinte por número?',
-    faqContentsQuestion: 'O que vem no livro?',
-    faqFormatAnswer:
-      'Por e-mail, em PDF, depois que o pedido é confirmado. Pode levar alguns instantes, e vale olhar também o spam. Guarde a mensagem para baixar de novo quando quiser.',
+    ebookTitle: 'Bíblia Colorida',
+    faqAgeQuestion: 'Para qual idade é?',
+    faqChurchAnswer: 'Sim. São histórias que as duas tradições contam do mesmo jeito, como a criação, a arca de Noé, o nascimento de Jesus e as parábolas. Os versículos são curtos, com a referência, para você procurar na sua Bíblia.',
+    faqChurchQuestion: 'Serve para católicos e evangélicos?',
+    faqFormatAnswer: 'Por e-mail, em PDF, depois que o pagamento é confirmado. Costuma chegar em instantes, e vale olhar também o spam. Guarde a mensagem para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
-    faqGiftAnswer: 'Sim. É só enviar o PDF para quem vai ganhar o presente.',
-    faqGiftQuestion: 'Posso dar de presente?',
-    faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
-    faqPaymentTiming:
-      ', e o livro chega por e-mail em alguns instantes. A página de pagamento pede nome, e-mail, CPF e telefone para cobrar e entregar o livro.',
-    faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
+    faqGameAnswer: 'Não. O jogo abre no navegador do celular, do tablet ou do computador, pelo link e pelo QR code que vêm no livro. Escolha uma história e pinte por número ou do seu jeito. O progresso fica salvo no dispositivo.',
+    faqGameQuestion: 'O jogo precisa de aplicativo?',
+    faqGuaranteeQuestion: 'Como funciona a garantia?',
     faqPrintQuestion: 'Como imprimo as páginas?',
-    faqScreenAnswer:
-      'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. O bônus pinte por número abre no navegador: é só escolher uma cor e tocar nas áreas dela.',
-    faqScreenQuestion: 'Dá para pintar no celular ou no tablet?',
-    faqText: 'O Picolé responde às perguntas mais comuns.',
+    faqText: 'A Lili responde às perguntas mais comuns.',
     faqTitle: 'Do pedido à pintura',
     finalEyebrow: 'Receba por e-mail e pinte ainda hoje',
     finalFlowDownload: 'Baixe o PDF',
     finalFlowGet: 'Garanta',
-    finalFlowLabel: 'Do pedido ao desenho',
-    finalFlowPaint: 'Pinte',
-    finalText:
-      'Mas o desenho pintado hoje pode ir para lá amanhã. Vai ter árvore azul, Papai Noel de cabelo verde e neve cor-de-rosa.',
-    finalTitle: 'Ninguém cola print de vídeo na geladeira',
+    finalFlowLabel: 'Do pedido à história',
+    finalFlowPaint: 'Pinte e converse',
+    finalText: 'Uma história por noite, uma página por vez. A criança pinta, você pergunta, e a Bíblia vira assunto de família.',
+    finalTitle: 'A história de hoje cabe numa folha A4',
     footerCookiesLink: 'Cookies',
-    footerExitOfferLink: 'Oferta de saída',
     footerGameLink: 'Jogo',
     footerHomeLink: 'Início',
     footerNavigationLabel: 'Links do rodapé',
     footerQuestionsLink: 'Dúvidas',
-    footerText: 'Livro de colorir 100% digital. Receba por e-mail, imprima e pinte.',
+    footerText: 'Livro bíblico de colorir 100% digital. Receba por e-mail, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
-    forWhomTitle: 'Férias em casa, com lápis na mão',
-    freeSampleButton: 'Baixar desenho grátis',
-    freeSampleDescription: 'Baixe o meu desenho, imprima em A4 e separe os lápis de cor.',
-    freeSampleLabel: 'Um presente para você',
-    freeSampleTitle: 'Vamos pintar juntos?',
-    gameBackLabel: 'Voltar para os desenhos',
-    gameBackText: 'Desenhos',
+    forWhomTitle: 'Uma história, um lápis e uma conversa',
+    freeSampleButton: 'Baixar a página grátis',
+    freeSampleDescription: 'Baixe a página da arca de Noé, imprima em A4 e veja como fica na sua impressora.',
+    freeSampleLabel: 'Uma página para testar',
+    freeSampleTitle: 'Teste na sua impressora',
+    gameBackLabel: 'Voltar para as histórias',
+    gameBackText: 'Histórias',
     gameBadgeContinue: 'Continuar',
     gameBadgeDone: 'Pintado',
     gameCoachDone: 'Desenho completo!',
@@ -177,41 +106,39 @@ export const copy = {
     gameCoachNumberTouch: 'Toque nas partes listradas com o',
     gameCoachPeek: 'Assim fica o desenho pronto',
     gameComplete: 'Completar (teste)',
-    gameDescription: 'Os desenhos do Natal Colorido para pintar por número na tela.',
-    gameDoneNext: 'Outro desenho',
+    gameDescription: 'As histórias da Bíblia Colorida para pintar por número na tela.',
+    gameDoneNext: 'Outra história',
     gameDoneTitle: 'Parabéns!',
     gameDoneView: 'Ver o desenho',
     gameEraserLabel: 'Borracha',
-    gameFilterAll: 'Todos',
-    gameFilterDetailed: 'Detalhados',
+    gameFilterAll: 'Todas',
+    gameFilterDetailed: 'Detalhadas',
     gameFilterSimple: 'Simples',
-    gameFiltersLabel: 'Filtrar desenhos',
+    gameFiltersLabel: 'Filtrar histórias',
     gameFullscreenEnter: 'Tela cheia',
     gameFullscreenExit: 'Sair da tela cheia',
-    gameIntro:
-      'Escolha um desenho e pinte por número, com a cor de cada área, ou do seu jeito, no modo livre. O progresso fica salvo neste dispositivo.',
-    gameListLoading: 'Carregando os desenhos...',
+    gameIntro: 'Escolha uma história e pinte por número, com a cor de cada área, ou do seu jeito, no modo livre. O progresso fica salvo neste dispositivo.',
+    gameListLoading: 'Carregando as histórias...',
     gameLoading: 'Carregando o desenho...',
     gameModeFree: 'Livre',
     gameModeFreeHint: 'Pinte com as cores que quiser',
     gameModeNumber: 'Por número',
     gameModeNumberHint: 'Cada parte tem um número e a sua cor',
     gameModesLabel: 'Modo de pintura',
-    gameMoreDetailed: 'Ver os desenhos detalhados',
-    gameMoreSimple: 'Ver os desenhos simples',
-    gamePageTitle: 'Natal Colorido: pinte na tela',
+    gameMoreDetailed: 'Ver as histórias detalhadas',
+    gameMoreSimple: 'Ver as histórias simples',
+    gamePageTitle: 'Bíblia Colorida: pinte na tela',
     gamePeek: 'Espiar',
     gamePeekBack: 'Voltar a pintar',
     gamePreviewFreeText: 'Com as cores que quiser.',
     gamePreviewFreeTitle: 'Ou pinte livre',
-    gamePreviewPaperText: 'Todos numerados, em PDF.',
+    gamePreviewPaperText: 'Todas numeradas, em PDF.',
     gamePreviewPaperTitle: 'No papel também',
     gamePreviewTapText: 'A cor do número aparece.',
     gamePreviewTapTitle: 'Toque na área',
     gamePreviewTitle: 'Pinte por número na tela',
-    gamePreviewVideoCaption:
-      'Sem som. O Mel, o ursinho, vai sendo pintado por número no tablet, uma parte de cada vez.',
-    gamePreviewVideoLabel: 'Vídeo do Mel, o ursinho, sendo pintado por número no tablet',
+    gamePreviewVideoCaption: 'Sem som. A arca de Noé vai sendo pintada por número no celular, uma parte de cada vez.',
+    gamePreviewVideoLabel: 'Vídeo da arca de Noé sendo pintada por número no celular',
     gamePreviewZoomText: 'Para pintar as partes pequenas.',
     gamePreviewZoomTitle: 'Chegue mais perto',
     gameProgressLabel: 'Progresso',
@@ -230,89 +157,68 @@ export const copy = {
     gameZoomIn: 'Aumentar zoom',
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
-    heroBookImageLabel: 'Capa do livro Natal Colorido, com o Papai Noel e páginas coloridas',
-    heroDigitalNote: 'Uma pausa nos vídeos. O PDF chega por e-mail.',
-    heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho todo pintado e as cores usadas',
-    heroGameLabel: 'Jogo de pintar na tela',
-    heroLead:
-      'Receba o PDF por e-mail e imprima quantas vezes quiser. O jogo para pintar no celular ou tablet vai de presente.',
-    heroSeeDrawings: 'Ver desenhos',
-    heroTitleAccent: 'pintar em família',
-    hoursUnit: 'horas',
-    includedAdvent: 'Calendário do Advento',
-    includedAdventPurpose: 'Um quadrinho para pintar por dia até o Natal chegar.',
+    heroBookImageLabel: 'Capa do livro Bíblia Colorida, com a ovelhinha Lili e páginas das histórias',
+    heroGameImageLabel: 'Celular com o jogo de pintar aberto na arca de Noé pintada',
+    heroGameLabel: 'Jogo de pintar no celular',
+    heroLead: 'Histórias bíblicas para a criança pintar enquanto vocês conversam. O PDF chega por e-mail.',
+    heroSeeDrawings: 'Ver uma página',
+    heroTitleAccent: 'mais Bíblia em família.',
+    heroTitleLead: 'Menos tela,',
     includedBonusTag: 'Bônus',
-    includedCertificate: 'Certificado de artista',
+    includedCertificate: 'Certificado de pequeno artista',
     includedCertificatePurpose: 'Para entregar quando a criança terminar o livro.',
-    includedColorIdeas: 'Ideias de cores para cada desenho',
-    includedColorIdeasPurpose: 'Os desenhos já pintados, para quando faltar ideia.',
+    includedColorIdeas: 'Ideias de cores para cada história',
+    includedColorIdeasPurpose: 'As páginas já pintadas, para quando faltar ideia.',
     includedGame: 'Pinte por número no papel e no jogo',
-    includedGamePurpose: 'E ainda tem a pintura livre, para pintar do seu jeito.',
-    includedPagesPurpose: 'Simples para as crianças menores, detalhados para as maiores.',
+    includedGamePurpose: 'E ainda tem a pintura livre, no celular, sem app.',
+    includedPagesPurpose: 'Uma por folha A4, com versículo e pergunta para conversar.',
+    includedTalk: 'Para conversar pintando',
+    includedTalkPurpose: 'Uma pergunta aberta em cada página, com a Lili.',
     includedTitle: 'O que vem no livro',
     llmsHomeLink: 'Loja do livro',
     llmsPagesTitle: 'Páginas',
     menuButtonLabel: 'Menu',
-    metaDescription:
-      'Natal Colorido: livro de colorir de Natal em PDF para imprimir em casa ou pintar no tablet, com Crispim, Rubi, Algodão e a turma toda.',
-    minutesUnit: 'min',
     mobileBarLabel: 'Garantir o livro',
     navigationBonus: 'Bônus',
     navigationBook: 'O livro',
-    navigationDrawings: 'Desenhos',
+    navigationDrawings: 'Páginas',
     navigationLabel: 'Seções',
     navigationQuestions: 'Dúvidas',
-    offerLabelLastDay: 'Último dia da oferta',
-    offerLabelLastDays: 'Últimos dias da oferta',
-    pageGingerbreadHouse: 'A casinha do Gengibrinho',
-    pageSleigh: 'Crispim e Rubi no trenó',
-    pageTitle: 'Natal Colorido: livro de colorir de Natal em PDF',
+    pageTitle: 'Bíblia Colorida: livro bíblico de colorir em PDF',
     paymentMethods: 'Pix ou cartão de crédito',
-    paymentNote: 'O livro chega no seu e-mail em alguns instantes.',
-    previewColorTab: 'Colorido (inspiração)',
+    paymentNote: 'Acesso por e-mail em instantes, depois da confirmação do pagamento.',
+    previewColorTab: 'Colorido',
     previewLineTab: 'Preto e branco',
     previewModeLabel: 'Modo de prévia',
-    previewsText:
-      'Simples para as crianças menores e detalhados para as maiores, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
-    previewsTitle: 'O que as crianças vão pintar',
+    previewsTitle: 'Veja uma página de verdade',
     priceLabel: 'Preço',
-    priceNoteLastDay: 'só até hoje',
     privacyBackLabel: 'Voltar para o livro',
-    privacyDescription:
-      'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação só com o seu aceite, pixel de anúncios até você recusar, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
-    privacyDeviceText:
-      'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo. Até você fechar a aba, ele guarda também o nome da campanha que trouxe você, e esse nome vai para a plataforma de pagamento quando você clica em comprar.',
+    privacyDescription: 'Como a Bíblia Colorida trata seus dados: medição de visitas sem cookies, gravação da navegação só com o seu aceite, pixel de anúncios até você recusar, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
+    privacyDeviceText: 'O navegador guarda o tema que você escolheu, claro ou escuro, e o progresso do jogo. Essas informações não saem do seu dispositivo. Até você fechar a aba, ele guarda também o nome da campanha que trouxe você, e esse nome vai para a plataforma de pagamento quando você clica em comprar.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
-    privacyIntro:
-      'Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.',
+    privacyIntro: 'Esta página explica quais dados o site da Bíblia Colorida usa e por quê. O site não tem cadastro nem formulário.',
     privacyLink: 'Política de privacidade',
+    privacyLinksText: 'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
     privacyLinksTitle: 'Origem das vendas',
-    privacyMetaText:
-      'O pixel de anúncios carrega quando você abre a loja. Se você clicar em Recusar, ele é interrompido na hora e não carrega nas próximas visitas. Quando carrega, registra que a pessoa abriu a loja, se viu os desenhos e a oferta, se ampliou um desenho e em qual botão de compra clicou. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
+    privacyMetaText: 'O pixel de anúncios carrega quando você abre a loja. Se você clicar em Recusar, ele é interrompido na hora e não carrega nas próximas visitas. Quando carrega, registra que a pessoa abriu a loja, se viu as páginas e a oferta, se ampliou uma página e quando clicou num botão de compra. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
     privacyMetaTitle: 'Anúncios com pixel de terceiros',
-    privacyPageTitle: 'Política de privacidade | Natal Colorido',
-    privacyPurchaseText:
-      'A plataforma de pagamento e entrega fica com o nome, o e-mail, o CPF ou CNPJ, o telefone e os dados de pagamento. Ela usa esses dados para cobrar, emitir o pedido e enviar o PDF e o jogo. Para recusar, não compre.',
+    privacyPageTitle: 'Política de privacidade | Bíblia Colorida',
+    privacyPurchaseText: 'A plataforma de pagamento e entrega fica com o nome, o e-mail, o CPF ou CNPJ, o telefone e os dados de pagamento. Ela usa esses dados para cobrar, emitir o pedido e enviar o PDF e o jogo. Para recusar, não compre.',
     privacyPurchaseTitle: 'Pagamento e entrega',
-    privacyRightsLead:
-      'Pela Lei Geral de Proteção de Dados, artigo 18, você pode pedir confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre o compartilhamento, revogação do consentimento e oposição. Escreva para',
+    privacyRightsLead: 'Pela Lei Geral de Proteção de Dados, artigo 18, você pode pedir confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre o compartilhamento, revogação do consentimento e oposição. Escreva para',
     privacyRightsTitle: 'Seus direitos',
-    privacySessionText:
-      'Registra as páginas, os cliques, a rolagem e o tamanho da tela, para entendermos onde a pessoa se confunde. Isso vale só na loja, não na página do jogo. Para recusar, clique em Recusar no aviso de cookies.',
+    privacySessionText: 'Registra as páginas, os cliques, a rolagem e o tamanho da tela, para entendermos onde a pessoa se confunde. Isso vale só na loja, não na página do jogo. Para recusar, clique em Recusar no aviso de cookies.',
     privacySessionTitle: 'Análise e gravação de navegação',
     privacyTitle: 'Política de privacidade',
-    privacyVisitsText:
-      'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
+    privacyVisitsText: 'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
     privacyVisitsTitle: 'Medição de visitas',
     samplesMoreDetail: 'Páginas limpas em A4, para imprimir quantas vezes quiser.',
-    samplesMoreText: 'desenhos esperando no livro completo',
-    secondsUnit: 'seg',
+    samplesMoreText: 'histórias esperando no livro completo',
     shareCopied: 'Link copiado!',
     shareCopyLabel: 'Copiar link',
-    shareImageAlt:
-      'Capa do livro Natal Colorido ao lado do jogo de pintar, com o ursinho todo pintado',
+    shareImageAlt: 'Capa do livro Bíblia Colorida ao lado do jogo de pintar no celular',
     shareLabel: 'Compartilhe com quem vai gostar',
-    shareTitle: 'Natal Colorido, livro de colorir digital',
+    shareTitle: 'Bíblia Colorida, livro bíblico de colorir digital',
     shareWhatsAppLabel: 'Compartilhar no WhatsApp',
     shareWhatsAppTooltip: 'WhatsApp',
     skipLink: 'Pular para o conteúdo',
@@ -330,182 +236,255 @@ export const copy = {
   },
 } as const;
 
+export const storyCopy = {
+  text: {
+    abrahamStarsQuestion: 'Quantas estrelas você acha que existem no céu?',
+    abrahamStarsTitle: 'Abraão conta as estrelas',
+    abrahamStarsVerse: 'Olhe para o céu e conte as estrelas, se puder.',
+    annunciationQuestion: 'Como você se sentiria se recebesse a visita de um anjo?',
+    annunciationTitle: 'O anjo visita Maria',
+    annunciationVerse: 'Maria, não tenha medo. Você encontrou graça diante de Deus.',
+    babyMosesQuestion: 'Quem cuida de você quando você precisa?',
+    babyMosesTitle: 'Moisés no cestinho',
+    babyMosesVerse: 'Ela o chamou de Moisés, porque o tirou das águas.',
+    birdsOfTheAirQuestion: 'Que bichinho você gosta de observar? Como Deus cuida dele?',
+    birdsOfTheAirTitle: 'As aves do céu',
+    birdsOfTheAirVerse: 'Olhem as aves do céu: o Pai que está no céu cuida delas.',
+    bookActs: 'Atos',
+    bookDaniel: 'Daniel',
+    bookDeuteronomy: 'Deuteronômio',
+    bookEsther: 'Ester',
+    bookExodus: 'Êxodo',
+    bookGenesis: 'Gênesis',
+    bookIsaiah: 'Isaías',
+    bookJohn: 'João',
+    bookJonah: 'Jonas',
+    bookJoshua: 'Josué',
+    bookKings: 'Reis',
+    bookLuke: 'Lucas',
+    bookMark: 'Marcos',
+    bookMatthew: 'Mateus',
+    bookPsalms: 'Salmos',
+    bookRuth: 'Rute',
+    bookSamuel: 'Samuel',
+    boyJesusTempleQuestion: 'O que você aprendeu de novo esta semana?',
+    boyJesusTempleTitle: 'Jesus menino no templo',
+    boyJesusTempleVerse: 'Jesus crescia em sabedoria, em tamanho e em graça.',
+    burningBushQuestion: 'Qual é um lugar especial para você conversar com Deus?',
+    burningBushTitle: 'A sarça ardente',
+    burningBushVerse: 'Tire as sandálias, pois este lugar é santo.',
+    calmingStormQuestion: 'O que ajuda você a se acalmar quando está com medo?',
+    calmingStormTitle: 'Jesus acalma a tempestade',
+    calmingStormVerse: 'Silêncio! Fique quieto! E o vento parou.',
+    creationQuestion: 'O que você mais gosta no mundo que Deus criou?',
+    creationTitle: 'A criação do mundo',
+    creationVerse: 'No princípio, Deus criou os céus e a terra.',
+    danielLionsQuestion: 'Quando você sente medo, o que ajuda você a ficar em paz?',
+    danielLionsTitle: 'Daniel e os leões',
+    danielLionsVerse: 'O meu Deus enviou o seu anjo e fechou a boca dos leões.',
+    davidGoliathQuestion: 'O que parece grande demais para você? Quem pode ajudar?',
+    davidGoliathTitle: 'Davi e Golias',
+    davidGoliathVerse: 'Eu vou até você em nome do Senhor.',
+    davidHarpQuestion: 'Qual música deixa você feliz?',
+    davidHarpTitle: 'Davi toca harpa',
+    davidHarpVerse: 'Tudo o que respira louve o Senhor!',
+    dorcasQuestion: 'Que coisa boa você pode fazer por alguém esta semana?',
+    dorcasTitle: 'Tabita, a amiga de todos',
+    dorcasVerse: 'Tabita fazia o bem e ajudava quem precisava.',
+    elijahRavensQuestion: 'Como Deus cuida da nossa família todos os dias?',
+    elijahRavensTitle: 'Elias e os corvos',
+    elijahRavensVerse: 'Os corvos traziam pão e carne para ele.',
+    emptyTombQuestion: 'Como você acha que as mulheres se sentiram com essa notícia?',
+    emptyTombTitle: 'Jesus está vivo!',
+    emptyTombVerse: 'Ele não está aqui. Ele ressuscitou!',
+    fishersOfPeopleQuestion: 'Quem você gostaria de convidar para estar com você?',
+    fishersOfPeopleTitle: 'Venham comigo!',
+    fishersOfPeopleVerse: 'Venham comigo, e eu farei de vocês pescadores de gente.',
+    friendsRoofQuestion: 'Como um amigo pode ajudar o outro?',
+    friendsRoofTitle: 'Os amigos e o telhado',
+    friendsRoofVerse: 'Jesus viu a fé daqueles amigos.',
+    gardenOfEdenQuestion: 'Se você tivesse um jardim, o que plantaria nele?',
+    gardenOfEdenTitle: 'O jardim do Éden',
+    gardenOfEdenVerse: 'Deus viu tudo o que tinha feito, e era muito bom.',
+    goodSamaritanQuestion: 'Como podemos cuidar de quem está machucado ou triste?',
+    goodSamaritanTitle: 'O bom samaritano',
+    goodSamaritanVerse: 'Vá e faça o mesmo.',
+    houseOnRockQuestion: 'O que deixa uma casa forte? E uma família?',
+    houseOnRockTitle: 'A casa sobre a rocha',
+    houseOnRockVerse: 'Quem ouve e pratica as minhas palavras constrói a casa sobre a rocha.',
+    jacobsLadderQuestion: 'Onde você sente que Deus cuida de você?',
+    jacobsLadderTitle: 'A escada de Jacó',
+    jacobsLadderVerse: 'Eu estou com você e vou cuidar de você aonde você for.',
+    jerichoWallsQuestion: 'Quando você precisou ter coragem?',
+    jerichoWallsTitle: 'As muralhas de Jericó',
+    jerichoWallsVerse: 'Seja forte e corajoso, pois o Senhor está com você.',
+    jesusBaptismQuestion: 'Como você se sente quando alguém diz que ama você?',
+    jesusBaptismTitle: 'O batismo de Jesus',
+    jesusBaptismVerse: 'Este é o meu Filho amado, de quem eu me agrado.',
+    jesusBirthQuestion: 'Quem estava perto de Jesus quando ele nasceu?',
+    jesusBirthTitle: 'Jesus nasce em Belém',
+    jesusBirthVerse: 'Maria deu à luz o seu filho e o deitou numa manjedoura.',
+    jesusChildrenQuestion: 'O que você gostaria de contar para Jesus?',
+    jesusChildrenTitle: 'Jesus e as crianças',
+    jesusChildrenVerse: 'Deixem as crianças virem a mim.',
+    jonahFishQuestion: 'Sobre o que você gostaria de conversar com Deus hoje?',
+    jonahFishTitle: 'Jonas e o grande peixe',
+    jonahFishVerse: 'Jonas orou ao Senhor, e Deus o ouviu.',
+    josephsCoatQuestion: 'Quais cores você usaria na túnica de José?',
+    josephsCoatTitle: 'A túnica colorida de José',
+    josephsCoatVerse: 'Jacó fez para José uma túnica de muitas cores.',
+    lawTabletsQuestion: 'Como podemos mostrar amor a Deus e às pessoas?',
+    lawTabletsTitle: 'As tábuas da Lei',
+    lawTabletsVerse: 'Ame o Senhor, seu Deus, de todo o coração.',
+    loavesAndFishQuestion: 'O que você pode repartir com alguém?',
+    loavesAndFishTitle: 'Os pães e os peixes',
+    loavesAndFishVerse: 'Aqui está um menino com cinco pães e dois peixes.',
+    lostSheepQuestion: 'Você já perdeu alguma coisa? Como se sentiu ao encontrar?',
+    lostSheepTitle: 'A ovelha perdida',
+    lostSheepVerse: 'Alegrem-se comigo, porque encontrei a minha ovelha perdida.',
+    mannaQuestion: 'Pelo que você quer agradecer a Deus na hora de comer?',
+    mannaTitle: 'O maná no deserto',
+    mannaVerse: 'Este é o pão que o Senhor deu a vocês para comer.',
+    newTestament: 'Novo Testamento',
+    noahsArkQuestion: 'Qual animal você levaria com você na arca? Por quê?',
+    noahsArkTitle: 'A arca de Noé',
+    noahsArkVerse: 'Os animais entraram na arca com Noé, de dois em dois.',
+    oldTestament: 'Antigo Testamento',
+    palmSundayQuestion: 'Como você recebe alguém especial que chega à sua casa?',
+    palmSundayTitle: 'Jesus chega a Jerusalém',
+    palmSundayVerse: 'Hosana! Bendito o que vem em nome do Senhor!',
+    pentecostQuestion: 'Como podemos mostrar o amor de Deus para os outros?',
+    pentecostTitle: 'O dia de Pentecostes',
+    pentecostVerse: 'Todos ficaram cheios do Espírito Santo.',
+    queenEstherQuestion: 'O que você pode fazer de bom pelas pessoas à sua volta?',
+    queenEstherTitle: 'A rainha Ester',
+    queenEstherVerse: 'Quem sabe você chegou aqui para um momento como este?',
+    rainbowPromiseQuestion: 'O que é uma promessa? Você já cumpriu uma?',
+    rainbowPromiseTitle: 'O arco-íris da promessa',
+    rainbowPromiseVerse: 'Ponho o meu arco nas nuvens como sinal da minha promessa.',
+    rebekahWellQuestion: 'Como você pode ajudar alguém hoje, como Rebeca ajudou?',
+    rebekahWellTitle: 'Rebeca e os camelos',
+    rebekahWellVerse: 'Vou tirar água também para os seus camelos.',
+    redSeaQuestion: 'Como você acha que o povo se sentiu ao atravessar o mar?',
+    redSeaTitle: 'O mar se abre',
+    redSeaVerse: 'O povo passou pelo meio do mar, em terra seca.',
+    returningSonQuestion: 'De quem é o abraço que você mais gosta?',
+    returningSonTitle: 'O filho que voltou para casa',
+    returningSonVerse: 'O pai correu, abraçou o filho e o beijou.',
+    ruthNaomiQuestion: 'Quem é um amigo que está sempre com você?',
+    ruthNaomiTitle: 'Rute e Noemi',
+    ruthNaomiVerse: 'Aonde você for, eu irei.',
+    samuelListensQuestion: 'Como podemos ouvir melhor quem fala com a gente?',
+    samuelListensTitle: 'Samuel ouve a voz de Deus',
+    samuelListensVerse: 'Fala, Senhor, pois o teu servo está ouvindo.',
+    shepherdDavidQuestion: 'O que existe de bonito no seu coração?',
+    shepherdDavidTitle: 'Davi, o pastorzinho',
+    shepherdDavidVerse: 'O Senhor olha para o coração.',
+    shepherdsAngelsQuestion: 'Qual boa notícia você gostaria de contar para alguém?',
+    shepherdsAngelsTitle: 'Os pastores e o anjo',
+    shepherdsAngelsVerse: 'Trago uma boa notícia de grande alegria para todo o povo.',
+    sowerQuestion: 'Que coisa boa você quer plantar no coração de alguém?',
+    sowerTitle: 'O semeador',
+    sowerVerse: 'Outras sementes caíram em terra boa e deram fruto.',
+    tenLepersQuestion: 'Pelo que você quer dizer obrigado hoje?',
+    tenLepersTitle: 'O homem que voltou para agradecer',
+    tenLepersVerse: 'Um deles voltou para agradecer, louvando a Deus.',
+    walkingOnWaterQuestion: 'Em quem você confia quando sente medo?',
+    walkingOnWaterTitle: 'Jesus anda sobre as águas',
+    walkingOnWaterVerse: 'Coragem! Sou eu. Não tenham medo.',
+    wiseMenQuestion: 'Que presente você daria para o menino Jesus?',
+    wiseMenTitle: 'Os magos e a estrela',
+    wiseMenVerse: 'Quando viram a estrela, ficaram muito felizes.',
+    wolfAndLambQuestion: 'Como seria um mundo onde todos vivem em paz?',
+    wolfAndLambTitle: 'O lobo e o cordeiro',
+    wolfAndLambVerse: 'O lobo vai morar com o cordeiro, e uma criança os guiará.',
+    zacchaeusQuestion: 'Quem você gostaria de receber na sua casa?',
+    zacchaeusTitle: 'Zaqueu na árvore',
+    zacchaeusVerse: 'Zaqueu, desça depressa! Hoje vou ficar na sua casa.',
+  },
+} as const;
+
 export const bookCopy = {
   text: {
-    bookAdventSubtitle: 'Pinte um quadrinho por dia até o Natal.',
-    bookAdventTitle: 'Calendário do Advento',
-    bookAnswersIntro:
-      'Assim fica o desenho quando cada área é pintada com a cor do seu número. Use para conferir ou para tirar uma dúvida.',
+    bookAnswersIntro: 'Assim fica o desenho quando cada área é pintada com a cor do seu número. Use para conferir ou para tirar uma dúvida.',
     bookAnswersTitle: 'Como fica cada desenho',
-    bookCastIntro: 'Os amigos que aparecem nos desenhos. Qual é o seu favorito?',
-    bookCastTitle: 'Conheça a turma',
     bookCertificateDate: 'Data',
     bookCertificateDedication: 'Este certificado vai para',
-    bookCertificateReasonFirstLine: 'que pintou o Natal Colorido',
+    bookCertificateReasonFirstLine: 'que pintou as histórias da Bíblia Colorida',
     bookCertificateReasonSecondLine: 'com muita cor e alegria.',
-    bookCertificateSignature: 'Assinatura do Crispim',
+    bookCertificateSignature: 'Assinatura',
     bookCertificateTitleFirstLine: 'Certificado de',
-    bookCertificateTitleSecondLine: 'Artista do Natal',
-    bookCharacterAlgodaoName: 'Algodão',
-    bookCharacterAlgodaoRole: 'o boneco de neve',
-    bookCharacterCanelaName: 'Canela',
-    bookCharacterCanelaRole: 'a raposa',
-    bookCharacterCrispimName: 'Crispim',
-    bookCharacterCrispimRole: 'o Papai Noel',
-    bookCharacterFloquinhoName: 'Floquinho',
-    bookCharacterFloquinhoRole: 'o bonequinho de neve',
-    bookCharacterGengibrinhoName: 'Gengibrinho',
-    bookCharacterGengibrinhoRole: 'o biscoito',
-    bookCharacterJujuPlumaName: 'Juju e Pluma',
-    bookCharacterJujuPlumaRole: 'as corujas',
-    bookCharacterMelName: 'Mel',
-    bookCharacterMelRole: 'o ursinho',
-    bookCharacterNoveloName: 'Novelo',
-    bookCharacterNoveloRole: 'o gatinho',
-    bookCharacterNozinhoName: 'Nozinho',
-    bookCharacterNozinhoRole: 'o quebra-nozes',
-    bookCharacterPicoleName: 'Picolé',
-    bookCharacterPicoleRole: 'o pinguim',
-    bookCharacterPipocaName: 'Pipoca',
-    bookCharacterPipocaRole: 'o cachorrinho',
-    bookCharacterPitangaAcerolaName: 'Pitanga e Acerola',
-    bookCharacterPitangaAcerolaRole: 'os passarinhos',
-    bookCharacterPolvilhoName: 'Polvilho',
-    bookCharacterPolvilhoRole: 'o urso polar',
-    bookCharacterPompomPacocaName: 'Pompom e Paçoca',
-    bookCharacterPompomPacocaRole: 'os coelhinhos',
-    bookCharacterRubiName: 'Rubi',
-    bookCharacterRubiRole: 'a rena',
-    bookCharacterTicoName: 'Tico',
-    bookCharacterTicoRole: 'o duende',
+    bookCertificateTitleSecondLine: 'Pequeno Artista',
     bookClosingInviteLead: 'Gostou do livro?',
     bookClosingInviteText: 'Mostre para quem também vai amar pintar:',
-    bookClosingText:
-      'Obrigado por levar o Natal Colorido para a sua casa. Quando terminar, imprima de novo e invente outras cores.',
-    bookClosingTitle: 'Feliz Natal!',
-    bookCoverBonus: 'Com calendário do Advento, certificado e ideias de cores',
-    bookCoverTitleFirstLine: 'Natal',
-    bookCoverTitleSecondLine: 'Colorido',
-    bookGameIntro:
-      'Os mesmos desenhos, agora com números. Cada número tem uma cor na paleta: é só seguir e ver o desenho aparecer.',
-    bookGameNote:
-      'Também dá para pintar livre, com as cores que quiser, e aproximar para as partes pequenas.',
-    bookGamePaperText:
-      'Baixe o PDF com todos os desenhos numerados e a paleta de cores. Imprima em A4, como o livro.',
+    bookClosingText: 'Obrigado por levar a Bíblia Colorida para a sua casa. Quando terminar, imprima de novo, escolha outras cores e conte as histórias outra vez.',
+    bookClosingTitle: 'Até a próxima história!',
+    bookCoverBonus: 'Com versículos, perguntas para conversar, certificado e ideias de cores',
+    bookCoverTitleFirstLine: 'Bíblia',
+    bookCoverTitleSecondLine: 'Colorida',
+    bookGameIntro: 'As mesmas histórias, agora com números. Cada número tem uma cor na paleta: é só seguir e ver o desenho aparecer.',
+    bookGameNote: 'Também dá para pintar livre, com as cores que quiser, e aproximar para as partes pequenas.',
+    bookGamePaperText: 'Baixe o PDF com todas as histórias numeradas e a paleta de cores. Imprima em A4, como o livro.',
     bookGamePaperTitle: 'No papel',
-    bookGameStepChoose: 'Escolha um desenho.',
+    bookGameStepChoose: 'Escolha uma história.',
     bookGameStepColor: 'Toque numa cor da paleta.',
     bookGameStepPaint: 'Toque nas áreas com o mesmo número.',
-    bookGameTabletText:
-      'Aponte a câmera para o código ou toque aqui. O jogo abre direto no navegador. Escolha um desenho e toque nas áreas para pintar.',
+    bookGameTabletText: 'Aponte a câmera para o código ou toque aqui. O jogo abre direto no navegador, sem aplicativo. Escolha uma história e toque nas áreas para pintar.',
     bookGameTabletTitle: 'No celular ou no tablet',
     bookGameTitle: 'Bônus: pinte por número',
-    bookHowToBonusAdvent: 'Calendário do Advento: pinte um quadrinho por dia até o Natal.',
-    bookHowToBonusCertificate: 'Certificado de Artista do Natal, para entregar quando terminar.',
-    bookHowToBonusIdeas: 'Ideias de cores: todos os desenhos já pintados, para inspirar.',
-    bookHowToBonusNumbers:
-      'Pinte por número no papel, no celular ou no tablet: veja a próxima página.',
+    bookHowToBonusCertificate: 'Certificado de pequeno artista, para entregar quando terminar.',
+    bookHowToBonusIdeas: 'Ideias de cores: todas as histórias já pintadas, para inspirar.',
+    bookHowToBonusNumbers: 'Pinte por número no papel, no celular ou no tablet: veja a próxima página.',
     bookHowToBonusTitle: 'Bônus',
     bookHowToLevelTitle: 'Escolha pelo nível',
     bookHowToPrintFit: 'Na janela de impressão, escolha "Ajustar à página".',
     bookHowToPrintRepeat: 'Imprima só as páginas escolhidas, quantas vezes quiser.',
     bookHowToPrintSheet: 'Use folha A4, na vertical.',
     bookHowToPrintTitle: 'Para imprimir',
-    bookHowToScreenApp: 'Abra o PDF num app de desenho ou de anotação, no celular ou no tablet.',
-    bookHowToScreenFinger: 'Pinte com o dedo ou com uma caneta digital.',
-    bookHowToScreenTitle: 'Para pintar na tela',
+    bookHowToTalkText: 'No pé de cada página, a Lili traz uma pergunta aberta. Leia o versículo, faça a pergunta e deixe a criança responder enquanto pinta.',
+    bookHowToTalkTitle: 'Para conversar pintando',
     bookHowToTitle: 'Como usar o seu livro',
-    bookIdeasIntro:
-      'Os desenhos já pintados, só para inspirar. Cada um pode escolher as cores que quiser.',
+    bookIdeasIntro: 'As histórias já pintadas, só para inspirar. Cada um pode escolher as cores que quiser.',
     bookIdeasTitle: 'Ideias de cores',
-    bookIndexContinuedTitle: 'Os desenhos (continuação)',
-    bookIndexTitle: 'Os desenhos',
-    bookLevelDetailed: 'Detalhado',
+    bookIndexContinuedTitle: 'As histórias (continuação)',
+    bookIndexTitle: 'As histórias',
+    bookLevelDetailed: 'Detalhada',
     bookLevelSimple: 'Simples',
-    bookName: 'Natal Colorido',
+    bookLiliText: 'Oi, eu sou a Lili, uma ovelhinha curiosa. Vou passear com você por todas as histórias. Procure por mim em cada página!',
+    bookLiliTitle: 'Conheça a Lili',
+    bookName: 'Bíblia Colorida',
     bookOwnerAge: 'Idade:',
     bookOwnerBanner: 'Este livro pertence a',
-    crispimMailCertificateDate: 'Data',
-    crispimMailCertificateKicker: 'Certificado oficial',
-    crispimMailCertificateLead: 'O Crispim confirma que',
-    crispimMailCertificatePageTitle: 'Certificado da Lista dos Bonzinhos',
-    crispimMailCertificateReason: 'Por espalhar carinho e alegria o ano todo.',
-    crispimMailCertificateSeal: 'Polo Norte',
-    crispimMailCertificateStatement: 'está na Lista dos Bonzinhos deste Natal!',
-    crispimMailCertificateTitle: 'Lista dos Bonzinhos',
-    crispimMailColoringPageTitle: 'Cartões para pintar',
-    crispimMailContentsCertificate: 'Certificado da Lista dos Bonzinhos.',
-    crispimMailContentsGiftCard: 'Extra: cartão para quem dá o livro de presente.',
-    crispimMailContentsLetter: 'Cartinha para o Crispim.',
-    crispimMailContentsReply: 'Resposta do Crispim, para você completar.',
-    crispimMailContentsTitle: 'O que vem aqui',
-    crispimMailCoverLead:
-      'A cartinha para o Crispim, a resposta dele e o certificado da Lista dos Bonzinhos',
-    crispimMailCoverTitleFirstLine: 'Correio do',
-    crispimMailCoverTitleSecondLine: 'Crispim',
-    crispimMailCutHole: 'Fure o círculo da etiqueta e passe uma fita.',
-    crispimMailCutLines: 'Recorte nas linhas tracejadas.',
-    crispimMailCutNames: 'Escreva os nomes nas linhas de "Para" e "De".',
-    crispimMailCutTitle: 'Para recortar',
-    crispimMailFrom: 'De:',
-    crispimMailGiftCardKicker: 'Presente de Natal',
-    crispimMailGiftCardNote:
-      'Para quem dá o Natal Colorido de presente: imprima este cartão ou mande a imagem dele pelo WhatsApp.',
-    crispimMailGiftCardPageTitle: 'Extra: cartão de presente',
-    crispimMailGiftCardTitle: 'Você ganhou um livro de colorir!',
-    crispimMailGreetingDreams: 'Doces sonhos de Natal!',
-    crispimMailGreetingGift: 'Você é um presente!',
-    crispimMailGreetingGlad: 'Que alegria ter você!',
-    crispimMailGreetingHappyHolidays: 'Boas Festas!',
-    crispimMailGreetingHoHoHo: 'Ho, ho, ho!',
-    crispimMailGreetingHug: 'Um abraço bem quentinho!',
-    crispimMailGreetingJoy: 'Um Natal cheio de alegria!',
-    crispimMailGreetingLetter: 'Uma cartinha para você!',
-    crispimMailGreetingLight: 'Você ilumina o meu Natal!',
-    crispimMailGreetingLove: 'Eu amo você!',
-    crispimMailGreetingMagic: 'Magia de Natal para você!',
-    crispimMailGreetingMerryChristmas: 'Feliz Natal!',
-    crispimMailGreetingNewYear: 'Feliz Ano Novo!',
-    crispimMailGreetingShine: 'Que o seu Natal brilhe!',
-    crispimMailGreetingSweet: 'Um Natal bem docinho!',
-    crispimMailGreetingTogether: 'Natal é estar junto!',
-    crispimMailIntro:
-      'Para viver a magia do Natal em família: a criança escreve para o Crispim, recebe a resposta dele e entra na Lista dos Bonzinhos.',
-    crispimMailLetterDrawing: 'Meu desenho para você:',
-    crispimMailLetterGreeting: 'Querido Crispim,',
-    crispimMailLetterLearned: 'Este ano, eu aprendi a',
-    crispimMailLetterLiked: 'Este ano, eu gostei muito de',
-    crispimMailLetterName: 'Meu nome é',
-    crispimMailLetterPageTitle: 'Cartinha para o Crispim',
-    crispimMailLetterWish: 'Meu pedido de Natal é',
-    crispimMailName: 'Correio do Crispim',
-    crispimMailPrintColor:
-      'A cartinha e os cartões para pintar saem bem em preto e branco. As outras páginas ficam lindas em cores.',
-    crispimMailReplyClosing: 'Com carinho,',
-    crispimMailReplyFriends: 'A Rubi me contou que você adora',
-    crispimMailReplyGoodDeed: 'Eu vi que este ano você',
-    crispimMailReplyKicker: 'Direto do Polo Norte',
-    crispimMailReplyOpening:
-      'Recebi a sua cartinha e fiquei muito feliz! A Rubi e o Algodão leram junto comigo.',
-    crispimMailReplyPageTitle: 'Resposta do Crispim',
-    crispimMailReplyWish: 'Fiquei muito orgulhoso de você. Tenha um Natal cheio de amor e alegria!',
-    crispimMailTagTitle: 'Feliz Natal!',
-    crispimMailTagsPageTitle: 'Etiquetas para os presentes',
-    crispimMailTo: 'Para:',
-    crispimMailUseLetter: 'Deixe a cartinha perto da árvore para o Crispim buscar.',
-    crispimMailUseReply: 'Na véspera, troque a cartinha pela resposta e pelo certificado.',
-    crispimMailUseTitle: 'Como usar',
-    freeSampleInviteLead: 'Gostou do Crispim?',
-    freeSampleInviteText: 'Venha pintar a turma toda:',
-    numberedBookExample:
-      'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
+    bookTalkLabel: 'Para conversar pintando:',
+    classKitAttendanceTitle: 'Quem veio hoje?',
+    classKitCardsIntro: 'Recorte os cartões e entregue um por aluno no fim da aula. Atrás, a criança pode desenhar a história.',
+    classKitCardsTitle: 'Cartões do versículo',
+    classKitCertificateReason: 'que participou das aulas com as histórias da Bíblia Colorida.',
+    classKitCertificateTitle: 'Certificado da turma',
+    classKitCoverLead: 'Licença para a sala de aula, a escola dominical e a catequese, com atividades extras',
+    classKitCoverTitleFirstLine: 'Kit Turma',
+    classKitCoverTitleSecondLine: 'EBD & Catequese',
+    classKitGuideClosing: 'Encerre com uma oração simples ou um momento de gratidão, do jeito da sua comunidade.',
+    classKitGuideColor: 'Entregue a página impressa e os lápis. Enquanto pintam, faça a pergunta da Lili.',
+    classKitGuideIntro: 'Uma aula curta para cada história, do jeito que preferir:',
+    classKitGuideRead: 'Leia a história na sua Bíblia e o versículo da página em voz alta.',
+    classKitGuideShare: 'Peça que cada criança mostre o desenho e diga uma palavra sobre a história.',
+    classKitGuideTitle: 'Como usar com a turma',
+    classKitGuideVerse: 'Entregue o cartão do versículo para levar para casa.',
+    classKitLicenseText: 'Com este kit, a pessoa que comprou pode imprimir as páginas do livro Bíblia Colorida e deste kit para usar com as próprias turmas: sala de aula, escola dominical, catequese, ministério infantil ou grupo de crianças da igreja. Imprima quantas cópias precisar para os alunos.',
+    classKitLicenseLimit: 'Não é permitido vender, compartilhar o PDF ou publicar as páginas na internet. Cada professor ou catequista com turma própria precisa do seu kit.',
+    classKitLicenseTitle: 'Licença de uso para turmas',
+    classKitName: 'Kit Turma EBD & Catequese',
+    classKitStudentName: 'Nome',
+    freeSampleInviteLead: 'Gostou da arca de Noé?',
+    freeSampleInviteText: 'Conheça todas as histórias:',
+    numberedBookExample: 'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
     numberedBookHelp: 'Imprima em folha A4, na vertical, com a opção "Ajustar à página".',
     numberedBookHowToTitle: 'Como pintar por número',
-    numberedBookStepFree:
-      'Áreas sem número são livres: pinte com a cor que quiser ou deixe em branco.',
+    numberedBookStepFree: 'Áreas sem número são livres: pinte com a cor que quiser ou deixe em branco.',
     numberedBookStepLegend: 'No pé da página, cada número mostra uma cor e o nome dela.',
     numberedBookStepNumbers: 'Cada área do desenho tem um número.',
-    numberedBookTitle: 'Natal Colorido: pinte por número',
+    numberedBookTitle: 'Bíblia Colorida: pinte por número',
     numberedBookTitleFirstLine: 'Pinte por',
     numberedBookTitleSecondLine: 'número',
     sampleWatermark: 'AMOSTRA',
@@ -528,12 +507,12 @@ export function bookHelp(email: string): string {
   return `Precisa de ajuda? Escreva para ${email}`;
 }
 
-export function bookHowToIntro(drawingCount: number): string {
-  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} para a criança pintar do jeito que quiser. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
+export function bookHowToIntro(storyCount: number): string {
+  return `${countForm(storyCount, 'É', 'São')} ${countedText(storyCount, 'história', 'histórias')} da Bíblia para a criança pintar do jeito que quiser. Escolha uma, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
 }
 
 export function bookHowToLevelDetailed(minimumAge: number, maximumAge: number): string {
-  return `Detalhados: cenas para ${ageRange(minimumAge, maximumAge)}.`;
+  return `Detalhadas: cenas com mais partes, para ${ageRange(minimumAge, maximumAge)}.`;
 }
 
 export function bookHowToLevelSimple(minimumAge: number, maximumAge: number): string {
@@ -544,76 +523,36 @@ export function bookHowToPrintPaper(paperWeightInGrams: number): string {
   return `Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de ${groupedNumber(paperWeightInGrams)} g ou mais.`;
 }
 
-export function coverLead(drawingCount: number): string {
-  return `${countedText(drawingCount, 'desenho', 'desenhos')} de Natal com Crispim, Rubi, Algodão e a turma toda`;
+export function bumpPrice(price: string): string {
+  return `+${price}`;
 }
 
-export function crispimMailContentsColoringCards(cardCount: number): string {
-  return `${countedText(cardCount, 'cartão', 'cartões')} para pintar, ${countForm(cardCount, 'simples ou detalhado', 'simples e detalhados')}.`;
+export function classKitCardsCount(cardCount: number): string {
+  return `${countedText(cardCount, 'cartão', 'cartões')} com o versículo de cada história.`;
 }
 
-export function crispimMailContentsTags(tagCount: number): string {
-  return `${countedText(tagCount, 'etiqueta', 'etiquetas')} para os presentes.`;
+export function classKitContents(storyCount: number): string {
+  return `${countedText(storyCount, 'história', 'histórias')} para imprimir para toda a turma, um roteiro de aula, cartões do versículo, chamada e certificado da turma.`;
 }
 
-export function crispimMailCoverBonus(cardCount: number, tagCount: number): string {
-  return `Com ${countedText(cardCount, 'cartão', 'cartões')} para pintar e ${countedText(tagCount, 'etiqueta', 'etiquetas')} de presente`;
-}
-
-export function crispimMailLetterAge(age: string): string {
-  return `Tenho ${age} anos.`;
-}
-
-export function crispimMailPrintPaper(paperWeightInGrams: number): string {
-  return `Papel de ${groupedNumber(paperWeightInGrams)} g deixa tudo mais firme. Sulfite comum também serve.`;
-}
-
-export function crispimMailReplyGreeting(name: string): string {
-  return `Olá, ${name}!`;
-}
-
-export function discountPercent(percent: number): string {
-  return `${String(percent)}%`;
-}
-
-export function exitOfferPriceText(drawingCount: number, priceRise: string): string {
-  return `${countForm(drawingCount, 'É o mesmo', 'São os mesmos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, só que ${priceRise} mais ${countForm(drawingCount, 'caro', 'caros')}. Compre agora e receba no seu e-mail em alguns instantes.`;
-}
-
-export function exitOfferPriceTitle(regularPriceDayNumber: number): string {
-  return `No dia ${groupedNumber(regularPriceDayNumber)}, você paga o dobro`;
-}
-
-export function exitOfferText(drawingCount: number): string {
-  return `O livro chega no seu e-mail em alguns instantes. Imprima hoje, junte todo mundo na mesa e ${countForm(drawingCount, 'pinte o', 'escolha o primeiro dos')} ${countedText(drawingCount, 'desenho', 'desenhos')}.`;
+export function coverLead(storyCount: number): string {
+  return `${countedText(storyCount, 'história', 'histórias')} da Bíblia para colorir, com a ovelhinha Lili`;
 }
 
 export function faqAgeAnswer(minimumAge: number, maximumAge: number): string {
-  return `De ${ageRange(minimumAge, maximumAge)}. Os desenhos simples, com uma estrela, têm formas grandes, para as crianças menores. Os detalhados, com duas estrelas, trazem cenas para as maiores.`;
-}
-
-export function faqContentsAnswer(drawingCount: number): string {
-  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} só com o contorno, ${countForm(drawingCount, 'pronto', 'prontos')} para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.`;
+  return `De ${ageRange(minimumAge, maximumAge)}. As histórias simples, com uma estrela, têm formas grandes, para as crianças menores. As detalhadas, com duas estrelas, trazem cenas com mais partes para as maiores.`;
 }
 
 export function faqGuaranteeAnswer(dayCount: number): string {
-  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta. Nesse caso, ou se precisar de ajuda, escreva para`;
-}
-
-export function faqPayment(paymentMethods: string): string {
-  return `. Aceitamos ${paymentMethods}`;
-}
-
-export function faqPriceUntil(lastDayNumber: number): string {
-  return `até ${groupedNumber(lastDayNumber)} de dezembro. A partir do dia ${groupedNumber(lastDayNumber + 1)},`;
+  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta, sem precisar explicar. Nesse caso, ou se precisar de ajuda, escreva para`;
 }
 
 export function faqPrintAnswer(paperWeightInGrams: number): string {
-  return `Em qualquer impressora, em folha A4. Imprima quantas vezes quiser e só as páginas escolhidas. ${bookHowToPrintPaper(paperWeightInGrams)}`;
+  return `Em qualquer impressora, em folha A4. Imprima quantas vezes quiser e só as páginas escolhidas. Baixe a página grátis da arca de Noé para testar antes. ${bookHowToPrintPaper(paperWeightInGrams)}`;
 }
 
 export function footerSignature(year: number): string {
-  return `© ${String(year)} Natal Colorido`;
+  return `© ${String(year)} Bíblia Colorida`;
 }
 
 export function gameColorCount(colorCount: number): string {
@@ -629,7 +568,7 @@ export function gameDoneSummary(minuteCount: number): string {
 }
 
 export function gamePreviewText(minimumAge: number): string {
-  return `Um jogo para pintar no celular ou no tablet, com a mesma turma do livro. ${minimumAgeNote(minimumAge)}.`;
+  return `Um jogo para pintar no celular ou no tablet, com as mesmas histórias do livro e sem aplicativo. ${minimumAgeNote(minimumAge)}.`;
 }
 
 export function gameProgressText(percent: number): string {
@@ -644,24 +583,28 @@ export function guaranteeNote(dayCount: number): string {
   return `Garantia de ${countedText(dayCount, 'dia', 'dias')} com devolução do seu dinheiro.`;
 }
 
-export function heroBookLabel(drawingCount: number): string {
-  return `Livro digital com ${countedText(drawingCount, 'desenho', 'desenhos')}`;
+export function heroBookLabel(storyCount: number): string {
+  return `Livro digital com ${countedText(storyCount, 'história', 'histórias')}`;
 }
 
-export function heroTitle(drawingCount: number): string {
-  return `${countedText(drawingCount, 'desenho', 'desenhos')} de Natal para imprimir hoje e`;
+export function includedPages(storyCount: number): string {
+  return `${countedText(storyCount, 'história', 'histórias')} da Bíblia, ${countForm(storyCount, 'simples ou detalhada', 'simples e detalhadas')}`;
 }
 
-export function includedPages(drawingCount: number): string {
-  return `${countedText(drawingCount, 'desenho', 'desenhos')} de Natal, ${countForm(drawingCount, 'simples ou detalhado', 'simples e detalhados')}`;
+export function includedTestaments(oldCount: number, newCount: number): string {
+  return `${groupedNumber(oldCount)} do Antigo Testamento e ${groupedNumber(newCount)} do Novo Testamento.`;
+}
+
+export function metaDescription(minimumAge: number, maximumAge: number): string {
+  return `Bíblia Colorida: livro bíblico de colorir em PDF para crianças de ${ageRange(minimumAge, maximumAge)}, com histórias do Antigo e do Novo Testamento, versículos, perguntas para os pais e um jogo de pintar no celular.`;
 }
 
 export function minimumAgeNote(minimumAge: number): string {
   return `Ideal a partir de ${countedText(minimumAge, 'ano', 'anos')}`;
 }
 
-export function numberedBookLead(drawingCount: number): string {
-  return `${countForm(drawingCount, 'O mesmo', 'Os mesmos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, com um número em cada área e a cor certa no pé da página`;
+export function numberedBookLead(storyCount: number): string {
+  return `${countForm(storyCount, 'A mesma', 'As mesmas')} ${countedText(storyCount, 'história', 'histórias')}, com um número em cada área e a cor certa no pé da página`;
 }
 
 export function numberedBookStepOrder(firstNumber: number): string {
@@ -669,35 +612,23 @@ export function numberedBookStepOrder(firstNumber: number): string {
 }
 
 export function paymentSummary(guaranteeDayCount: number): string {
-  return `Pix ou cartão · Garantia de ${countedText(guaranteeDayCount, 'dia', 'dias')}`;
-}
-
-export function priceDeadline(lastDayNumber: number, monthNumber: number): string {
-  return `até ${groupedNumber(lastDayNumber)}/${groupedNumber(monthNumber)}`;
-}
-
-export function priceNote(lastDayNumber: number): string {
-  return `até ${groupedNumber(lastDayNumber)} de dezembro`;
-}
-
-export function priceNoteLastDays(lastDayNumber: number): string {
-  return `só ${priceNote(lastDayNumber)}`;
+  return `Pix ou cartão · Garantia de ${countedText(guaranteeDayCount, 'dia', 'dias')} · Acesso por e-mail em instantes`;
 }
 
 export function pricePerPage(price: string): string {
-  return `(${price} por desenho)`;
+  return `(${price} por história)`;
 }
 
-export function privacyLinksText(retentionDayCount: number): string {
-  return `Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam. Com seu aceite, guardamos a referência do clique no anúncio por até ${countedText(retentionDayCount, 'dia', 'dias')}. A plataforma de pagamento recebe um código aleatório. Se o pagamento for aprovado, enviamos ao serviço de anúncios a referência, o identificador do pedido, a data, o valor e a moeda.`;
+export function previewsText(minimumAge: number, maximumAge: number): string {
+  return `Cada história ocupa uma folha A4, com traço grosso e formas fechadas para crianças de ${ageRange(minimumAge, maximumAge)}. Troque entre o preto e branco e o colorido para ver uma ideia de como pode ficar.`;
 }
 
 export function privacyUpdated(date: Date): string {
   return `Atualizada em ${longDates.format(date)}.`;
 }
 
-export function sampleNote(sampleCount: number, drawingCount: number): string {
-  return `Você está vendo ${groupedNumber(sampleCount)} ${countForm(drawingCount, 'do', 'dos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.`;
+export function sampleNote(sampleCount: number, storyCount: number): string {
+  return `Você está vendo ${groupedNumber(sampleCount)} ${countForm(storyCount, 'da', 'das')} ${countedText(storyCount, 'história', 'histórias')}, em tamanho reduzido. Abra uma página para ampliar. As cores do modo colorido são só uma ideia.`;
 }
 
 export function samplesMoreCount(sampleCount: number): string {
@@ -705,7 +636,17 @@ export function samplesMoreCount(sampleCount: number): string {
 }
 
 export function shareMessage(url: string): string {
-  return `Achei este livro de colorir de Natal para as crianças: ${url}`;
+  return `Achei este livro bíblico de colorir para as crianças: ${url}`;
+}
+
+export function storyNumber(testament: string, number: number): string {
+  return `${testament} · ${groupedNumber(number)}`;
+}
+
+export function verseReference(reference: VerseReferenceParts): string {
+  const book = reference.bookOrdinal == null ? reference.bookName : `${groupedNumber(reference.bookOrdinal)} ${reference.bookName}`;
+  const verse = reference.verseNumber == null ? '' : `:${groupedNumber(reference.verseNumber)}`;
+  return `${book} ${groupedNumber(reference.chapterNumber)}${verse}`;
 }
 
 export function viewSlide(label: string): string {
@@ -719,3 +660,10 @@ export function zoomPageLabel(title: string): string {
 function ageRange(minimumAge: number, maximumAge: number): string {
   return `${groupedNumber(minimumAge)} a ${countedText(maximumAge, 'ano', 'anos')}`;
 }
+
+export type VerseReferenceParts = {
+  bookName: string;
+  bookOrdinal: number | null;
+  chapterNumber: number;
+  verseNumber: number | null;
+};

@@ -1,5 +1,5 @@
 import { bookCopy } from '#source/copy';
-import { DrawingLevel } from '#source/game-drawings';
+import { DrawingLevel } from '#source/drawing-level';
 import { starPath } from '#source/star-path';
 
 const DETAILED_STAR_COUNT = 2;

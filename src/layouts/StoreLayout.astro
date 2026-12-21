@@ -1,6 +1,5 @@
 ---
 import CookieBanner from '#components/CookieBanner.astro';
-import ExitOffer from '#components/ExitOffer.astro';
 import Footer from '#components/Footer.astro';
 import Header from '#components/Header.astro';
 import MobileBar from '#components/MobileBar.astro';
@@ -10,7 +9,8 @@ import StoreNavigation from '#components/StoreNavigation.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { CookieBannerVariant } from '#source/props/cookie-banner-variant';
-import { copy } from '#source/copy';
+import { ageRangesInYears } from '#source/age-ranges';
+import { copy, metaDescription } from '#source/copy';
 import {
   inlineScripts,
   scriptHash,
@@ -22,7 +22,6 @@ import {
   metaPixelIdentifier,
   metaPixelScript,
 } from '#source/meta-pixel';
-import { pricePhaseOn } from '#source/offer-calendar';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
 import { shareImage } from '#source/share-image';
 import { StorePage } from '#source/props/store-page';
@@ -33,7 +32,10 @@ import { productStructuredData } from '#source/structured-data';
 type Props = { description?: string; page: StorePage; title?: string };
 
 const {
-  description = copy.text.metaDescription,
+  description = metaDescription(
+    ageRangesInYears.book.minimum,
+    ageRangesInYears.book.maximum,
+  ),
   page,
   title = copy.text.pageTitle,
 } = Astro.props;
@@ -63,16 +65,11 @@ for (const hash of inlineScriptHashes) {
 const productData = isHome
   ? productStructuredData({
       imageUrl: new URL(shareImage.path, productionUrl(siteAddress)).href,
-      now: new Date(),
       pageUrl: canonicalUrl,
     })
   : null;
 ---
-<BaseLayout
-  description={description}
-  pricePhase={pricePhaseOn(new Date())}
-  title={title}
->
+<BaseLayout description={description} title={title}>
   <Fragment slot="head">
     <meta content="website" property="og:type" />
     <meta content="pt_BR" property="og:locale" />
@@ -99,7 +96,6 @@ const productData = isHome
     <script is:inline set:html={inlineScripts.enhancement} />
     {pixelScript != null && <script is:inline set:html={pixelScript} />}
   </Fragment>
-  <script is:inline set:html={inlineScripts.pricePhase} />
   <SkipLink />
   <Header logoHref="/">
     <StoreNavigation />
@@ -114,12 +110,10 @@ const productData = isHome
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <Footer hasExitOffer />
+    <Footer />
   </div>
   <CookieBanner variant={CookieBannerVariant.COMPACT} />
   <MobileBar shouldWaitForHero={isHome} />
-  <ExitOffer />
-  <script is:inline set:html={inlineScripts.phaseTexts} />
   {replayOptions != null && (
     <div
       data-options={replayOptions}

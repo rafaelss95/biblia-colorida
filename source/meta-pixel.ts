@@ -5,7 +5,6 @@ import {
   COOKIE_REFUSED_EVENT_NAME,
 } from '#source/cookie-consent';
 import { copy } from '#source/copy';
-import { PricePhase } from '#source/offer-calendar';
 import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;
@@ -13,7 +12,7 @@ const META_PIXEL_ENABLED_VALUE = 'on';
 const PIXEL_LIBRARY_ADDRESS = 'https://connect.facebook.net/en_US/fbevents.js';
 const pixelStartCommand = ['in', 'it'].join('');
 const productDetails = {
-  content_ids: ['natal-colorido'],
+  content_ids: ['biblia-colorida'],
   content_name: copy.text.ebookTitle,
   content_type: 'product',
   currency: 'BRL',
@@ -87,11 +86,8 @@ ${storeEventsScript()}
 
 function storeEventsScript(): string {
   return `${storeSignalScript({
-    offerValue: String(prices.offerInCents / CENTS_PER_REAL_COUNT),
     other: JSON.stringify(OTHER_CHECKOUT_LOCATION),
-    product: JSON.stringify(productDetails),
-    regularPhase: JSON.stringify(PricePhase.REGULAR),
-    regularValue: String(prices.regularInCents / CENTS_PER_REAL_COUNT),
+    product: JSON.stringify({ ...productDetails, value: prices.bookInCents / CENTS_PER_REAL_COUNT }),
     seenMargin: JSON.stringify(SECTION_SEEN_MARGIN),
   })}
 ${storeLifecycleScript()}`;
@@ -100,7 +96,7 @@ ${storeLifecycleScript()}`;
 function storeLifecycleScript(): string {
   return `  const trackStore = () => {
     if (isHalted || storeElement() == null) return;
-    fbq('track', 'ViewContent', { ...product, value: value() });
+    fbq('track', 'ViewContent', product);
     sendWhenSeen('[data-part="previews"]', 'ViewSamples');
     sendWhenSeen('[data-part="offer"]', 'ViewOffer');
     clickListener = onStoreClick;
@@ -122,23 +118,15 @@ function storeLifecycleScript(): string {
   };`;
 }
 
-function storeSignalScript({
-  offerValue,
-  other,
-  product,
-  regularPhase,
-  regularValue,
-  seenMargin,
-}: StoreSignalValues): string {
+function storeSignalScript({ other, product, seenMargin }: StoreSignalValues): string {
   return `  const product = ${product};
   const observers = [];
   let clickListener = null;
-  const storeElement = () => document.querySelector('[data-price-phase]');
-  const value = () => (storeElement()?.dataset.pricePhase === ${regularPhase} ? ${regularValue} : ${offerValue});
+  const storeElement = () => document.querySelector('[data-checkout-origin]');
   const locationOf = (element) => element.closest('[data-checkout-location]')?.dataset.checkoutLocation ?? ${other};
   const send = (name, details) => {
     if (isHalted) return;
-    fbq('trackCustom', name, { ...product, ...details, value: value() });
+    fbq('trackCustom', name, { ...product, ...details });
   };
   const sendWhenSeen = (selector, name) => {
     const section = document.querySelector(selector);
@@ -155,7 +143,7 @@ function storeSignalScript({
     if (isHalted || !(event.target instanceof Element)) return;
     const buyButton = event.target.closest('[data-part="buy-button"]');
     if (buyButton != null) {
-      send('BuyButtonClick', { location: locationOf(buyButton) });
+      fbq('track', 'InitiateCheckout', { ...product, location: locationOf(buyButton) });
       return;
     }
     const zoom = event.target.closest('[data-part="page-zoom"]');
@@ -167,11 +155,4 @@ export type MetaPixelEnvironment = { flag: string | null; identifier: string | n
 
 export type MetaPixelProcessEnvironment = { META_PIXEL_ENABLED?: string; META_PIXEL_ID?: string };
 
-type StoreSignalValues = {
-  offerValue: string;
-  other: string;
-  product: string;
-  regularPhase: string;
-  regularValue: string;
-  seenMargin: string;
-};
+type StoreSignalValues = { other: string; product: string; seenMargin: string };

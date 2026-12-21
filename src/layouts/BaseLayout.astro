@@ -6,13 +6,14 @@ import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-nor
 import '#styles/main.css';
 import { GAME_PATH } from '#source/game-drawings';
 import { inlineScripts, scriptHash } from '#source/inline-scripts';
+import { META_DOMAIN_VERIFICATION } from '#source/meta-domain-verification';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild } from '#source/site-url';
 import { webAnalyticsBeacon, WEB_ANALYTICS_TOKEN } from '#source/web-analytics';
 
-type Props = { description: string; pricePhase?: string; title: string };
+type Props = { description: string; title: string };
 
-const { description, pricePhase, title } = Astro.props;
+const { description, title } = Astro.props;
 const isProduction = isProductionBuild(siteAddress);
 const analyticsBeacon = webAnalyticsBeacon(WEB_ANALYTICS_TOKEN, isProduction);
 const maskedGameAddress = btoa(GAME_PATH);
@@ -28,6 +29,12 @@ Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
     />
     <meta content={description} name="description" />
     <title>{title}</title>
+    {META_DOMAIN_VERIFICATION != null && (
+      <meta
+        content={META_DOMAIN_VERIFICATION}
+        name="facebook-domain-verification"
+      />
+    )}
     <slot name="head" />
     <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
     <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
@@ -51,7 +58,6 @@ Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
       class="store"
       data-game-address={maskedGameAddress}
       data-part="store"
-      data-price-phase={pricePhase}
       data-theme="light"
     >
       <script is:inline set:html={inlineScripts.theme} />

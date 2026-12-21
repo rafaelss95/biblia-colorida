@@ -13,11 +13,14 @@ import { BuyButtonVariant } from '#source/props/buy-button-variant';
 import { ButtonWidth } from '#source/props/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { CheckoutLocation } from '#source/checkout-location';
-import { copy, sampleNote, samplesMoreCount } from '#source/copy';
+import { ageRangesInYears } from '#source/age-ranges';
+import { copy, previewsText, sampleNote, samplesMoreCount } from '#source/copy';
 import { samplePages } from '#source/ebook';
-import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { gameDrawings } from '#source/game-drawings';
+import { DrawingLevel } from '#source/drawing-level';
 import { PageShape } from '#source/props/page-shape';
 import { StoryCharacter } from '#source/story-character';
+import { stories } from '#source/stories';
 import { BuyButtonElement } from '#source/props/buy-button-element';
 import { BuyButtonShape } from '#source/props/buy-button-shape';
 import type { EdgeSlope } from '#source/props/edge-slope';
@@ -31,8 +34,7 @@ const levelLabels = {
 } satisfies Record<DrawingLevel, string>;
 const samples = samplePages.map(({ image, title }) => ({
   image,
-  level:
-    gameDrawings.find(({ id }) => id === image)?.level ?? DrawingLevel.SIMPLE,
+  level: stories.find(({ id }) => id === image)?.level ?? DrawingLevel.SIMPLE,
   title,
 }));
 const checkoutLocation = CheckoutLocation.PREVIEWS;
@@ -41,18 +43,23 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
   class="section section-blue"
   data-checkout-location={checkoutLocation}
   data-part="previews"
-  id="desenhos"
+  id="paginas"
 >
   <SectionEdge slope={slope} />
   <div class="container section-stack">
     <SectionHeading
-      character={StoryCharacter.RUBI}
+      character={StoryCharacter.LILI}
       eyebrow={copy.text.navigationDrawings}
       shouldReveal
       slope={slope}
       title={copy.text.previewsTitle}
     >
-      {copy.text.previewsText}
+      {
+        previewsText(
+          ageRangesInYears.book.minimum,
+          ageRangesInYears.book.maximum,
+        )
+      }
     </SectionHeading>
     <div class="previews-gallery" data-mode="line" data-part="preview-gallery">
       <div class="previews-toolbar">
@@ -66,12 +73,13 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
               colorImage={sampleImages[page.image].color}
               image={sampleImages[page.image].line}
               imageSizing={samplePhotoSizing}
+              shape={PageShape.SHEET}
             >
               <PageZoom
                 color={sampleImages[page.image].color}
                 line={sampleImages[page.image].line}
                 name={page.image}
-                shape={PageShape.SAMPLE}
+                shape={PageShape.SHEET}
                 title={page.title}
               />
               <DrawingMeta
@@ -185,7 +193,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
 
   .previews-sample-more-body {
     align-items: center;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 210 / 297;
     display: flex;
     flex-direction: column;
     gap: var(--space-8);

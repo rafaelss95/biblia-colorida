@@ -1,5 +1,5 @@
-export const COOKIE_CHOICE_STORAGE_KEY = 'natal-colorido:cookie-choice';
-export const COOKIE_REFUSED_EVENT_NAME = 'natal-colorido:cookies-refused';
+export const COOKIE_CHOICE_STORAGE_KEY = 'biblia-colorida:cookie-choice';
+export const COOKIE_REFUSED_EVENT_NAME = 'biblia-colorida:cookies-refused';
 
 export enum CookieChoice {
   ACCEPTED = 'accepted',

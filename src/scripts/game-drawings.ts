@@ -1,4 +1,4 @@
-import type { DrawingLevel } from '#source/game-drawings';
+import type { DrawingLevel } from '#source/drawing-level';
 import type { DrawingProgress } from '#source/paint-progress';
 import { isHidden, requiredElement } from '#scripts/elements';
 import { loadProgress } from '#scripts/game-storage';

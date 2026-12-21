@@ -1,4 +1,3 @@
-import { trackClick } from '#scripts/ad-reference';
 import { savedText, saveText } from '#scripts/browser-storage';
 import { isHidden, requiredElement } from '#scripts/elements';
 import { startSessionReplay } from '#scripts/session-replay';
@@ -20,7 +19,6 @@ function applyChoice(choice: CookieChoice): void {
   switch (choice) {
     case CookieChoice.ACCEPTED:
       startSessionReplay();
-      trackClick();
       return;
     case CookieChoice.REFUSED:
       document.dispatchEvent(new Event(COOKIE_REFUSED_EVENT_NAME));

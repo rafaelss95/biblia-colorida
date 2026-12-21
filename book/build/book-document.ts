@@ -11,12 +11,10 @@ import {
   numberedSampleSheet,
 } from '#build/numbered-sheets';
 import {
-  adventSheet,
-  castSheet,
-  castStyles,
   certificateSheet,
   closingSheet,
   indexSheets,
+  liliSheet,
   ownerSheet,
 } from '#build/shared-sheets';
 import { bookCopy } from '#source/copy';
@@ -27,16 +25,15 @@ export function bookDocument(assets: BookAssets): string {
       coverSheet(assets),
       ownerSheet(assets),
       howToSheet(),
+      liliSheet(assets),
       gameSheet(assets),
-      castSheet(assets),
       indexSheets(assets),
       coloringSheets(assets),
-      adventSheet(assets),
       certificateSheet(assets),
       ideasSheets(assets),
       closingSheet(assets),
     ].join(''),
-    styles: [styleSheet('book.css'), styleSheet('site-invite.css'), castStyles()],
+    styles: [styleSheet('book.css'), styleSheet('site-invite.css')],
     title: bookCopy.text.bookName,
   });
 }
@@ -50,10 +47,8 @@ export function numberedBookDocument(
       numberedCoverSheet(assets),
       ownerSheet(assets),
       numberedHowToSheet(assets),
-      castSheet(assets),
       indexSheets(assets),
       numberedPageSheets(assets, analyses),
-      adventSheet(assets),
       certificateSheet(assets),
       answersSheets(assets),
       closingSheet(assets),
@@ -62,7 +57,6 @@ export function numberedBookDocument(
       styleSheet('book.css'),
       styleSheet('numbered-book.css'),
       styleSheet('site-invite.css'),
-      castStyles(),
       legendStyles(analyses),
     ],
     title: bookCopy.text.numberedBookTitle,
@@ -72,7 +66,7 @@ export function numberedBookDocument(
 export function bookPageDocument(sheet: string): string {
   return htmlDocument({
     body: sheet,
-    styles: [styleSheet('book.css'), styleSheet('site-invite.css'), castStyles()],
+    styles: [styleSheet('book.css'), styleSheet('site-invite.css')],
     title: bookCopy.text.bookName,
   });
 }
@@ -87,7 +81,6 @@ export function numberedPageDocument(
       styleSheet('book.css'),
       styleSheet('numbered-book.css'),
       styleSheet('site-invite.css'),
-      castStyles(),
       legendStyles(analyses),
     ],
     title: bookCopy.text.numberedBookTitle,

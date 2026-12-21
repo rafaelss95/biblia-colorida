@@ -1,5 +1,4 @@
 ---
-import LightString from '#components/LightString.astro';
 import StoreLayout from '#layouts/StoreLayout.astro';
 import Faq from '#sections/Faq.astro';
 import FinalCallToAction from '#sections/FinalCallToAction.astro';
@@ -12,7 +11,6 @@ import { EdgeSlope } from '#source/props/edge-slope';
 import { StorePage } from '#source/props/store-page';
 ---
 <StoreLayout page={StorePage.HOME}>
-  <LightString isFirst />
   <Hero />
   <Previews slope={EdgeSlope.DOWNHILL} />
   <ForWhom slope={EdgeSlope.UPHILL} />

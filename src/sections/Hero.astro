@@ -5,11 +5,9 @@ import CrayonGrain from '#sections/hero/CrayonGrain.astro';
 import HeroBuy from '#sections/hero/HeroBuy.astro';
 import NightStars from '#sections/hero/NightStars.astro';
 import ProductPair from '#sections/hero/ProductPair.astro';
-import Snowfall from '#sections/hero/Snowfall.astro';
 import { ageRangesInYears } from '#source/age-ranges';
 import { CheckoutLocation } from '#source/checkout-location';
-import { ageNote, copy, heroTitle } from '#source/copy';
-import { gameDrawings } from '#source/game-drawings';
+import { ageNote, copy } from '#source/copy';
 import { HeroDoodle } from '#source/props/hero-doodle';
 import { splitLastWord } from '#source/last-word';
 import { ProductPairVariant } from '#source/props/product-pair-variant';
@@ -24,7 +22,6 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
   data-part="hero"
 >
   <NightStars />
-  <Snowfall />
   <CrayonGrain />
   <div class="container hero-grid">
     <div class="hero-copy">
@@ -37,7 +34,7 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
           <CrayonDoodle doodle={HeroDoodle.STAR} />
         </p>
         <h1 class="hero-title">
-          {heroTitle(gameDrawings.length)}{' '}
+          {copy.text.heroTitleLead}{' '}
           <span class="hero-accent">
             {accentLeadingText}
             <DrawnUnderline>
@@ -49,7 +46,6 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
         <div class="hero-products" data-part="hero-products">
           <ProductPair variant={ProductPairVariant.COMPACT} />
         </div>
-        <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
         <p class="hero-lead">{copy.text.heroLead}</p>
         <CrayonDoodle doodle={HeroDoodle.ARROW} />
       </div>
@@ -142,20 +138,6 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
 
     @media (prefers-reduced-motion: reduce) {
       animation: fade-in var(--duration-800) var(--ease-out) both;
-    }
-  }
-
-  .hero-digital-note {
-    color: var(--text-soft);
-    font-size: var(--font-size-14);
-    line-height: var(--line-height-relaxed);
-
-    @media (--phone-screen) {
-      display: block;
-    }
-
-    @media (--tablet-screen) {
-      display: none;
     }
   }
 

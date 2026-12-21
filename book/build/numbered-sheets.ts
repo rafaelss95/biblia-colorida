@@ -1,6 +1,6 @@
 import type { BookAssets } from '#build/book-assets';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
-import type { DrawingLevel } from '#source/game-drawings';
+import type { DrawingLevel } from '#source/drawing-level';
 import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-assets';
 import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
 import { escapeHtml } from '#build/html-text';
@@ -62,7 +62,7 @@ export function numberedCoverSheet(assets: BookAssets): string {
   const numberedBookTitleSecondLineHtml = escapeHtml(bookCopy.text.numberedBookTitleSecondLine);
   const numberedBookLeadHtml = escapeHtml(numberedBookLead(gameDrawings.length));
   const numberedBookBadgeHtml = escapeHtml(minimumAgeNote(ageRangesInYears.paintByNumber.minimum));
-  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${numberedBookTitleFirstLineHtml}<br>${numberedBookTitleSecondLineHtml}</h1><p class="cover-lead">${numberedBookLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${thumbnailUrl(assets, colorVariant('rubi'))}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, colorVariant('fireplace'))}"><img alt="" class="cover-card cover-card-right" src="${thumbnailUrl(assets, colorVariant('train'))}"></div><div class="cover-bottom"><p class="cover-badge">${numberedBookBadgeHtml}</p></div></section>`;
+  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${numberedBookTitleFirstLineHtml}<br>${numberedBookTitleSecondLineHtml}</h1><p class="cover-lead">${numberedBookLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${thumbnailUrl(assets, colorVariant('lost-sheep'))}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, colorVariant('noahs-ark'))}"><img alt="" class="cover-card cover-card-right" src="${thumbnailUrl(assets, colorVariant('jonah-fish'))}"></div><div class="cover-bottom"><p class="cover-badge">${numberedBookBadgeHtml}</p></div></section>`;
 }
 
 export function numberedHowToSheet(assets: BookAssets): string {
@@ -70,7 +70,7 @@ export function numberedHowToSheet(assets: BookAssets): string {
   const numberedBookHowToTitleHtml = escapeHtml(bookCopy.text.numberedBookHowToTitle);
   const numberedBookExampleHtml = escapeHtml(bookCopy.text.numberedBookExample);
   const numberedBookHelpHtml = escapeHtml(bookCopy.text.numberedBookHelp);
-  return `<section class="sheet text-sheet"><h2 class="page-heading">${numberedBookHowToTitleHtml}</h2><ol class="steps">${items}</ol><div class="example"><img alt="" src="${thumbnailUrl(assets, colorVariant('crispim'))}"><p class="intro">${numberedBookExampleHtml}</p></div><p class="help">${numberedBookHelpHtml}</p></section>`;
+  return `<section class="sheet text-sheet"><h2 class="page-heading">${numberedBookHowToTitleHtml}</h2><ol class="steps">${items}</ol><div class="example"><img alt="" src="${thumbnailUrl(assets, colorVariant('rainbow-promise'))}"><p class="intro">${numberedBookExampleHtml}</p></div><p class="help">${numberedBookHelpHtml}</p></section>`;
 }
 
 export function numberedPageSheets(

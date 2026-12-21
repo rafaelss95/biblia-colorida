@@ -31,6 +31,7 @@ import { drawJesusChildren } from '#drawing/scenes/jesus-children';
 import { drawJonahFish } from '#drawing/scenes/jonah-fish';
 import { drawJosephsCoat } from '#drawing/scenes/josephs-coat';
 import { drawLawTablets } from '#drawing/scenes/law-tablets';
+import { drawLili } from '#drawing/scenes/lili';
 import { drawLoavesAndFish } from '#drawing/scenes/loaves-and-fish';
 import { drawLostSheep } from '#drawing/scenes/lost-sheep';
 import { drawManna } from '#drawing/scenes/manna';
@@ -104,6 +105,7 @@ export const bookPages = [
   scene('dorcas', () => drawDorcas()),
   scene('bonus-owner', () => drawBonusOwner()),
   scene('bonus-certificate', () => drawBonusCertificate()),
+  scene('lili', () => drawLili()),
 ] as const;
 
 function scene(name: string, draw: () => Drawing): BookPage {

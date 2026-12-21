@@ -3,7 +3,8 @@ import { requiredElement } from '#scripts/elements';
 import { showConfetti } from '#scripts/game-effects';
 import { drawSnapshot } from '#scripts/game-sheet';
 import { gameDoneSummary } from '#source/copy';
-import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { gameDrawings } from '#source/game-drawings';
+import { DrawingLevel } from '#source/drawing-level';
 
 const MILLISECONDS_PER_MINUTE_COUNT = 60_000;
 const doneDialog = requiredElement('[data-part="game-done"]', HTMLDialogElement);

@@ -8,7 +8,7 @@ import { freeSample } from '#source/free-sample';
 const bookFolder = join(import.meta.dirname, '..');
 
 async function buildFreeSample(): Promise<void> {
-  const workFolder = mkdtempSync(join(tmpdir(), 'natal-colorido-free-sample-'));
+  const workFolder = mkdtempSync(join(tmpdir(), 'biblia-colorida-free-sample-'));
   try {
     await printDocuments(
       [

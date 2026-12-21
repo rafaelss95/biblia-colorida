@@ -1,16 +1,10 @@
 ---
-import CompareAtPrice from '#components/CompareAtPrice.astro';
-import PhaseContent from '#components/PhaseContent.astro';
-import PhaseText from '#components/PhaseText.astro';
-import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
-import { priceDeadline } from '#source/copy';
-import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
-import { phaseTexts } from '#source/price-texts';
+import { bookPriceText } from '#source/price-texts';
 import { PriceVariant } from '#source/props/price-variant';
 
-type Props = { shouldShowDeadline?: boolean; variant: PriceVariant };
+type Props = { variant: PriceVariant };
 
-const { shouldShowDeadline = false, variant } = Astro.props;
+const { variant } = Astro.props;
 const variantClasses = {
   [PriceVariant.COMPACT]: 'price-deal-compact',
   [PriceVariant.LARGE]: 'price-deal-large',
@@ -18,19 +12,7 @@ const variantClasses = {
 } satisfies Record<PriceVariant, string>;
 ---
 <span class:list={['price-deal', variantClasses[variant]]}>
-  <PhaseContent phases={offerPhases}>
-    <CompareAtPrice variant={variant} />
-  </PhaseContent>
-  <span class="price-deal-now" data-part="price">
-    <PhaseText texts={phaseTexts.price} />
-  </span>
-  {shouldShowDeadline && (
-    <PhaseContent phases={offerPhases}>
-      <span class="price-deal-deadline">
-        {priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER)}
-      </span>
-    </PhaseContent>
-  )}
+  <span class="price-deal-now" data-part="price">{bookPriceText}</span>
 </span>
 <style>
   .price-deal {
@@ -48,11 +30,6 @@ const variantClasses = {
     color: color-mix(in oklab, var(--gold) 60%, var(--paper-white));
     font-size: var(--font-size-20);
     font-weight: 700;
-  }
-
-  .price-deal-deadline {
-    font-weight: 500;
-    white-space: nowrap;
   }
 
   .price-deal-large .price-deal-now {

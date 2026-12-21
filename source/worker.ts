@@ -1,6 +1,4 @@
-import type { PurchaseEnvironment } from '#source/purchase';
 import { GAME_PATH } from '#source/game-drawings';
-import { purchase } from '#source/purchase';
 
 const REDIRECT_STATUS_NUMBER = 302;
 const WELL_KNOWN_PREFIX = '/.well-known/';
@@ -24,11 +22,7 @@ export function missingFileResponse(requestUrl: string): Response {
   return homeRedirect(requestUrl);
 }
 
-function route(request: Request, environment?: PurchaseEnvironment): Response | Promise<Response> {
-  const { pathname } = new URL(request.url);
-  if (environment && (pathname === '/ads/click' || pathname === '/ads/kiwify')) {
-    return purchase(request, environment);
-  }
+function route(request: Request): Response {
   return missingFileResponse(request.url);
 }
 

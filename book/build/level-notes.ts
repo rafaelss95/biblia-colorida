@@ -1,6 +1,6 @@
 import { ageRangesInYears } from '#source/age-ranges';
 import { bookHowToLevelDetailed, bookHowToLevelSimple } from '#source/copy';
-import { DrawingLevel } from '#source/game-drawings';
+import { DrawingLevel } from '#source/drawing-level';
 
 export const levelNotes = [
   {

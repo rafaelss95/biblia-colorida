@@ -28,7 +28,7 @@ test('the inline scripts arrive compact in the built page', async ({ request }) 
   const scriptMarkers = [
     'cookie-banner',
     'dataset.enhanced',
-    'natal-colorido:theme',
+    'biblia-colorida:theme',
     'America/Sao_Paulo',
     'data-phase-text',
   ];

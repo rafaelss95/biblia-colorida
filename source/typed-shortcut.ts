@@ -3,7 +3,6 @@ const TYPING_PAUSE_IN_MILLISECONDS = 1500;
 export enum Shortcut {
   COMPLETE = 'Y29tcGxldGFy',
   COOKIES = 'Y29va2llcw==',
-  EXIT_OFFER = 'b2ZlcnRh',
   GAME = 'am9nbw==',
 }
 

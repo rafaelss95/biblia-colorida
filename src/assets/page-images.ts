@@ -1,23 +1,22 @@
 import type { ImageMetadata } from 'astro';
-import reindeerForestLine from '#assets/pages/reindeer-forest.webp';
-import snowmanFamilyColor from '#assets/pages/snowman-family-color.webp';
-import workshopColor from '#assets/pages/workshop-color.webp';
-import adventSample from '#assets/samples/advent.webp';
+import creationColor from '#assets/pages/creation-color.webp';
+import lostSheepColor from '#assets/pages/lost-sheep-color.webp';
+import noahsArkColor from '#assets/pages/noahs-ark-color.webp';
+import wolfAndLambLine from '#assets/pages/wolf-and-lamb.webp';
 import certificateSample from '#assets/samples/certificate.webp';
 import colorIdeasSample from '#assets/samples/color-ideas.webp';
 import coverSample from '#assets/samples/cover.webp';
-import crispimColorSample from '#assets/samples/crispim-color.webp';
-import crispimLineSample from '#assets/samples/crispim.webp';
+import davidGoliathColorSample from '#assets/samples/david-goliath-color.webp';
+import davidGoliathLineSample from '#assets/samples/david-goliath.webp';
 import drawingSample from '#assets/samples/drawing.webp';
-import gingerbreadHouseColorSample from '#assets/samples/gingerbread-house-color.webp';
-import gingerbreadHouseLineSample from '#assets/samples/gingerbread-house.webp';
+import jesusBirthColorSample from '#assets/samples/jesus-birth-color.webp';
+import jesusBirthLineSample from '#assets/samples/jesus-birth.webp';
+import noahsArkColorSample from '#assets/samples/noahs-ark-color.webp';
+import noahsArkLineSample from '#assets/samples/noahs-ark.webp';
 import numberedSample from '#assets/samples/numbered.webp';
-import sleighColorSample from '#assets/samples/sleigh-color.webp';
-import sleighLineSample from '#assets/samples/sleigh.webp';
 import { BookPage, PageImage, SamplePage } from '#source/ebook';
 
 export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
-  [BookPage.ADVENT]: adventSample,
   [BookPage.CERTIFICATE]: certificateSample,
   [BookPage.COLOR_IDEAS]: colorIdeasSample,
   [BookPage.COVER]: coverSample,
@@ -25,17 +24,15 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.NUMBERED]: numberedSample,
 };
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
-  [PageImage.REINDEER_FOREST_LINE]: reindeerForestLine,
-  [PageImage.SNOWMAN_FAMILY_COLOR]: snowmanFamilyColor,
-  [PageImage.WORKSHOP_COLOR]: workshopColor,
+  [PageImage.CREATION_COLOR]: creationColor,
+  [PageImage.LOST_SHEEP_COLOR]: lostSheepColor,
+  [PageImage.NOAHS_ARK_COLOR]: noahsArkColor,
+  [PageImage.WOLF_AND_LAMB]: wolfAndLambLine,
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {
-  [SamplePage.CRISPIM]: { color: crispimColorSample, line: crispimLineSample },
-  [SamplePage.GINGERBREAD_HOUSE]: {
-    color: gingerbreadHouseColorSample,
-    line: gingerbreadHouseLineSample,
-  },
-  [SamplePage.SLEIGH]: { color: sleighColorSample, line: sleighLineSample },
+  [SamplePage.DAVID_GOLIATH]: { color: davidGoliathColorSample, line: davidGoliathLineSample },
+  [SamplePage.JESUS_BIRTH]: { color: jesusBirthColorSample, line: jesusBirthLineSample },
+  [SamplePage.NOAHS_ARK]: { color: noahsArkColorSample, line: noahsArkLineSample },
 };
 
 export type PageImageSet = { color: ImageMetadata; line: ImageMetadata };
