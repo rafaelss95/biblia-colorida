@@ -56,3 +56,8 @@ test('clamps the label size between ten and thirty pixels', () => {
 test('leaves a thin region without a label', () => {
   expect(placedLabel(squareRows(THIN_SQUARE_SIDE_LENGTH))).toBeNull();
 });
+
+test('keeps the label away from the edge of the image', () => {
+  const rows = Array.from({ length: 21 }, () => `${'#'.repeat(40)}.`);
+  expect(placedLabel(rows)).toMatchObject({ column: 10, row: 10 });
+});

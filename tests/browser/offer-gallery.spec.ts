@@ -5,7 +5,7 @@ import { ColorScheme } from '#tests/browser/color-scheme';
 
 const certificateLabel = copy.text.includedCertificate;
 const LIGHT_SELECTION_RING = /rgb\(31, 74, 57\)/u;
-const DARK_SELECTION_RING = /rgb\(255, 240, 200\)/u;
+const DARK_SELECTION_RING = /rgb\(243, 230, 200\)/u;
 
 test.use({ reducedMotion: 'reduce' });
 
