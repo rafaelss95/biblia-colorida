@@ -12,6 +12,7 @@ type Props = {
 };
 
 const { colorImage, image, imagePart, imageSizing } = Astro.props;
+const quality = imageSizing?.qualityPercent ?? ART_IMAGE_QUALITY_PERCENT;
 const responsiveImage =
   imageSizing == null
     ? {}
@@ -24,7 +25,7 @@ const responsiveImage =
     class="drawing-art-image fill-parent hover-zoom"
     data-part={imagePart}
     loading="lazy"
-    quality={ART_IMAGE_QUALITY_PERCENT}
+    quality={quality}
     src={image}
   />
   {colorImage != null && (
@@ -39,7 +40,7 @@ const responsiveImage =
         alt=""
         class="drawing-art-image fill-parent hover-zoom"
         loading="lazy"
-        quality={ART_IMAGE_QUALITY_PERCENT}
+        quality={quality}
         src={colorImage}
       />
     </span>

@@ -40,6 +40,7 @@ export const exitPhotoSizing = {
   ],
 } as const satisfies ImageSizing;
 export const gameThumbSizing = {
+  qualityPercent: 50,
   sizes: '(width >= 64rem) 16.5rem, (width >= 40rem) 12rem, 45vw',
   widths: [
     gameThumbWidthsInPixels.small,
@@ -76,4 +77,4 @@ export const samplePhotoSizing = {
   ],
 } as const satisfies ImageSizing;
 
-export type ImageSizing = { sizes: string; widths: ReadonlyArray<number> };
+export type ImageSizing = { qualityPercent?: number; sizes: string; widths: ReadonlyArray<number> };
